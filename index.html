@@ -143,7 +143,18 @@ textarea{min-height:84px;resize:vertical}
 /* Relógio */
 #relogio{position:fixed;inset:0;z-index:40;display:none;flex-direction:column;background:#17130f}
 #relogio.on{display:flex}
-.rl-lado{flex:1;display:flex;align-items:center;justify-content:center;font-family:"Source Sans 3",sans-serif;font-weight:600;font-size:min(22vw,120px);font-variant-numeric:tabular-nums;color:#efe7da;background:#2a221c;border:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.rl-lado{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;font-family:"Source Sans 3",sans-serif;font-weight:600;font-variant-numeric:tabular-nums;color:#efe7da;background:#2a221c;border:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.rl-t{font-size:min(22vw,120px);line-height:1}
+.rl-t.longo{font-size:min(15vw,96px)}
+.rl-info{font-size:16px;font-weight:500;opacity:.75;letter-spacing:.02em}
+.rl-pers{margin:4px 0 12px}
+.rl-pers summary{cursor:pointer;font-weight:600;padding:6px 0}
+.rl-campos{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:8px 0}
+.rl-campos input{width:4.2em;text-align:center}
+.rl-rot{min-width:5.5em;font-weight:600}
+.rl-marca{display:flex;align-items:center;gap:8px;font-weight:500;margin:10px 0 6px}
+.rl-salvo{display:inline-flex;gap:2px}
+input[type=number]{font:inherit;color:var(--tinta);background:var(--cartao);border:1px solid var(--linha);border-radius:10px;padding:8px 6px}
 .rl-lado.cima{transform:rotate(180deg)}
 .rl-lado.vez{background:#efe3cc;color:#231c17}
 .rl-lado.fim{background:#8a3a2a;color:#fff}
@@ -654,6 +665,11 @@ function fNoticias(){
 /*NOTICIAS-JS-FIM*/
 
 const NOTICIAS = [
+  {id:"2026-12-03b", titulo:"Um relógio de xadrez de verdade", itens:[
+    "Combinações prontas, de 1 minuto até 90 + 30 com etapa no lance 40.",
+    "Em \"Personalizar\": minutos e segundos à sua escolha, acréscimo, Bronstein ou atraso, tempos diferentes para cada lado e etapas. Dá para guardar as combinações que você mais usa.",
+    "Na partida, cada lado mostra quantos lances já fez, e os últimos 20 segundos aparecem com décimos."
+  ]},
   {id:"2026-12-03", titulo:"O Caramanchão abriu", itens:[
     "Primeira ala: o xadrez. A Porta \"Primeiras partidas\", a escada Mates e um problema por dia.",
     "As partidas são no tabuleiro de verdade. O app ensina, propõe problemas, anota e ajuda a rever. Ele não joga contra você e não dá placar.",
@@ -944,13 +960,20 @@ const PR = Object.fromEntries(PROBLEMAS.map(p => [p.id, p]));
 const TX = Object.fromEntries(TEXTOS.map(t => [t.id, t]));
 const PORTA = CARTAS.filter(c => c.tipo === "porta").map(c => c.id), PORTA_ABRE = 5;
 const VAZIO = () => ({v:1, inicio:null, boas:false, exportado:null,
-  ajustes:{olharAntes:true, notacao:"pt", virar:false, pontos:true, tema:"auto", letra:"normal", ferr:{min:10, inc:0}},
+  ajustes:{olharAntes:true, notacao:"pt", virar:false, pontos:true, tema:"auto", letra:"normal", ferr:{base:[600,600], inc:[0,0], modo:"fischer", etapa:null, dif:false, salvos:[]}},
   feitas:{}, provas:{}, jaSei:[], problemas:{}, dia:null, fila:[], partidas:[], caderno:[], passados:[], meus:[],
   contadores:{partidas:0, problemas:0}});
 let S;
 try{ const o = JSON.parse(localStorage.getItem(KEY) || "null") || {}; S = Object.assign(VAZIO(), o);
   S.ajustes = Object.assign(VAZIO().ajustes, o.ajustes || {}); S.contadores = Object.assign(VAZIO().contadores, o.contadores || {}); }
 catch(e){ S = VAZIO(); }
+/* relógio: ajustes antigos ({min, inc}) viram o formato novo (segundos, um valor por lado) */
+function rlNormal(f){
+  const base = VAZIO().ajustes.ferr;
+  if(!f || !Array.isArray(f.base)){ const m = (f && f.min) || 10, i = (f && f.inc) || 0; return Object.assign({}, base, {base:[m * 60, m * 60], inc:[i, i]}); }
+  return Object.assign({}, base, f, {salvos:Array.isArray(f.salvos) ? f.salvos : []});
+}
+S.ajustes.ferr = rlNormal(S.ajustes.ferr);
 function save(){ try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){ toast("Não deu para guardar neste aparelho."); } }
 const pad = n => String(n).padStart(2, "0");
 const hoje = (d = new Date()) => `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
@@ -1548,12 +1571,8 @@ function lerTexto(id){ const t = TX[id];
 /* ================= FERRAMENTAS: relógio e tabuleiro livre ================= */
 const PALETA = "KQRBNPkqrbnp".split("");
 function telaFerramentas(){
-  const fr = S.ajustes.ferr;
   return `<div class="f-dia"><h2>Ferramentas</h2><span>fora das cartas</span></div>
-    <div class="cartao"><div class="etq">Relógio de xadrez</div>
-      <label>Tempo de cada um</label><div class="chips">${[5,10,15,30].map(m => `<button class="chip ${fr.min === m ? "on" : ""}" onclick="S.ajustes.ferr.min=${m};save();render()">${m} min</button>`).join("")}</div>
-      <label>Acréscimo por lance</label><div class="chips">${[0,2,5].map(s => `<button class="chip ${fr.inc === s ? "on" : ""}" onclick="S.ajustes.ferr.inc=${s};save();render()">${s} s</button>`).join("")}</div>
-      <button class="bt" onclick="abrirRelogio()">Abrir o relógio</button></div>
+    ${rlCartaoAjustes()}
     <div class="cartao"><div class="etq">Tabuleiro livre</div>
       <p class="discreto peq" style="margin:0 0 6px">Monte uma posição: escolha a peça e toque na casa. Toque de novo para tirar.</p>
       <div class="chips" id="paleta">${PALETA.map(p => `<button class="chip" data-p="${p}" onclick="LV.peca='${p}';desenharLivre()" aria-label="${NOMES_PECA[p.toLowerCase()]} ${Xadrez.branca(p) ? "branco" : "preto"}" style="padding:3px 6px"><svg viewBox="0 0 40 40" width="24" height="24">${pecaSVG(p, 0, 0)}</svg></button>`).join("")}<button class="chip" data-p="x" onclick="LV.peca='x';desenharLivre()">apagar</button></div>
@@ -1587,31 +1606,141 @@ function conferirLivre(){
   setTimeout(() => { const m2 = Xadrez.mataEm(pos, 2);
     info.innerHTML = m2.length ? `<p>Mate em 2. ${m2.length === 1 ? "Uma solução só: " : m2.length + " soluções: "}${m2.map(sanDe).join(", ")}.</p>` : `<p>Não há mate em 1 nem em 2.</p>`; }, 30);
 }
-/* relógio: o tempo é calculado pela hora, não por contagem (vale com a tela bloqueada) */
+/* ---------- relógio: ajustes (tudo em segundos; índice 0 = lado de cima, 1 = lado de baixo) ---------- */
+const RL_PRONTOS = [
+  {base:60, inc:0}, {base:180, inc:2}, {base:300, inc:0}, {base:300, inc:3}, {base:600, inc:0}, {base:600, inc:5},
+  {base:900, inc:10}, {base:1800, inc:0}, {base:5400, inc:30}, {base:5400, inc:30, etapa:{lance:40, mais:1800}}
+];
+const RL_MODOS = {
+  fischer:["Acréscimo", "Depois de cada lance, somam-se os segundos ao tempo de quem jogou."],
+  bronstein:["Bronstein", "Depois de cada lance, devolve-se o tempo gasto nele, até o limite de segundos."],
+  atraso:["Atraso", "A cada vez, o relógio espera os segundos antes de começar a descer."]
+};
+const RL_MAX_SALVOS = 8;
+let RL_ABERTO = false;
+const rlCfg = p => ({base:[p.base, p.base], inc:[p.inc, p.inc], modo:p.modo || "fischer", etapa:p.etapa || null, dif:false});
+const rlChave = c => JSON.stringify([c.base, c.inc, c.modo, c.etapa || null]);
+const rlMesma = (a, b) => rlChave(a) === rlChave(b);
+const rlLim = (v, a, b, d) => { const n = Math.round(Number(v)); return Number.isFinite(n) ? Math.min(b, Math.max(a, n)) : d; };
+const rlMinSeg = s => s % 60 ? `${Math.floor(s / 60)}:${pad(s % 60)}` : `${s / 60}`;
+const rlNomeLado = (c, k) => `${rlMinSeg(c.base[k])}+${c.inc[k]}`;
+function rlNome(c){
+  const lados = c.base[0] === c.base[1] && c.inc[0] === c.inc[1] ? rlNomeLado(c, 1) : `${rlNomeLado(c, 1)} × ${rlNomeLado(c, 0)}`;
+  const modo = c.modo !== "fischer" && (c.inc[0] || c.inc[1]) ? ` ${RL_MODOS[c.modo][0].toLowerCase()}` : "";
+  const etapa = c.etapa && c.etapa.mais ? ` · +${rlMinSeg(c.etapa.mais)} no lance ${c.etapa.lance}` : "";
+  return lados + modo + etapa;
+}
+function rlUsar(c){ S.ajustes.ferr = Object.assign({}, S.ajustes.ferr, c); save(); render(); }
+function rlUsarPronto(i){ rlUsar(rlCfg(RL_PRONTOS[i])); }
+function rlUsarSalvo(i){ rlUsar(Object.assign({dif:false}, S.ajustes.ferr.salvos[i])); }
+function rlModo(m){ rlUsar({modo:m}); }
+function rlGuardar(){
+  const f = S.ajustes.ferr, c = {base:f.base, inc:f.inc, modo:f.modo, etapa:f.etapa, dif:f.dif};
+  if(f.salvos.some(s => rlMesma(s, c)) || RL_PRONTOS.some(p => rlMesma(rlCfg(p), c))){ toast("Essa combinação já está na lista."); return; }
+  rlUsar({salvos:[c].concat(f.salvos).slice(0, RL_MAX_SALVOS)}); toast("Guardada.");
+}
+function rlTirarSalvo(i){ rlUsar({salvos:S.ajustes.ferr.salvos.filter((_, j) => j !== i)}); }
+/* lê os campos de "Personalizar"; sem tempos diferentes, o lado de cima copia o de baixo */
+function rlLerCampos(){
+  const g = id => { const el = $("#" + id); return el ? el.value : undefined; };
+  const lado = k => Math.max(5, rlLim(g("rlMin" + k), 0, 600, 10) * 60 + rlLim(g("rlSeg" + k), 0, 59, 0));
+  const dif = $("#rlDif").checked, b1 = lado(1), i1 = rlLim(g("rlInc1"), 0, 180, 0);
+  const temCima = dif && $("#rlMin0");
+  const etapa = $("#rlEtapa").checked ? {lance:rlLim(g("rlEtL"), 1, 200, 40), mais:rlLim(g("rlEtM"), 0, 600, 30) * 60} : null;
+  rlUsar({dif, base:[temCima ? lado(0) : b1, b1], inc:[temCima ? rlLim(g("rlInc0"), 0, 180, 0) : i1, i1], etapa});
+}
+function rlCamposLado(f, k, nome){
+  const n = (id, v, max) => `<input type="number" id="${id}${k}" min="0" max="${max}" inputmode="numeric" value="${v}" onchange="rlLerCampos()">`;
+  return `<div class="rl-campos"><span class="rl-rot">${nome}</span>${n("rlMin", Math.floor(f.base[k] / 60), 600)}<span>min</span>${n("rlSeg", f.base[k] % 60, 59)}<span>s</span><span>+</span>${n("rlInc", f.inc[k], 180)}<span>s</span></div>`;
+}
+function rlPersonalizar(f){
+  const etapa = f.etapa ? `<div class="rl-campos"><span class="rl-rot">Depois do lance</span><input type="number" id="rlEtL" min="1" max="200" inputmode="numeric" value="${f.etapa.lance}" onchange="rlLerCampos()"><span>, mais</span><input type="number" id="rlEtM" min="0" max="600" inputmode="numeric" value="${f.etapa.mais / 60}" onchange="rlLerCampos()"><span>min</span></div>` : "";
+  return `<details class="rl-pers"${RL_ABERTO ? " open" : ""} ontoggle="RL_ABERTO=this.open"><summary>Personalizar</summary>
+    ${rlCamposLado(f, 1, f.dif ? "Baixo" : "Cada um")}${f.dif ? rlCamposLado(f, 0, "Cima") : ""}
+    <label class="rl-marca"><input type="checkbox" id="rlDif"${f.dif ? " checked" : ""} onchange="rlLerCampos()"> Tempos diferentes para cada lado</label>
+    <label>Como contam os segundos</label><div class="chips">${Object.entries(RL_MODOS).map(([m, [n]]) => `<button class="chip ${f.modo === m ? "on" : ""}" onclick="rlModo('${m}')">${n}</button>`).join("")}</div>
+    <p class="discreto peq" style="margin:-4px 0 8px">${RL_MODOS[f.modo][1]}</p>
+    <label class="rl-marca"><input type="checkbox" id="rlEtapa"${f.etapa ? " checked" : ""} onchange="rlLerCampos()"> Etapas (tempo extra num certo lance)</label>${etapa}
+    <button class="bt sec" onclick="rlGuardar()">Guardar esta combinação</button></details>`;
+}
+function rlCartaoAjustes(){
+  const f = S.ajustes.ferr;
+  const prontos = RL_PRONTOS.map((p, i) => `<button class="chip ${rlMesma(f, rlCfg(p)) ? "on" : ""}" onclick="rlUsarPronto(${i})">${esc(rlNome(rlCfg(p)))}</button>`).join("");
+  const salvos = f.salvos.map((s, i) => `<span class="rl-salvo"><button class="chip ${rlMesma(f, s) ? "on" : ""}" onclick="rlUsarSalvo(${i})">${esc(rlNome(s))}</button><button class="chip" aria-label="Tirar ${esc(rlNome(s))} da lista" onclick="rlTirarSalvo(${i})">✕</button></span>`).join("");
+  return `<div class="cartao"><div class="etq">Relógio de xadrez</div>
+    <p style="margin:0 0 4px"><b>${esc(rlNome(f))}</b></p>
+    <p class="discreto peq" style="margin:0 0 6px">Minutos de cada um + segundos por lance.</p>
+    <div class="chips">${prontos}</div>${salvos ? `<label>Guardadas</label><div class="chips">${salvos}</div>` : ""}
+    ${rlPersonalizar(f)}
+    <button class="bt" onclick="abrirRelogio()">Abrir o relógio</button></div>`;
+}
+
+/* ---------- relógio: funcionamento. O tempo é calculado pela hora, não por contagem (vale com a tela bloqueada) ---------- */
+const RL_DECIMOS = 20000, RL_PASSO = 100;
 let RL = null;
 function abrirRelogio(){
-  const fr = S.ajustes.ferr;
-  RL = {ms:[fr.min * 60000, fr.min * 60000], inc:fr.inc * 1000, vez:null, desde:0, fim:null, timer:null};
+  const f = S.ajustes.ferr;
+  if(RL) clearInterval(RL.timer);
+  RL = {ms:f.base.map(s => s * 1000), inc:f.inc.map(s => s * 1000), modo:f.modo, etapa:f.etapa, lances:[0, 0], vez:null, desde:0, fim:null, pausado:null, timer:null};
   $("#relogio").classList.add("on"); acender(); desenharRelogio();
 }
-function rlResta(k){ return RL.vez === k ? RL.ms[k] - (Date.now() - RL.desde) : RL.ms[k]; }
-const rlFmt = ms => { const s = Math.max(0, Math.ceil(ms / 1000)); return `${Math.floor(s / 60)}:${pad(s % 60)}`; };
-function desenharRelogio(){
-  $("#relogio").innerHTML = [0, 1].map(k => `<button class="rl-lado${k === 0 ? " cima" : ""}${RL.vez === k ? " vez" : ""}${RL.fim === k ? " fim" : ""}" id="rl${k}" onclick="rlToque(${k})" aria-label="${k === 0 ? "relógio de cima" : "relógio de baixo"}">${rlFmt(rlResta(k))}</button>`)
-    .join(`<div class="rl-meio"><button onclick="rlPausa()">${RL.vez == null ? (RL.fim == null ? "▶ Começar" : "Tempo esgotado") : "⏸ Pausa"}</button><button onclick="fecharRelogio()">✕ Fechar</button></div>`);
+const rlGasto = k => RL.vez === k ? Date.now() - RL.desde : 0;
+function rlResta(k){ const g = rlGasto(k); return RL.ms[k] - (RL.modo === "atraso" ? Math.max(0, g - RL.inc[k]) : g); }
+const rlAtraso = k => RL.modo === "atraso" && RL.vez === k ? Math.max(0, RL.inc[k] - rlGasto(k)) : 0;
+const rlBonus = (k, g) => RL.modo === "fischer" ? RL.inc[k] : RL.modo === "bronstein" ? Math.min(g, RL.inc[k]) : 0;
+function rlFmt(ms){
+  const t = Math.max(0, ms);
+  if(t < RL_DECIMOS){ const d = Math.ceil(t / 100); return `0:${pad(Math.floor(d / 10))}.${d % 10}`; }
+  const s = Math.ceil(t / 1000), h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60);
+  return h ? `${h}:${pad(m)}:${pad(s % 60)}` : `${m}:${pad(s % 60)}`;
 }
+function rlInfo(k){
+  const n = RL.lances[k], a = rlAtraso(k);
+  const t = RL.etapa && RL.etapa.mais && n < RL.etapa.lance ? `lance ${n} de ${RL.etapa.lance}` : `${n} ${n === 1 ? "lance" : "lances"}`;
+  return a > 0 ? `${t} · espera ${(a / 1000).toFixed(1)}` : t;
+}
+function rlLado(k){ const t = rlFmt(rlResta(k)); return `<span class="rl-t${t.length > 5 ? " longo" : ""}">${t}</span><span class="rl-info">${rlInfo(k)}</span>`; }
+function desenharRelogio(){
+  const rotulo = RL.vez != null ? "⏸ Pausa" : RL.fim != null ? "Tempo esgotado" : RL.pausado != null ? "▶ Continuar" : "▶ Começar";
+  $("#relogio").innerHTML = [0, 1].map(k => `<button class="rl-lado${k === 0 ? " cima" : ""}${RL.vez === k ? " vez" : ""}${RL.fim === k ? " fim" : ""}" id="rl${k}" onclick="rlToque(${k})" aria-label="${k === 0 ? "relógio de cima" : "relógio de baixo"}">${rlLado(k)}</button>`)
+    .join(`<div class="rl-meio"><button onclick="rlPausa()">${rotulo}</button><button onclick="rlRecomecar()">↺ Recomeçar</button><button onclick="fecharRelogio()">✕ Fechar</button></div>`);
+}
+/* fecha o lance de k: desconta o gasto, aplica acréscimo ou devolução, conta o lance e a etapa */
+function rlFimDoLance(k){
+  const g = rlGasto(k), ms = RL.ms.slice(), lances = RL.lances.slice();
+  ms[k] = rlResta(k) + rlBonus(k, g); lances[k] += 1;
+  const etapa = RL.etapa && RL.etapa.mais && lances[k] === RL.etapa.lance;
+  if(etapa) ms[k] += RL.etapa.mais * 1000;
+  Object.assign(RL, {ms, lances, vez:1 - k, desde:Date.now()});
+  if(etapa) toast(`Lance ${RL.etapa.lance}: mais ${rlMinSeg(RL.etapa.mais)} min para este lado.`);
+}
+function rlEsgotou(k){ const ms = RL.ms.slice(); ms[k] = 0; Object.assign(RL, {ms, fim:k, vez:null}); clearInterval(RL.timer); sinal(); desenharRelogio(); }
 /* quem tem a vez toca no próprio lado ao terminar o lance; o relógio passa para o outro */
 function rlToque(k){
-  if(RL.fim != null) return;
-  if(RL.vez == null){ RL.vez = 1 - k; RL.desde = Date.now(); rlTick(); desenharRelogio(); return; }
+  if(RL.fim != null || RL.pausado != null) return;
+  if(RL.vez == null){ Object.assign(RL, {vez:1 - k, desde:Date.now()}); rlTick(); desenharRelogio(); return; }
   if(RL.vez !== k) return;
-  RL.ms[k] = rlResta(k) + RL.inc; RL.vez = 1 - k; RL.desde = Date.now(); if(window.fSomTransicao) fSomTransicao(); desenharRelogio();
+  if(rlResta(k) <= 0){ rlEsgotou(k); return; }
+  rlFimDoLance(k); if(window.fSomTransicao) fSomTransicao(); desenharRelogio();
 }
 function rlTick(){ clearInterval(RL.timer); RL.timer = setInterval(() => { if(!RL || RL.vez == null) return;
-  const k = RL.vez, r = rlResta(k); const el = $("#rl" + k); if(el) el.textContent = rlFmt(r);
-  if(r <= 0){ RL.ms[k] = 0; RL.fim = k; RL.vez = null; clearInterval(RL.timer); sinal(); desenharRelogio(); } }, 200); }
-function rlPausa(){ if(RL.fim != null) return; if(RL.vez == null){ if(RL.pausado != null){ RL.vez = RL.pausado; RL.pausado = null; RL.desde = Date.now(); rlTick(); } } else { RL.ms[RL.vez] = rlResta(RL.vez); RL.pausado = RL.vez; RL.vez = null; clearInterval(RL.timer); } desenharRelogio(); }
-function fecharRelogio(){ if(RL) clearInterval(RL.timer); RL = null; $("#relogio").classList.remove("on"); apagar(); }
+  const k = RL.vez; if(rlResta(k) <= 0){ rlEsgotou(k); return; }
+  const el = $("#rl" + k); if(el) el.innerHTML = rlLado(k); }, RL_PASSO); }
+function rlPausa(){
+  if(RL.fim != null) return;
+  if(RL.vez != null){ const k = RL.vez, ms = RL.ms.slice(); ms[k] = rlResta(k); Object.assign(RL, {ms, pausado:k, vez:null}); clearInterval(RL.timer); }
+  else if(RL.pausado != null){ Object.assign(RL, {vez:RL.pausado, pausado:null, desde:Date.now()}); rlTick(); }
+  desenharRelogio();
+}
+function rlRecomecar(){
+  const andou = RL.vez != null || RL.pausado != null || RL.fim != null || RL.lances[0] + RL.lances[1] > 0;
+  if(andou && !confirm("Recomeçar o relógio do zero?")) return;
+  abrirRelogio();
+}
+function fecharRelogio(){
+  if(RL && (RL.vez != null || RL.pausado != null) && !confirm("Fechar o relógio? A contagem desta partida se perde.")) return;
+  if(RL) clearInterval(RL.timer); RL = null; $("#relogio").classList.remove("on"); apagar();
+}
 
 /* ================= AJUSTES ================= */
 function telaAjustes(){
@@ -1647,7 +1776,7 @@ function comoUsar(){
      <p><b>Hoje:</b> o problema do dia e a próxima carta. <b>Escadas:</b> a Porta e a escada Mates. <b>Caderno:</b> as suas partidas, ganhas ou perdidas, do mesmo jeito. <b>Estante:</b> os textos.</p>
      <p><b>Escadas</b> têm 5 degraus (Ver, Repetir, Firmar, Variar, Inventar) e 3 frentes (Resolver na tela, Jogar no tabuleiro, Ensinar alguém). Um degrau abre com 2 cartas do anterior e a prova, ou com "já sei fazer".</p>
      <p><b>Problemas:</b> errou, a peça volta. Depois de 3 tentativas, uma dica; depois da dica, a solução. Os de Greco e de Stamma vêm marcados com a fonte; os outros são posições nossas.</p>
-     <p><b>Ferramentas</b> (no alto): o relógio de xadrez e o tabuleiro livre, que confere se uma posição sua tem mate em 1 ou em 2.</p>
+     <p><b>Ferramentas</b> (no alto): o relógio de xadrez (tempos prontos ou do seu jeito, com acréscimo, etapas e tempos diferentes para cada lado) e o tabuleiro livre, que confere se uma posição sua tem mate em 1 ou em 2.</p>
      <p><b>Perdi de novo:</b> para quando a derrota pesa. Quatro saídas curtas.</p>
      <p>Sem rating, sem ranking, sem porcentagem de vitórias. Os contadores só somam. Nada sai do aparelho.</p>`});
 }

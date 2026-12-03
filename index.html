@@ -1,0 +1,1716 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f4efe6">
+<meta name="color-scheme" content="light dark">
+<title>Caramanchão</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<link rel="icon" href="icone.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icone-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Caramanchão">
+<style>
+:root{
+  --papel:#f4efe6; --cartao:#fbf8f2; --tinta:#231c17; --suave:#6e6257; --linha:#ddd3c4;
+  --acento:#4b3527; --acento-texto:#ffffff; --ok:#4f6b55;
+  --e-porta:#7d6550; --e-mt:#4b3527; --e-pn:#5f6b73; --e-ala:#8a6446;
+  --casa-c:#efe3cc; --casa-e:#8a6446; --marca:#c9a227; --raio:14px;
+  --f-bg:var(--papel); --f-paper:var(--cartao); --f-ink:var(--tinta); --f-muted:var(--suave); --f-line:var(--linha);
+  --f-acento:var(--acento); --f-acento-texto:var(--acento-texto); --f-sombra:0 1px 2px rgba(0,0,0,.06),0 4px 14px rgba(0,0,0,.05);
+  color-scheme: light dark;
+}
+:root[data-theme="light"]{color-scheme:light}
+:root[data-theme="dark"]{color-scheme:dark}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --papel:#17130f; --cartao:#221c17; --tinta:#efe7da; --suave:#b3a595; --linha:#3a3029;
+    --acento:#c9a27e; --acento-texto:#17130f; --ok:#8fb397; --e-porta:#c2a68a; --e-mt:#c9a27e; --e-pn:#9fb0bb; --e-ala:#b08a68;
+    --casa-c:#d9c7a6; --casa-e:#7a563b; --f-sombra:none;
+  }
+}
+:root[data-theme="dark"]{
+  --papel:#17130f; --cartao:#221c17; --tinta:#efe7da; --suave:#b3a595; --linha:#3a3029;
+  --acento:#c9a27e; --acento-texto:#17130f; --ok:#8fb397; --e-porta:#c2a68a; --e-mt:#c9a27e; --e-pn:#9fb0bb; --e-ala:#b08a68;
+  --casa-c:#d9c7a6; --casa-e:#7a563b; --f-sombra:none;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--papel);color:var(--tinta);font-family:"Source Sans 3",system-ui,-apple-system,"Segoe UI",sans-serif;font-size:17px;line-height:1.5}
+body.grande{font-size:20px}
+.pagina{max-width:640px;margin:0 auto;padding:16px 16px 60px}
+h1.tit{font-family:Fraunces,Georgia,serif;font-weight:600;font-size:26px;line-height:1.15;margin:4px 0 10px}
+h2.sub{font-family:Fraunces,Georgia,serif;font-weight:600;font-size:20px;margin:22px 0 8px}
+.discreto{color:var(--suave)} .peq{font-size:.86em}
+.cartao{background:var(--cartao);border:1px solid var(--linha);border-radius:var(--raio);padding:14px 16px;margin:0 0 12px}
+.etq{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--suave);font-weight:600;margin-bottom:4px}
+.bt{display:inline-block;font:inherit;font-weight:600;border:0;border-radius:12px;padding:11px 18px;margin:4px 6px 4px 0;background:var(--acento);color:var(--acento-texto);cursor:pointer;-webkit-text-fill-color:currentColor}
+.bt.sec{background:transparent;color:var(--tinta);border:1px solid var(--linha)}
+.bt.grande{width:100%;padding:15px;font-size:1.08em;margin:6px 0}
+.bt.mini{padding:6px 12px;font-size:.9em;margin:0 4px 0 0}
+.bt:disabled{opacity:.45;cursor:default}
+.lnk{font:inherit;background:none;border:0;color:var(--suave);text-decoration:underline;cursor:pointer;padding:4px 0}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 10px}
+.chip{border:1px solid var(--linha);border-radius:999px;padding:5px 13px;cursor:pointer;font-size:.92em;background:var(--cartao);color:var(--tinta);font-family:inherit}
+.chip.on{background:var(--tinta);color:var(--papel);border-color:var(--tinta)}
+label{display:block;font-weight:600;margin:10px 0 4px}
+label.marca{display:flex;gap:10px;align-items:flex-start;font-weight:400;margin:8px 0;cursor:pointer}
+label.marca input{width:22px;height:22px;flex:none;margin-top:2px}
+textarea,input[type=text],select{width:100%;font:inherit;color:var(--tinta);background:var(--cartao);border:1px solid var(--linha);border-radius:10px;padding:10px 12px}
+textarea{min-height:84px;resize:vertical}
+.erro{color:#a3412d;font-size:.9em;margin:4px 0}
+.quad{background-color:var(--papel)!important;background-image:conic-gradient(var(--casa-e) 25%,transparent 0 50%,var(--casa-e) 0 75%,transparent 0)!important;background-size:22px 22px!important;opacity:.95}
+.f-cab .f-cfg.f-ferr{right:50px;display:flex;align-items:center;justify-content:center}
+.f-cab.dois h1,.f-cab.dois p{padding-right:102px}
+
+/* Hoje */
+.hoje-grade{display:grid;grid-template-columns:minmax(0,150px) minmax(0,1fr);gap:16px;align-items:start}
+.cartao.mais-dia{display:block;width:100%;text-align:left;border-style:dashed;margin:18px 0 12px;cursor:pointer;font:inherit;color:inherit}
+.cartao.mais-dia b,.cartao.link-mais b{display:block;font-size:1.05em}
+.cartao.link-mais{cursor:pointer}
+.contador{font-size:13px;color:var(--suave);text-align:right;margin-top:16px}
+.mini-tab{display:block;width:100%;max-width:150px;border-radius:8px;overflow:hidden;box-shadow:var(--f-sombra);cursor:pointer;border:0;padding:0;background:none}
+
+/* Escadas */
+.escada{background:var(--cartao);border:1px solid var(--linha);border-radius:var(--raio);padding:12px;margin:0 0 12px}
+.escada h3{font-family:Fraunces,Georgia,serif;font-weight:600;margin:0 0 8px;font-size:20px;display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.escada h3 small{font-family:"Source Sans 3",sans-serif;font-weight:400;font-size:13px;color:var(--suave)}
+.grade{display:grid;grid-template-columns:64px repeat(4,minmax(0,1fr));gap:5px;align-items:stretch}
+.grade .cab{font-size:11px;color:var(--suave);font-weight:600;text-align:center;align-self:end;line-height:1.15}
+.grade .deg{font-size:13px;font-weight:600;align-self:center;line-height:1.15}
+.grade .deg small{display:block;font-weight:400;color:var(--suave);font-size:11px}
+.cel{font:inherit;font-size:11.5px;line-height:1.2;min-height:58px;border-radius:9px;border:1px solid var(--linha);background:var(--papel);color:var(--tinta);padding:5px 4px;cursor:pointer;text-align:center;display:flex;align-items:center;justify-content:center;-webkit-text-fill-color:currentColor;overflow:hidden}
+.cel.feita{background:var(--acento);color:var(--acento-texto);border-color:var(--acento)}
+.cel.prova{border-width:2px;border-style:dotted}
+.cel.prova.feita{border-style:solid}
+.cel.fechada{color:var(--suave);border-style:dashed}
+.preparo{display:flex;justify-content:space-between;align-items:center;padding:10px 14px;border:1px dashed var(--linha);border-radius:var(--raio);margin:0 0 8px;color:var(--suave);background:none;width:100%;font:inherit;cursor:pointer;text-align:left}
+.preparo b{font-family:Fraunces,Georgia,serif;font-weight:600;color:var(--tinta);opacity:.75}
+.ala{margin:22px 0 6px}
+.ala .jogos{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.ala .jogo{border:1px dashed var(--linha);border-radius:999px;padding:5px 12px;font:inherit;font-size:.9em;background:none;color:var(--suave);cursor:pointer}
+
+/* Caderno */
+.entrada{background:var(--cartao);border:1px solid var(--linha);border-radius:var(--raio);padding:10px 14px;margin:0 0 8px;cursor:pointer;width:100%;text-align:left;font:inherit;color:var(--tinta);display:block;-webkit-text-fill-color:currentColor}
+.entrada .meta{font-size:12px;color:var(--suave);letter-spacing:.03em}
+.entrada p{margin:4px 0 0}
+.tipo{display:inline-block;font-size:11px;text-transform:uppercase;letter-spacing:.08em;font-weight:600;color:var(--acento);margin-right:6px}
+.lances{font-size:.95em;line-height:1.7;margin:8px 0}
+.lances span{padding:1px 4px;border-radius:5px;cursor:pointer}
+.lances span.atual{background:var(--acento);color:var(--acento-texto)}
+.lances b{color:var(--suave);font-weight:400;margin-left:4px}
+
+/* Estante */
+.texto-corpo p{margin:0 0 12px}
+.texto-corpo ul,.texto-corpo ol{padding-left:22px}
+.texto-corpo blockquote{margin:0 0 12px;padding:4px 0 4px 14px;border-left:3px solid var(--acento);font-family:Fraunces,Georgia,serif}
+.epigrafe{font-family:Fraunces,Georgia,serif;font-size:1.1em;margin:0 0 14px;padding:4px 0 4px 14px;border-left:3px solid var(--acento)}
+.fonte{border-left:3px solid var(--acento);padding:8px 12px;background:var(--cartao);border-radius:0 12px 12px 0;margin:14px 0}
+
+/* Tabuleiro */
+.tab-caixa{position:relative;width:100%;max-width:440px;margin:8px auto;user-select:none;-webkit-user-select:none}
+.tab{display:block;width:100%;height:auto;touch-action:none;border-radius:6px;box-shadow:var(--f-sombra)}
+.tab .c{fill:var(--casa-c)} .tab .e{fill:var(--casa-e)}
+.tab .coord{font-family:"Source Sans 3",sans-serif;font-size:7px;font-weight:600}
+.tab .coord.c-c{fill:var(--casa-e)} .tab .coord.c-e{fill:var(--casa-c)}
+.tab .sel{fill:var(--marca);opacity:.5} .tab .ult{fill:var(--marca);opacity:.3}
+.tab .ponto{fill:#2b2018;opacity:.28} .tab .anel{fill:none;stroke:#2b2018;stroke-opacity:.28;stroke-width:3.5}
+.tab .xq{fill:#c0392b;opacity:.45}
+.tab .pc{pointer-events:none}
+.tab.inerte{touch-action:auto}
+.promo{position:absolute;inset:0;background:rgba(20,14,10,.55);display:flex;align-items:center;justify-content:center;gap:8px;border-radius:6px}
+.promo button{width:22%;aspect-ratio:1;border-radius:10px;border:0;background:var(--cartao);cursor:pointer;padding:6px}
+.tab-bts{display:flex;justify-content:center;gap:6px;flex-wrap:wrap;margin:6px 0}
+.vez{text-align:center;font-size:.95em;color:var(--suave);margin:4px 0}
+.ok-msg{text-align:center;font-family:Fraunces,Georgia,serif;font-size:1.3em;margin:8px 0;color:var(--ok)}
+.dica{background:var(--cartao);border-left:3px solid var(--marca);padding:8px 12px;border-radius:0 10px 10px 0;margin:8px 0}
+
+/* Carta em tela cheia */
+#flow{position:fixed;inset:0;background:var(--papel);z-index:30;display:none;overflow:auto}
+#flow.on{display:block}
+#flow .pagina{min-height:100%;display:flex;flex-direction:column}
+.fl-topo{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:6px}
+.fl-pos{font-size:13px;color:var(--suave)}
+.fl-corpo{flex:1}
+.fl-pe{display:flex;gap:8px;justify-content:space-between;align-items:center;margin-top:20px;position:sticky;bottom:0;background:var(--papel);padding:10px 0 calc(10px + env(safe-area-inset-bottom))}
+.passo{font-size:1.28em;line-height:1.4;margin:10px 0 16px}
+.kicker{font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--suave);font-weight:600}
+
+/* Relógio */
+#relogio{position:fixed;inset:0;z-index:40;display:none;flex-direction:column;background:#17130f}
+#relogio.on{display:flex}
+.rl-lado{flex:1;display:flex;align-items:center;justify-content:center;font-family:"Source Sans 3",sans-serif;font-weight:600;font-size:min(22vw,120px);font-variant-numeric:tabular-nums;color:#efe7da;background:#2a221c;border:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.rl-lado.cima{transform:rotate(180deg)}
+.rl-lado.vez{background:#efe3cc;color:#231c17}
+.rl-lado.fim{background:#8a3a2a;color:#fff}
+.rl-meio{display:flex;justify-content:center;gap:10px;padding:8px;background:#17130f}
+.rl-meio button{font:inherit;font-weight:600;border:1px solid #55493e;background:transparent;color:#efe7da;border-radius:10px;padding:8px 16px;cursor:pointer}
+
+@media (max-width:420px){ .grade{grid-template-columns:52px repeat(4,minmax(0,1fr));gap:4px} .cel{font-size:10.5px;min-height:54px} .hoje-grade{grid-template-columns:minmax(0,120px) minmax(0,1fr);gap:12px} }
+/*FAMILIA-CSS-INICIO*/
+/* =====================================================================
+   FAMÍLIA DOS APPS (Clareira, Mirante, Coxia, Oficina)
+   Arquivo-mestre: Projetos Claude/familia/familia.css
+   É copiado para dentro de cada app por familia/aplicar.py, entre as
+   marcas FAMILIA-CSS. Não edite a cópia dentro do app: edite aqui e rode
+   o script de novo.
+   Cada app define, antes deste bloco, as variáveis:
+     --f-bg --f-paper --f-ink --f-muted --f-line --f-acento --f-acento-texto --f-sombra
+   ===================================================================== */
+:root{--f-serif:Fraunces,Georgia,serif;--f-sans:"Source Sans 3",system-ui,-apple-system,"Segoe UI",sans-serif;--f-ouro:#b98a3a}
+
+/* ---------- cabeçalho: nome, subtítulo e ⚙ ---------- */
+.f-cab{position:relative;margin:0 0 12px}
+.f-cab h1{font-family:var(--f-serif);font-weight:600;letter-spacing:-.01em;font-size:clamp(28px,6vw,34px);line-height:1.1;margin:0;padding-right:52px;color:var(--f-ink)}
+.f-cab p{margin:4px 0 0;color:var(--f-muted);font-size:15px;line-height:1.35;padding-right:52px}
+.f-cfg{position:absolute;top:0;right:0;width:42px;height:42px;padding:0;border-radius:999px;border:1px solid var(--f-line);background:var(--f-paper);color:var(--f-ink);font-size:21px;line-height:1;cursor:pointer}
+.f-cfg[aria-current="page"]{background:var(--f-ink);color:var(--f-paper)}
+
+/* ---------- abas em pílula ---------- */
+.f-abas{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:4px;background:var(--f-paper);border:1px solid var(--f-line);border-radius:999px;padding:4px;margin:0 0 12px}
+.f-abas button{border:0;background:none;color:var(--f-muted);font:inherit;font-family:var(--f-sans);font-weight:600;font-size:15px;padding:8px 4px;border-radius:999px;cursor:pointer;white-space:nowrap;-webkit-text-fill-color:currentColor}
+.f-abas button[aria-selected="true"]{background:var(--f-ink);color:var(--f-paper)}
+@media (max-width:400px){.f-abas button{font-size:14px;padding:8px 2px}}
+
+/* ---------- faixa de socorro ---------- */
+.f-socorro{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;font:inherit;text-align:left;border-radius:12px;padding:10px 14px;margin:0 0 14px;cursor:pointer;border:1px solid color-mix(in srgb,var(--f-sc) 50%,transparent);background:color-mix(in srgb,var(--f-sc) 15%,var(--f-paper));color:var(--f-ink)}
+.f-socorro b{font-weight:600}
+.f-socorro small{display:block;color:var(--f-muted);font-size:13px}
+.f-socorro>span:last-child{font-size:22px;color:var(--f-sc)}
+
+/* ---------- linha do dia e rótulos ---------- */
+.f-dia{display:flex;flex-wrap:wrap;gap:2px 12px;align-items:baseline;justify-content:space-between;margin:4px 2px 10px}
+.f-dia h2{font-family:var(--f-serif);font-weight:600;font-size:20px;margin:0}
+.f-dia span{color:var(--f-muted);font-size:14px}
+.f-rot{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--f-muted);font-weight:600;margin:18px 2px 8px}
+
+/* ---------- cartas (as mesmas da Clareira, só a frente) ---------- */
+.f-mao{display:grid;grid-template-columns:repeat(auto-fill,minmax(148px,1fr));gap:14px;margin:0 0 14px}
+.f-mao.mini{grid-template-columns:repeat(auto-fill,minmax(100px,1fr));gap:10px}
+.f-mao.mini .f-carta{padding:10px 8px 7px}
+.f-mao.mini .fc-canto{font-size:11px}
+.f-slot{display:flex;flex-direction:column;gap:5px;min-width:0}
+.f-slot>small{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--f-muted);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.f-carta{position:relative;aspect-ratio:2/3;width:100%;border-radius:14px;background:var(--f-paper);border:1px solid var(--f-line);box-shadow:var(--f-sombra);display:flex;flex-direction:column;padding:12px 11px 9px;overflow:hidden;cursor:pointer;text-align:center;color:var(--f-ink);font:inherit;font-family:var(--f-sans);-webkit-text-fill-color:currentColor;transition:transform .15s}
+.f-carta:hover{transform:translateY(-2px)}
+.f-carta:focus-visible{outline:3px solid var(--f-ouro);outline-offset:2px}
+.f-carta::before{content:"";position:absolute;left:0;right:0;top:0;height:6px;background:var(--c)}
+.fc-canto{display:flex;justify-content:space-between;align-items:center;gap:6px;color:var(--c);font-weight:600;font-size:12px;text-align:right;line-height:1.15}
+.fc-canto svg{width:18px;height:18px;flex:none}
+.fc-emb{flex:1;display:flex;align-items:center;justify-content:center;color:var(--c);min-height:0}
+.fc-emb svg{width:46%;max-width:80px;max-height:100%;opacity:.9}
+.f-carta h3{font-family:var(--f-serif);font-weight:600;margin:0;font-size:16px;line-height:1.15;letter-spacing:-.01em}
+.fc-sub{font-size:10.5px;color:var(--c);font-weight:600;text-transform:uppercase;letter-spacing:.05em;margin-top:4px;line-height:1.25}
+.fc-meta{font-size:11.5px;color:var(--f-muted);margin-top:3px}
+.fc-passo{font-size:11px;line-height:1.3;color:var(--f-muted);margin-top:4px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.fc-dots{letter-spacing:1px;font-size:10px;color:var(--c);margin-top:4px}
+.f-mao.mini .f-carta h3{font-size:14px}
+.f-mao.mini .fc-passo{display:none}
+.f-carta.feita{filter:saturate(.4)}
+.f-carta.feita>*{opacity:.75}
+.f-carta.feita::after{content:"✓";position:absolute;right:10px;bottom:4px;font-size:20px;color:var(--c);font-weight:700}
+.f-carta.fechada{cursor:default;box-shadow:none;background:transparent;border-style:dashed}
+.f-carta.fechada>*{opacity:.5}
+.f-carta.fechada:hover{transform:none}
+.f-carta.destaque{outline:2px solid var(--c);outline-offset:2px}
+
+/* ---------- ficha (abre ao tocar numa carta) ---------- */
+dialog.f-ficha{border:0;border-radius:18px;padding:0;max-width:580px;width:calc(100% - 28px);max-height:calc(100% - 28px);background:var(--f-paper);color:var(--f-ink);box-shadow:0 20px 60px rgba(0,0,0,.35);font-family:var(--f-sans)}
+dialog.f-ficha[open]{display:flex;flex-direction:column}
+dialog.f-ficha::backdrop{background:rgba(20,16,12,.55)}
+.ff-head{padding:20px 22px 14px;border-bottom:1px solid var(--f-line);position:relative;flex:none}
+.ff-head::before{content:"";position:absolute;left:0;top:0;right:0;height:6px;background:var(--c)}
+.ff-kicker{color:var(--c);font-weight:600;font-size:13px;letter-spacing:.06em;text-transform:uppercase;display:flex;gap:8px;align-items:center}
+.ff-kicker svg{width:18px;height:18px}
+.ff-head h2{font-family:var(--f-serif);font-weight:600;margin:4px 0 6px;font-size:26px;line-height:1.15}
+.ff-info{display:flex;flex-wrap:wrap;gap:6px;color:var(--f-muted);font-size:14px;align-items:center}
+.ff-pill{font-size:12px;border:1px solid var(--f-line);border-radius:999px;padding:1px 9px;color:var(--f-muted)}
+.ff-pill.on{border-color:var(--c);color:var(--c);font-weight:600}
+.ff-body{padding:16px 22px 8px;overflow:auto;flex:1 1 auto}
+.ff-body p{margin:0 0 12px}
+.ff-body ol,.ff-body ul{padding-left:22px;margin:0 0 14px}
+.ff-body li{margin-bottom:6px}
+.ff-nota{border-left:3px solid var(--c);padding:6px 10px;background:color-mix(in srgb,var(--c) 9%,transparent);border-radius:0 8px 8px 0;margin-bottom:10px;font-size:15px}
+.ff-nota b{display:block;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--c)}
+.ff-foot{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end;padding:12px 22px 18px;flex:none}
+.ff-foot button{margin:0}
+/*FAMILIA-CSS-FIM*/
+/*NOTICIAS-CSS-INICIO*/
+/* =====================================================================
+   NOTÍCIAS (comum aos cinco apps). Arquivo-mestre: familia/noticias.css,
+   copiado por familia/aplicar.py entre as marcas NOTICIAS-CSS.
+   Usa as variáveis --f-bg --f-paper --f-ink --f-muted --f-line --f-acento.
+   ===================================================================== */
+.f-noti-tem .f-noti-ponto{overflow:visible}
+.f-noti-tem .f-noti-ponto:not(.f-cfg):not(.cfg-btn){position:relative}
+.f-noti-tem .f-noti-ponto::after{content:"";position:absolute;top:1px;right:1px;width:11px;height:11px;border-radius:50%;background:var(--f-noti,#c8432b);box-shadow:0 0 0 2px var(--f-paper);pointer-events:none}
+.fni-ponto{display:none;width:10px;height:10px;border-radius:50%;background:var(--f-noti,#c8432b);vertical-align:middle;margin:0 6px;flex:none}
+.f-noti-tem .fni-ponto{display:inline-block}
+
+#f-noti-aviso{position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:70;display:flex;align-items:stretch;width:min(440px,calc(100% - 24px));background:var(--f-paper);color:var(--f-ink);border:1px solid var(--f-line);border-left:5px solid var(--f-acento);border-radius:12px;box-shadow:0 8px 28px rgba(0,0,0,.25);font-family:var(--f-sans,system-ui,sans-serif);animation:fnaEntra .35s ease-out}
+#f-noti-aviso button{font:inherit;background:none;border:0;color:inherit;cursor:pointer;margin:0;-webkit-text-fill-color:currentColor}
+#f-noti-aviso .fna-ver{flex:1;text-align:left;padding:10px 12px;min-width:0}
+#f-noti-aviso .fna-ver b{display:block;font-weight:600}
+#f-noti-aviso .fna-ver small{display:block;color:var(--f-muted);font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#f-noti-aviso .fna-x{padding:0 14px;font-size:22px;color:var(--f-muted)}
+@keyframes fnaEntra{from{opacity:0;transform:translate(-50%,10px)}to{opacity:1;transform:translate(-50%,0)}}
+@media (prefers-reduced-motion:reduce){#f-noti-aviso{animation:none}}
+
+dialog.f-noti{border:0;border-radius:18px;padding:0;max-width:560px;width:calc(100% - 28px);max-height:calc(100% - 28px);background:var(--f-paper);color:var(--f-ink);box-shadow:0 20px 60px rgba(0,0,0,.35);font-family:var(--f-sans,system-ui,sans-serif)}
+dialog.f-noti[open]{display:flex;flex-direction:column}
+dialog.f-noti::backdrop{background:rgba(20,16,12,.55)}
+.fn-head{padding:20px 22px 12px;border-bottom:1px solid var(--f-line);position:relative;flex:none}
+.fn-head::before{content:"";position:absolute;left:0;top:0;right:0;height:6px;background:var(--f-acento);border-radius:18px 18px 0 0}
+.fn-kicker{color:var(--f-acento);font-weight:600;font-size:13px;letter-spacing:.06em;text-transform:uppercase}
+.fn-head h2{font-family:var(--f-serif,Georgia,serif);font-weight:600;margin:4px 0 2px;font-size:26px;line-height:1.15;color:var(--f-ink)}
+.fn-head p{margin:0;color:var(--f-muted);font-size:14px}
+.fn-body{padding:6px 22px 6px;overflow:auto;flex:1 1 auto}
+.fn-item{padding:14px 0;border-bottom:1px solid var(--f-line)}
+.fn-item:last-child{border-bottom:0}
+.fn-data{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--f-muted);font-weight:600}
+.fn-novo{display:inline-block;margin-left:6px;padding:0 8px;border-radius:999px;background:var(--f-noti,#c8432b);color:#fff;font-size:11px;letter-spacing:.04em;vertical-align:1px}
+.fn-item h3{font-family:var(--f-serif,Georgia,serif);font-weight:600;font-size:19px;line-height:1.2;margin:4px 0 6px;color:var(--f-ink)}
+.fn-item ul{margin:0;padding-left:20px}
+.fn-item li{margin:0 0 5px;line-height:1.4}
+.fn-foot{display:flex;justify-content:flex-end;padding:12px 22px 18px;flex:none;border-top:1px solid var(--f-line)}
+.fn-foot button{font:inherit;font-weight:600;padding:9px 20px;border-radius:999px;border:1px solid var(--f-line);background:var(--f-bg);color:var(--f-ink);cursor:pointer;margin:0;-webkit-text-fill-color:currentColor}
+/*NOTICIAS-CSS-FIM*/
+</style>
+</head>
+<body>
+<div class="pagina"><div id="topo"></div><main id="main"></main></div>
+<div id="flow" role="dialog" aria-modal="true" aria-label="Carta"><div class="pagina" id="flowIn"></div></div>
+<div id="relogio" role="dialog" aria-modal="true" aria-label="Relógio de xadrez"></div>
+<script>
+/*FAMILIA-JS-INICIO*/
+/* =====================================================================
+   FAMÍLIA DOS APPS: funções comuns (cartas e ficha).
+   Arquivo-mestre: Projetos Claude/familia/familia.js, copiado para cada
+   app por familia/aplicar.py entre as marcas FAMILIA-JS.
+   ===================================================================== */
+const fEsc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fSvg = d => `<svg viewBox="0 0 24 24" aria-hidden="true">${d||""}</svg>`;
+const fDots = (n, de=3) => n ? "●".repeat(Math.min(n,de)) + "○".repeat(Math.max(0,de-n)) : "";
+
+/* Uma carta. o = {c:cor, icone:svg, naipe, num, titulo, sub, meta, passo, nivel, de, feita, fechada, destaque, acao:"código onclick", rotulo} */
+function fCarta(o){
+  const cls = "f-carta" + (o.feita?" feita":"") + (o.fechada?" fechada":"") + (o.destaque?" destaque":"");
+  const tag = o.fechada ? "div" : "button";
+  const acao = (!o.fechada && o.acao) ? ` onclick="${fEsc(o.acao)}"` : "";
+  const aria = ` aria-label="${fEsc((o.naipe?o.naipe+": ":"")+o.titulo+(o.feita?" (feita)":"")+(o.fechada?" (fechada)":""))}"`;
+  const carta = `<${tag} class="${cls}" style="--c:${o.c}"${tag==="button"?' type="button"':""}${acao}${aria}>
+    <span class="fc-canto">${fSvg(o.icone)}<span>${fEsc(o.naipe||"")}${o.num!=null?" "+fEsc(o.num):""}</span></span>
+    <span class="fc-emb">${o.fechada?fSvg('<rect x="6" y="11" width="12" height="9" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M9 11V8a3 3 0 0 1 6 0v3" fill="none" stroke="currentColor" stroke-width="1.8"/>'):fSvg(o.icone)}</span>
+    <h3>${fEsc(o.titulo)}</h3>
+    ${o.sub?`<span class="fc-sub">${fEsc(o.sub)}</span>`:""}
+    ${o.meta?`<span class="fc-meta">${fEsc(o.meta)}</span>`:""}
+    ${o.passo?`<span class="fc-passo">${fEsc(o.passo)}</span>`:""}
+    ${o.nivel?`<span class="fc-dots">${fDots(o.nivel,o.de||3)}</span>`:""}
+  </${tag}>`;
+  return o.rotulo!=null ? `<div class="f-slot"><small>${fEsc(o.rotulo)}</small>${carta}</div>` : carta;
+}
+
+/* A ficha. o = {c, icone, kicker, titulo, info:[texto ou {t, on}], corpo:html, botoes:html} */
+function fFicha(o){
+  let d = document.getElementById("f-ficha");
+  if(!d){
+    d = document.createElement("dialog"); d.id = "f-ficha"; d.className = "f-ficha";
+    d.addEventListener("click", e => { if(e.target === d) d.close(); });
+    document.body.appendChild(d);
+  }
+  d.style.setProperty("--c", o.c);
+  d.setAttribute("aria-label", o.titulo);
+  d.innerHTML = `<div class="ff-head"><div class="ff-kicker">${fSvg(o.icone)}<span>${fEsc(o.kicker||"")}</span></div>
+    <h2>${fEsc(o.titulo)}</h2>
+    ${o.info&&o.info.length?`<div class="ff-info">${o.info.map(x=>typeof x==="string"?`<span>${fEsc(x)}</span>`:`<span class="ff-pill${x.on?" on":""}">${fEsc(x.t)}</span>`).join("")}</div>`:""}</div>
+    <div class="ff-body">${o.corpo||""}</div>
+    <div class="ff-foot">${o.botoes||""}<button type="button" class="${o.classeFechar||""}" onclick="fFechar()">Fechar</button></div>`;
+  if(!d.open) d.showModal();
+  d.querySelector(".ff-body").scrollTop = 0;
+}
+function fFechar(){ const d = document.getElementById("f-ficha"); if(d && d.open) d.close(); }
+/*FAMILIA-JS-FIM*/
+/*SONS-JS-INICIO*/
+/* =====================================================================
+   SONS DA FAMÍLIA: abertura e transição de cada app (Web Audio, sem arquivos).
+   Arquivo-mestre: Projetos Claude/familia/sons.js, copiado para cada
+   app por familia/aplicar.py entre as marcas SONS-JS.
+   Página de escuta: Projetos Claude/sons/index.html.
+   Cada app é uma nota do acorde Ré maior pentatônico; o Largo toca todas.
+   Uso no app:
+     fSomIniciar("galpao")      — id: largo, clareira, mirante, coxia, oficina,
+                                   varanda, galpao, claraboia, claustro, jardim, caramanchao
+     A abertura toca uma vez ao abrir. Se o navegador segura o som até um toque,
+     aparece a tela Entrar (ícone, nome, rua do app); tocar nela toca a abertura.
+     Vale também ao voltar depois de 10 min fora. A transição
+     toca ao trocar de aba (.f-abas button, .tabs [role=tab]) ou com fSomTransicao().
+     Ajustes: fSomAlternar() liga/desliga; fSomEstado() devolve "Ligado"/"Desligado";
+     elementos .fsom-estado recebem o texto. A escolha vale para todos os apps
+     (localStorage "familia-som", mesmo endereço clarejo.com.br).
+   ===================================================================== */
+(function(){
+const N={D3:146.83,E3:164.81,A3:220,B3:246.94,D4:293.66,E4:329.63,Fs4:369.99,A4:440,B4:493.88,D5:587.33,Fs5:739.99,A5:880,D6:1174.66,A6:1760};
+const VOL=0.4, CHAVE="familia-som";
+let ctx=null,out,wet,nbuf,APP=null,tocouAbertura=false,querAbertura=false,ultimaAbertura=0,saiuEm=0;
+
+const ligado=()=>{try{return localStorage.getItem(CHAVE)!=="0";}catch(e){return true;}};
+function A(){
+  if(!ctx){
+    const C=window.AudioContext||window.webkitAudioContext; if(!C) return null;
+    ctx=new C();
+    const comp=ctx.createDynamicsCompressor();comp.threshold.value=-14;comp.ratio.value=4;
+    out=ctx.createGain();out.gain.value=VOL;out.connect(comp);comp.connect(ctx.destination);
+    nbuf=ctx.createBuffer(1,ctx.sampleRate*2,ctx.sampleRate);
+    const d=nbuf.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;
+    wet=ctx.createConvolver();
+    const len=ctx.sampleRate*2.4,ir=ctx.createBuffer(2,len,ctx.sampleRate);
+    for(let c=0;c<2;c++){const x=ir.getChannelData(c);for(let i=0;i<len;i++)x[i]=(Math.random()*2-1)*Math.pow(1-i/len,3.2);}
+    wet.buffer=ir;wet.connect(out);
+    // o áudio só "acorda" num toque; quando acordar, toca a abertura que estava esperando
+    ctx.onstatechange=()=>{if(ctx.state==="running"&&querAbertura)tocaAbertura();};
+  }
+  if(ctx.state==="suspended")ctx.resume();
+  return ctx;
+}
+function route(n,rev){n.connect(out);if(rev){const s=ctx.createGain();s.gain.value=rev;n.connect(s);s.connect(wet);}}
+function env(p,t,o,dur){
+  p.setValueAtTime(0.0001,t);
+  if(o.pts){o.pts.forEach(([dt,v])=>p.linearRampToValueAtTime(Math.max(v,0.0001),t+dt));return;}
+  const a=o.a??0.005;p.linearRampToValueAtTime(o.g??0.2,t+a);p.exponentialRampToValueAtTime(0.0001,t+a+dur);
+}
+function tone(f,t,dur,o={}){
+  const os=ctx.createOscillator(),g=ctx.createGain();
+  os.type=o.type||"sine";os.frequency.setValueAtTime(f,t);
+  if(o.to)os.frequency.exponentialRampToValueAtTime(o.to,t+(o.glide||dur));
+  if(o.vib){const l=ctx.createOscillator(),lg=ctx.createGain();l.frequency.value=o.vib;lg.gain.value=f*0.007;
+    l.connect(lg);lg.connect(os.frequency);l.start(t);l.stop(t+dur+0.3);}
+  env(g.gain,t,o,dur);os.connect(g);route(g,o.rev??0.2);os.start(t);os.stop(t+dur+0.3);
+}
+function noise(t,dur,o={}){
+  const s=ctx.createBufferSource(),f=ctx.createBiquadFilter(),g=ctx.createGain();
+  s.buffer=nbuf;s.loop=true;f.type=o.type||"bandpass";f.Q.value=o.q??1;
+  f.frequency.setValueAtTime(o.f||1000,t);
+  if(o.fpts)o.fpts.forEach(([dt,v])=>f.frequency.linearRampToValueAtTime(v,t+dt));
+  else if(o.to)f.frequency.exponentialRampToValueAtTime(o.to,t+(o.glide||dur));
+  env(g.gain,t,o,dur);s.connect(f);f.connect(g);route(g,o.rev??0.15);
+  s.start(t,Math.random()*1.5);s.stop(t+dur+0.3);
+}
+const I={
+  taca(f,t,dur=2.6,g=.22){tone(f,t,dur,{g,a:.02,rev:.55});tone(f+1.3,t,dur,{g:g*.6,a:.02,rev:.55});
+    tone(f*2.32,t,dur*.45,{g:g*.22,a:.01,rev:.5});tone(f*4.25,t,dur*.2,{g:g*.08,a:.005,rev:.5});},
+  marimba(f,t,g=.3){tone(f,t,.7,{g,a:.002,rev:.2});tone(f*4,t,.12,{g:g*.3,a:.001});tone(f*9.8,t,.03,{g:g*.08,a:.001});},
+  celesta(f,t,g=.2,dur=1.3){tone(f,t,dur,{g,a:.002,rev:.45});tone(f*2,t,dur*.4,{g:g*.35,a:.002,rev:.45});tone(f*3.01,t,dur*.15,{g:g*.12,a:.001});},
+  tambor(f,t,g=.55){tone(f*2.2,t,.6,{g,to:f,glide:.05,a:.002,rev:.15});tone(f*2,t,.25,{g:g*.35,a:.002});noise(t,.035,{f:1800,q:.8,g:g*.45});},
+  chocalho(t,g=.18,dur=.22){noise(t,dur,{type:"highpass",f:5200,pts:[[0,0],[dur*.35,g],[dur,0]],rev:.1});},
+  madeira(f,t,g=.35){tone(f,t,.09,{g,a:.001,rev:.12});tone(f*2.72,t,.04,{g:g*.4,a:.001});noise(t,.018,{f:f*3,q:3,g:g*.35});},
+  clique(t,g=.25,f=3200){noise(t,.012,{f,q:2.5,g,a:.001});},
+  bigorna(f,t,g=.24){[1,2.41,3.86,5.3,6.9,8.6].forEach((r,i)=>tone(f*r,t,1.4/(1+i*.55),{g:g/(1+i*.45),a:.001,rev:.3}));noise(t,.03,{f:4200,q:1,g:g*.7});},
+  flauta(f,t,dur,g=.2){tone(f,t,dur,{pts:[[0,0],[.12,g],[dur-.25,g*.85],[dur,0]],vib:5,rev:.35});
+    tone(f*2,t,dur,{pts:[[0,0],[.12,g*.12],[dur,0]],rev:.35});
+    noise(t,dur,{f:f*2,q:2,pts:[[0,0],[.06,g*.35],[.3,g*.08],[dur,0]],rev:.3});},
+  vento(t,dur=1,g=.22){noise(t,dur,{f:300,q:1.2,fpts:[[dur*.5,900],[dur,450]],pts:[[0,0],[dur*.5,g],[dur,0]],rev:.3});},
+  folhas(t,g=.3){for(let i=0;i<7;i++){const dt=i*.03+Math.random()*.025;noise(t+dt,.025,{type:"highpass",f:3000+Math.random()*2500,g:g*(1-i*.08),a:.002});}},
+  sopro(t,g=.18,dur=.4){noise(t,dur,{type:"lowpass",f:700,to:250,pts:[[0,0],[dur*.35,g],[dur,0]],rev:.3});},
+  estalo(t,g=1){noise(t,.035,{f:2200,q:.7,g,a:.001,rev:.25});tone(1400,t,.03,{g:g*.25,a:.001});noise(t,.006,{type:"highpass",f:4000,g:g*.5,a:.001});},
+  gaveta(t,g=.4){noise(t,.12,{type:"lowpass",f:500,to:300,g:g*.6,a:.03});I.madeira(N.A3,t+.1,g*.8);},
+  dado(t,g=.3){[0,.085,.15,.2,.235,.26].forEach((dt,i)=>I.madeira(1100+Math.random()*500,t+dt,g*(1-i*.13)));},
+  catraca(t,n=4,g=.28){for(let i=0;i<n;i++){I.clique(t+i*.075,g,2600+i*120);tone(N.E3*6,t+i*.075,.03,{g:g*.15,a:.001});}},
+  lapis(t,g=.16){[[0,.09],[.11,.07],[.2,.12]].forEach(([dt,d])=>noise(t+dt,d,{f:3800+Math.random()*900,q:.9,pts:[[0,0],[.01,g],[d*.6,g*.7],[d,0]]}));},
+  pagina(t,g=.22){noise(t,.34,{f:1100,q:.6,fpts:[[.1,3200],[.34,5000]],pts:[[0,0],[.07,g],[.12,g*.35],[.2,g*.85],[.34,0]]});},
+  passaro(f,t,g=.12){tone(f,t,.08,{g,to:f*1.38,glide:.07,a:.008,rev:.3});tone(f*1.15,t+.12,.1,{g:g*.9,to:f*1.6,glide:.08,a:.008,rev:.3});},
+  gota(f,t,g=.3){tone(f,t,.14,{g,to:f*2.1,glide:.05,a:.001,rev:.45});},
+  pura(f,t,dur,g=.17){tone(f,t,dur,{pts:[[0,0],[.08,g],[dur*.6,g*.8],[dur,0]],rev:.4});tone(f*2,t,dur,{pts:[[0,0],[.08,g*.18],[dur,0]],rev:.4});},
+  brilho(t,g=.08){noise(t,.6,{type:"highpass",f:6000,pts:[[0,0],[.35,g],[.6,0]],rev:.5});}
+};
+const S={
+ clareira:{ping:t=>I.flauta(N.D4,t,.45,.18),
+   abrir:t=>{I.vento(t,.9);I.flauta(N.A3,t+.45,.35,.16);I.flauta(N.D4,t+.72,.75,.2);},transicao:t=>I.folhas(t)},
+ mirante:{ping:t=>I.taca(N.D5,t,1.2,.16),
+   abrir:t=>{I.sopro(t,.12,.35);I.taca(N.D5,t+.25,2.8,.22);},transicao:t=>I.sopro(t,.5,.45)},
+ coxia:{ping:t=>I.tambor(N.D3,t,.45),
+   abrir:t=>{I.tambor(N.D3,t,.6);I.tambor(N.D3,t+.26,.35);I.chocalho(t+.5,.2,.26);},transicao:t=>I.estalo(t)},
+ oficina:{ping:t=>I.madeira(N.A3,t,.4),
+   abrir:t=>{I.madeira(N.A4,t,.35);I.madeira(N.A4,t+.14,.3);I.clique(t+.42,.3,2800);I.clique(t+.47,.25,3400);I.madeira(N.A3,t+.62,.45);tone(N.A3,t+.62,.5,{g:.08,a:.003,rev:.2});},
+   transicao:t=>I.gaveta(t)},
+ varanda:{ping:t=>I.marimba(N.Fs4,t),
+   abrir:t=>{I.marimba(N.A3,t,.28);I.marimba(N.D4,t+.12,.28);I.marimba(N.Fs4,t+.24,.32);},transicao:t=>I.dado(t)},
+ galpao:{ping:t=>I.bigorna(N.E3,t,.16),
+   abrir:t=>{I.catraca(t,4);I.bigorna(N.E3,t+.38,.24);},transicao:t=>{I.clique(t,1.4,2400);I.madeira(N.E3*8,t,.5);}},
+ claraboia:{ping:t=>I.celesta(N.Fs5,t,.15,.9),
+   abrir:t=>{I.brilho(t);I.celesta(N.B4,t+.15,.15);I.celesta(N.D5,t+.28,.15);I.celesta(N.Fs5,t+.41,.18,1.6);I.celesta(N.D6,t+.62,.05,.5);I.celesta(N.Fs5*2,t+.7,.04,.5);},
+   transicao:t=>I.lapis(t)},
+ claustro:{ping:t=>{I.pura(N.E4,t,.5,.12);I.pura(N.B4,t,.5,.08);},
+   abrir:t=>{I.pura(N.E4,t,1.4);I.pura(N.B4,t+.32,1.1);},transicao:t=>I.pagina(t)},
+ caramanchao:{ping:t=>{I.madeira(N.B3,t,.4);I.clique(t,.12,1800);},
+   abrir:t=>{I.madeira(N.B3,t,.38);I.clique(t,.14,1800);I.madeira(N.B3*1.5,t+.34,.32);I.clique(t+.34,.12,2100);I.pura(N.B3,t+.62,1.2,.08);I.pura(N.Fs4,t+.62,1.2,.05);},
+   transicao:t=>{I.madeira(N.B3*2,t,.22);I.clique(t,.08,2000);}},
+ jardim:{ping:t=>I.gota(N.A4,t,.28),
+   abrir:t=>{I.passaro(N.A6*1.2,t);I.gota(N.A4,t+.5);I.gota(N.A5,t+.78,.18);},transicao:t=>I.gota(N.A5,t,.6)}
+};
+const ORDEM=["coxia","galpao","oficina","clareira","claustro","varanda","jardim","mirante","claraboia"];
+S.largo={
+  abrir:t=>{ORDEM.forEach((id,i)=>S[id].ping(t+i*.11));[N.D3,N.A3,N.Fs4,N.D5].forEach(f=>I.pura(f,t+ORDEM.length*.11,1.6,.07));},
+  transicao:(t,alvo)=>{(S[alvo]&&S[alvo].ping?S[alvo]:S.mirante).ping(t);}
+};
+
+function tocar(tipo,alvo){
+  if(!APP||!ligado())return;
+  const c=A();if(!c)return;
+  const vai=()=>{try{S[APP][tipo](c.currentTime+0.03,alvo);}catch(e){}};
+  if(c.state==="running")vai();else c.resume().then(()=>{if(c.state==="running")vai();}).catch(()=>{});
+}
+function tocaAbertura(){
+  querAbertura=false;
+  fechaEntrada();
+  if(!APP||!ligado()||tocouAbertura)return;
+  tocouAbertura=true;ultimaAbertura=Date.now();
+  try{S[APP].abrir(ctx.currentTime+0.03);}catch(e){}
+}
+
+/* ---------- tela de entrada: só aparece quando o navegador segura o som até um toque ---------- */
+const ENTRADA={
+  largo:{nome:"Largo",rua:"A praça de todos os apps",cor:"#1f2326",fundo:"#ebe7df"},
+  clareira:{nome:"Clareira",rua:"Corpo",cor:"#3d5a4a",fundo:"#f3ede2"},
+  mirante:{nome:"Mirante",rua:"Contemplação",cor:"#7a5a2e",fundo:"#e4eee1"},
+  coxia:{nome:"Coxia",rua:"Expressão",cor:"#791F1F",fundo:"#141312",tinta:"#efe6d4"},
+  oficina:{nome:"Oficina",rua:"Trabalho",cor:"#2f5d8a",fundo:"#dde8f3"},
+  varanda:{nome:"Varanda",rua:"Convívio",cor:"#a5492f",fundo:"#f4e5dd"},
+  claraboia:{nome:"Claraboia",rua:"Belas artes",cor:"#5b4b8a",fundo:"#f5f2ea"},
+  galpao:{nome:"Galpão",rua:"Mãos",cor:"#4b5563",fundo:"#e6e6e2"},
+  claustro:{nome:"Claustro",rua:"Estudo",cor:"#6b6658",fundo:"#efece4"},
+  jardim:{nome:"Jardim",rua:"Vida em comum",cor:"#7d6a4f",fundo:"#f1ece3"},
+  caramanchao:{nome:"Caramanchão",rua:"Jogos de tabuleiro",cor:"#4b3527",fundo:"#f4efe6"}
+};
+let entradaEl=null;
+function mostraEntrada(){
+  if(entradaEl||tocouAbertura||!ligado())return;
+  if(!document.body){document.addEventListener("DOMContentLoaded",mostraEntrada,{once:true});return;}
+  const e=ENTRADA[APP];if(!e)return;
+  if(!document.getElementById("fsom-css")){
+    const st=document.createElement("style");st.id="fsom-css";
+    st.textContent=`.fsom-entrada{position:fixed;inset:0;z-index:2147483000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;
+      padding:24px;text-align:center;background:var(--fe-fundo);color:var(--fe-tinta);cursor:pointer;transition:opacity .35s ease;-webkit-tap-highlight-color:transparent}
+      .fsom-entrada.sai{opacity:0;pointer-events:none}
+      .fsom-entrada img{width:84px;height:84px;border-radius:20px;box-shadow:0 6px 22px rgba(0,0,0,.14)}
+      .fsom-entrada h1{margin:6px 0 0;font:600 2.4rem/1.1 Fraunces,Georgia,serif;color:var(--fe-tinta);letter-spacing:.01em}
+      .fsom-entrada p{margin:0;font:400 1rem/1.4 "Source Sans 3",system-ui,sans-serif;opacity:.7}
+      .fsom-entrada button{margin-top:18px;font:600 1.05rem "Source Sans 3",system-ui,sans-serif;border:0;border-radius:999px;padding:12px 38px;
+        background:var(--fe-cor);color:#fff;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.15)}
+      .fsom-entrada button:focus-visible{outline:3px solid var(--fe-tinta);outline-offset:3px}
+      @media (prefers-reduced-motion:reduce){.fsom-entrada{transition:none}}`;
+    document.head.appendChild(st);
+  }
+  const d=document.createElement("div");
+  d.className="fsom-entrada";d.setAttribute("role","dialog");d.setAttribute("aria-label",e.nome);
+  d.style.setProperty("--fe-fundo",e.fundo);d.style.setProperty("--fe-tinta",e.tinta||"#1f2326");d.style.setProperty("--fe-cor",e.cor);
+  d.innerHTML=`<img src="icone.svg" alt="" onerror="this.remove()"><h1>${e.nome}</h1><p>${e.rua}</p><button type="button">Entrar</button>`;
+  // qualquer toque na tela entra (o pointerdown geral já acorda o áudio)
+  d.addEventListener("click",ev=>{ev.stopPropagation();abertura();fechaEntrada();});
+  document.body.appendChild(d);entradaEl=d;
+  try{d.querySelector("button").focus({preventScroll:true});}catch(err){}
+}
+function fechaEntrada(){
+  const d=entradaEl;if(!d)return;entradaEl=null;
+  d.classList.add("sai");setTimeout(()=>d.remove(),400);
+}
+function abertura(){
+  if(tocouAbertura||!ligado())return;
+  querAbertura=true;
+  const c=A();if(c&&c.state==="running")tocaAbertura();
+}
+function marcaEstado(){document.querySelectorAll(".fsom-estado").forEach(e=>e.textContent=window.fSomEstado());}
+
+window.fSomIniciar=function(id){
+  APP=S[id]?id:null;if(!APP)return;
+  // tenta tocar já (app instalado ou site já usado costuma permitir); senão, no primeiro toque
+  if(!(navigator.getAutoplayPolicy&&navigator.getAutoplayPolicy("audiocontext")==="disallowed")){
+    try{abertura();}catch(e){}
+  }
+  // se o navegador segurou o som, mostra a tela Entrar (some sozinha se o som acordar)
+  if(!tocouAbertura&&ligado()&&(window.AudioContext||window.webkitAudioContext))mostraEntrada();
+  const primeiro=()=>{abertura();};
+  document.addEventListener("pointerdown",primeiro,{capture:true});
+  document.addEventListener("keydown",primeiro,{capture:true});
+  // transição ao trocar de aba
+  document.addEventListener("click",e=>{
+    const b=e.target.closest&&e.target.closest(".f-abas button,.tabs [role=tab]");
+    if(!b||b.getAttribute("aria-selected")==="true")return;
+    if(Date.now()-ultimaAbertura<700)return; // o mesmo toque que abriu
+    tocar("transicao");
+  },true);
+  // voltar depois de 10 min fora: abertura de novo
+  document.addEventListener("visibilitychange",()=>{
+    if(document.hidden){saiuEm=Date.now();return;}
+    if(saiuEm&&Date.now()-saiuEm>600000){tocouAbertura=false;abertura();if(!tocouAbertura)mostraEntrada();}
+  });
+  marcaEstado();
+};
+window.fSomTransicao=function(alvo){if(Date.now()-ultimaAbertura>=700)tocar("transicao",alvo);};
+window.fSomLigado=ligado;
+window.fSomEstado=()=>ligado()?"Ligado":"Desligado";
+window.fSomAlternar=function(){
+  const novo=!ligado();try{localStorage.setItem(CHAVE,novo?"1":"0");}catch(e){}
+  marcaEstado();
+  if(novo){tocouAbertura=true;querAbertura=false;ultimaAbertura=0;tocar("transicao","mirante");}
+  return novo;
+};
+})();
+/*SONS-JS-FIM*/
+/*NOTICIAS-JS-INICIO*/
+/* =====================================================================
+   NOTÍCIAS: as novidades de cada atualização (comum aos cinco apps).
+   Arquivo-mestre: Projetos Claude/familia/noticias.js, copiado para cada
+   app por familia/aplicar.py entre as marcas NOTICIAS-JS.
+   Uso no app:
+     const NOTICIAS = [{id:"2026-12-01", titulo:"…", itens:["…","…"]}, …]  (mais recente primeiro;
+       id = data AAAA-MM-DD, com sufixo -b, -c se houver duas no mesmo dia)
+     fNotiIniciar({lista:NOTICIAS, chave:"app-noticias", app:"Nome", artigo:"na", jaUsava:true/false});
+   O botão ⚙ e o item "Notícias" dos ajustes levam a classe "f-noti-ponto"
+   (ganham um ponto no canto quando há novidade; <span class="fni-ponto"></span> é um ponto em linha) e chamam fNoticias(). Um elemento com a
+   classe "fni-sub" recebe o resumo ("1 novidade · 1 de dezembro de 2026").
+   ===================================================================== */
+let F_NOTI = null;
+const fNotiEsc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fNotiData = id => { const m = /^(\d{4})-(\d\d)-(\d\d)/.exec(id||""); if(!m) return id||"";
+  return new Date(+m[1], +m[2]-1, +m[3]).toLocaleDateString("pt-BR", {day:"numeric", month:"long", year:"numeric"}); };
+
+function fNotiIniciar(o){
+  F_NOTI = o;
+  let visto = null;
+  try{ visto = localStorage.getItem(o.chave); }catch(e){}
+  if(visto == null){
+    /* primeira vez com Notícias: quem já usava o app vê a última novidade; quem chegou agora não vê nada marcado */
+    const ref = o.lista[o.jaUsava ? 1 : 0];
+    visto = ref ? ref.id : "";
+    fNotiGuardar(visto);
+  }
+  F_NOTI.visto = visto;
+  fNotiMarca();
+  if(fNotiNovas() > 0) setTimeout(fNotiAviso, 900);
+}
+function fNotiGuardar(id){ if(F_NOTI) F_NOTI.visto = id; try{ localStorage.setItem(F_NOTI.chave, id); }catch(e){} }
+function fNotiNovas(){
+  if(!F_NOTI) return 0;
+  const i = F_NOTI.lista.findIndex(n => n.id === F_NOTI.visto);
+  return i < 0 ? F_NOTI.lista.length : i;
+}
+function fNotiMarca(){
+  document.documentElement.classList.toggle("f-noti-tem", fNotiNovas() > 0);
+  document.querySelectorAll(".fni-sub").forEach(e => e.textContent = fNotiResumo());
+}
+function fNotiVisto(){
+  if(F_NOTI && F_NOTI.lista[0]) fNotiGuardar(F_NOTI.lista[0].id);
+  fNotiMarca();
+  const a = document.getElementById("f-noti-aviso"); if(a) a.remove();
+}
+/* texto curto para o item dos ajustes */
+function fNotiResumo(){
+  if(!F_NOTI || !F_NOTI.lista[0]) return "";
+  const n = fNotiNovas();
+  return (n ? (n === 1 ? "1 novidade · " : n + " novidades · ") : "Última: ") + fNotiData(F_NOTI.lista[0].id);
+}
+
+/* aviso discreto no pé da tela, uma vez, depois de uma atualização */
+function fNotiAviso(){
+  if(document.getElementById("f-noti-aviso") || fNotiNovas() === 0) return;
+  const d = document.createElement("div");
+  d.id = "f-noti-aviso"; d.setAttribute("role", "status");
+  d.innerHTML = `<button type="button" class="fna-ver"><b>Novidades ${fNotiEsc(F_NOTI.artigo||"no")} ${fNotiEsc(F_NOTI.app||"app")}</b><small>${fNotiEsc(F_NOTI.lista[0].titulo)} ›</small></button>
+    <button type="button" class="fna-x" aria-label="Dispensar">×</button>`;
+  d.querySelector(".fna-ver").onclick = fNoticias;
+  d.querySelector(".fna-x").onclick = fNotiVisto;
+  document.body.appendChild(d);
+  setTimeout(() => d.remove(), 15000);
+}
+
+/* a lista completa */
+function fNoticias(){
+  if(!F_NOTI) return;
+  const novas = fNotiNovas();
+  let d = document.getElementById("f-noti");
+  if(!d){
+    d = document.createElement("dialog"); d.id = "f-noti"; d.className = "f-noti";
+    d.addEventListener("click", e => { if(e.target === d) d.close(); });
+    document.body.appendChild(d);
+  }
+  d.setAttribute("aria-label", "Notícias");
+  d.innerHTML = `<div class="fn-head"><div class="fn-kicker">${fNotiEsc(F_NOTI.app||"")}</div><h2>Notícias</h2>
+      <p>O que mudou em cada atualização.</p></div>
+    <div class="fn-body">${F_NOTI.lista.map((n, i) => `<section class="fn-item${i < novas ? " nova" : ""}">
+        <div class="fn-data">${fNotiEsc(fNotiData(n.id))}${i < novas ? ' <span class="fn-novo">novo</span>' : ""}</div>
+        <h3>${fNotiEsc(n.titulo)}</h3>
+        ${n.itens && n.itens.length ? `<ul>${n.itens.map(t => `<li>${fNotiEsc(t)}</li>`).join("")}</ul>` : ""}
+      </section>`).join("")}</div>
+    <div class="fn-foot"><button type="button" onclick="document.getElementById('f-noti').close()">Fechar</button></div>`;
+  if(!d.open) d.showModal();
+  d.querySelector(".fn-body").scrollTop = 0;
+  fNotiVisto();
+  if(typeof F_NOTI.depois === "function") F_NOTI.depois();
+}
+/*NOTICIAS-JS-FIM*/
+
+const NOTICIAS = [
+  {id:"2026-12-03", titulo:"O Caramanchão abriu", itens:[
+    "Primeira ala: o xadrez. A Porta \"Primeiras partidas\", a escada Mates e um problema por dia.",
+    "As partidas são no tabuleiro de verdade. O app ensina, propõe problemas, anota e ajuda a rever. Ele não joga contra você e não dá placar.",
+    "Para quando a derrota pesa, a faixa \"Perdi de novo\", logo abaixo das abas."
+  ]}
+];
+
+/*MOTOR-INICIO*/
+/* =====================================================================
+   Motor de regras do xadrez do Caramanchão.
+   Tradução de verificar-problemas.py para JavaScript: confere lances, xeque,
+   mate, afogamento e mate forçado em 1 ou 2. NÃO JOGA: não escolhe lances,
+   não avalia posições. Testes: node app-caramanchao/testar-motor.js
+   Entra no index.html por gerar-dados.py (entre as marcas MOTOR-INICIO/FIM).
+   Casas: índice 0..63 = linha*8 + coluna (a1 = 0, h8 = 63).
+   ===================================================================== */
+const Xadrez = (() => {
+  const ARQ = "abcdefgh", INICIAL = "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1";
+  const DIR = { n:[[1,2],[2,1],[2,-1],[1,-2],[-1,-2],[-2,-1],[-2,1],[-1,2]],
+                b:[[1,1],[1,-1],[-1,1],[-1,-1]], r:[[1,0],[-1,0],[0,1],[0,-1]] };
+  DIR.q = DIR.b.concat(DIR.r); DIR.k = DIR.q;
+  const LETRAS = { pt:{k:"R", q:"D", r:"T", b:"B", n:"C"}, en:{k:"K", q:"Q", r:"R", b:"B", n:"N"} };
+  const branca = p => p === p.toUpperCase();
+  const col = i => i & 7, lin = i => i >> 3, idx = (f, r) => r * 8 + f;
+  const nome = i => ARQ[col(i)] + (lin(i) + 1);
+  const casa = s => idx(ARQ.indexOf(s[0]), +s[1] - 1);
+  const dentro = (f, r) => f >= 0 && f < 8 && r >= 0 && r < 8;
+
+  function lerFEN(fen){
+    const c = fen.trim().split(/\s+/), t = new Array(64).fill(null);
+    c[0].split("/").forEach((linha, k) => { let f = 0;
+      for(const ch of linha){ if(/\d/.test(ch)) f += +ch; else { t[idx(f, 7 - k)] = ch; f++; } } });
+    return { t, vez:c[1] || "w", roque:c[2] && c[2] !== "-" ? c[2] : "", ep:c[3] && c[3] !== "-" ? casa(c[3]) : null,
+             meio:+(c[4] || 0), num:+(c[5] || 1) };
+  }
+  function fen(p){
+    const rows = [];
+    for(let r = 7; r >= 0; r--){ let s = "", e = 0;
+      for(let f = 0; f < 8; f++){ const x = p.t[idx(f, r)]; if(x){ if(e){ s += e; e = 0; } s += x; } else e++; }
+      if(e) s += e; rows.push(s); }
+    return `${rows.join("/")} ${p.vez} ${p.roque || "-"} ${p.ep == null ? "-" : nome(p.ep)} ${p.meio} ${p.num}`;
+  }
+  function atacada(p, i, porBrancas){
+    const f = col(i), r = lin(i);
+    for(const [dx, dy] of DIR.n){ const x = f + dx, y = r + dy;
+      if(dentro(x, y)){ const q = p.t[idx(x, y)]; if(q && q.toLowerCase() === "n" && branca(q) === porBrancas) return true; } }
+    for(const [tipo, ds] of [["b", DIR.b], ["r", DIR.r]]){
+      for(const [dx, dy] of ds){ let x = f + dx, y = r + dy;
+        while(dentro(x, y)){ const q = p.t[idx(x, y)];
+          if(q){ if(branca(q) === porBrancas){ const l = q.toLowerCase();
+              if(l === tipo || l === "q" || (l === "k" && Math.abs(x - f) <= 1 && Math.abs(y - r) <= 1)) return true; }
+            break; }
+          x += dx; y += dy; } } }
+    const dy = porBrancas ? -1 : 1;
+    for(const dx of [-1, 1]){ const x = f + dx, y = r + dy;
+      if(dentro(x, y)){ const q = p.t[idx(x, y)]; if(q && q.toLowerCase() === "p" && branca(q) === porBrancas) return true; } }
+    return false;
+  }
+  const rei = (p, brancas) => p.t.indexOf(brancas ? "K" : "k");
+  function emXeque(p, brancas){ const b = brancas == null ? p.vez === "w" : brancas; const k = rei(p, b); return k >= 0 && atacada(p, k, !b); }
+
+  function pseudo(p){
+    const b = p.vez === "w", out = [];
+    for(let i = 0; i < 64; i++){ const pc = p.t[i]; if(!pc || branca(pc) !== b) continue;
+      const tp = pc.toLowerCase(), f = col(i), r = lin(i);
+      if(tp === "p"){
+        const d = b ? 1 : -1, ini = b ? 1 : 6, ult = b ? 7 : 0, alvos = [];
+        if(dentro(f, r + d) && !p.t[idx(f, r + d)]){ alvos.push(idx(f, r + d));
+          if(r === ini && !p.t[idx(f, r + 2 * d)]) alvos.push(idx(f, r + 2 * d)); }
+        for(const dx of [-1, 1]){ if(!dentro(f + dx, r + d)) continue; const a = idx(f + dx, r + d), q = p.t[a];
+          if((q && branca(q) !== b) || a === p.ep) alvos.push(a); }
+        for(const a of alvos){ if(lin(a) === ult) for(const pr of "qrbn") out.push({de:i, para:a, pr}); else out.push({de:i, para:a, pr:null}); }
+      } else {
+        const desliza = "brq".includes(tp);
+        for(const [dx, dy] of DIR[tp]){ let x = f + dx, y = r + dy;
+          while(dentro(x, y)){ const q = p.t[idx(x, y)];
+            if(q && branca(q) === b) break;
+            out.push({de:i, para:idx(x, y), pr:null});
+            if(q || !desliza) break; x += dx; y += dy; } }
+        if(tp === "k"){ const l = b ? 0 : 7;
+          if(i === idx(4, l) && !emXeque(p, b)){
+            for(const [lado, torre, passa, livres] of [[b ? "K" : "k", 7, [5, 6], [5, 6]], [b ? "Q" : "q", 0, [3, 2], [1, 2, 3]]]){
+              if(p.roque.includes(lado) && p.t[idx(torre, l)] === (b ? "R" : "r") && livres.every(x => !p.t[idx(x, l)])
+                 && !passa.some(x => atacada(p, idx(x, l), !b))) out.push({de:i, para:idx(passa[1], l), pr:null, roque:true}); } } }
+      } }
+    return out;
+  }
+  function jogar(p, m){
+    const t = p.t.slice(), pc = t[m.de], b = branca(pc), tp = pc.toLowerCase(), cap = t[m.para];
+    t[m.de] = null;
+    let comeuEp = false;
+    if(tp === "p" && m.para === p.ep){ t[idx(col(m.para), lin(m.de))] = null; comeuEp = true; }
+    if(tp === "k" && Math.abs(col(m.para) - col(m.de)) === 2){ const l = lin(m.de);
+      if(col(m.para) === 6){ t[idx(5, l)] = t[idx(7, l)]; t[idx(7, l)] = null; } else { t[idx(3, l)] = t[idx(0, l)]; t[idx(0, l)] = null; } }
+    t[m.para] = m.pr ? (b ? m.pr.toUpperCase() : m.pr) : pc;
+    let tira = "";
+    if(pc === "K") tira += "KQ"; if(pc === "k") tira += "kq";
+    for(const [c, l] of [[0, "Q"], [7, "K"], [56, "q"], [63, "k"]]) if(m.de === c || m.para === c) tira += l;
+    return { t, vez:b ? "b" : "w", roque:[...p.roque].filter(x => !tira.includes(x)).join(""),
+             ep:tp === "p" && Math.abs(lin(m.para) - lin(m.de)) === 2 ? idx(col(m.de), (lin(m.de) + lin(m.para)) / 2) : null,
+             meio:(tp === "p" || cap || comeuEp) ? 0 : p.meio + 1, num:b ? p.num : p.num + 1 };
+  }
+  const legais = p => pseudo(p).filter(m => !emXeque(jogar(p, m), branca(p.t[m.de])));
+  const mate = p => emXeque(p) && legais(p).length === 0;
+  const afogado = p => !emXeque(p) && legais(p).length === 0;
+  const uci = m => nome(m.de) + nome(m.para) + (m.pr || "");
+  function deUci(p, s){ return legais(p).find(m => uci(m) === s.trim().toLowerCase()) || null; }
+  /* posição impossível: o lado que não joga está em xeque, ou falta um rei */
+  const impossivel = p => rei(p, true) < 0 || rei(p, false) < 0 || emXeque(p, p.vez !== "w");
+
+  /* lances que forçam mate em até n lances, contra qualquer defesa (n = 1 ou 2) */
+  function mataEm(p, n){
+    const chaves = [];
+    for(const m of legais(p)){ const d = jogar(p, m);
+      if(mate(d)){ chaves.push(uci(m)); continue; }
+      if(n === 1) continue;
+      const rs = legais(d); if(!rs.length) continue;
+      if(rs.every(r => mataEm(jogar(d, r), n - 1).length)) chaves.push(uci(m)); }
+    return chaves;
+  }
+
+  /* notação algébrica (português por padrão: R D T B C) */
+  function san(p, m, lingua = "pt"){
+    const L = LETRAS[lingua] || LETRAS.pt, pc = p.t[m.de], tp = pc.toLowerCase();
+    let s;
+    if(m.roque || (tp === "k" && Math.abs(col(m.para) - col(m.de)) === 2)) s = col(m.para) === 6 ? "O-O" : "O-O-O";
+    else {
+      const cap = !!p.t[m.para] || (tp === "p" && m.para === p.ep);
+      if(tp === "p"){ s = (cap ? ARQ[col(m.de)] + "x" : "") + nome(m.para) + (m.pr ? "=" + L[m.pr] : ""); }
+      else {
+        const outros = legais(p).filter(o => o.para === m.para && o.de !== m.de && p.t[o.de] === pc);
+        let dis = "";
+        if(outros.length){ const mesmaCol = outros.some(o => col(o.de) === col(m.de)), mesmaLin = outros.some(o => lin(o.de) === lin(m.de));
+          dis = !mesmaCol ? ARQ[col(m.de)] : !mesmaLin ? String(lin(m.de) + 1) : nome(m.de); }
+        s = L[tp] + dis + (cap ? "x" : "") + nome(m.para);
+      } }
+    const d = jogar(p, m);
+    return s + (mate(d) ? "#" : emXeque(d) ? "+" : "");
+  }
+  const limpa = s => s.replace(/[+#!?]/g, "").replace(/0-0-0/g, "O-O-O").replace(/0-0/g, "O-O").replace(/e\.?p\.?$/i, "").trim();
+  function lerLance(p, texto){
+    const s = limpa(texto); if(!s) return null;
+    if(/^[a-h][1-8][a-h][1-8][qrbn]?$/i.test(s)) return deUci(p, s);
+    for(const m of legais(p)) for(const l of ["pt", "en"]){ if(limpa(san(p, m, l)) === s) return m; }
+    return null;
+  }
+  /* lê uma partida em notação (PGN ou lista de lances); devolve {lances:[uci], erro} */
+  function lerPartida(texto, iniFen = INICIAL){
+    let s = texto.replace(/\[[^\]]*\]/g, " ").replace(/\{[^}]*\}/g, " ").replace(/\([^)]*\)/g, " ").replace(/;[^\n]*/g, " ");
+    s = s.replace(/\d+\.(\.\.)?/g, " ");
+    let p = lerFEN(iniFen); const lances = [];
+    for(const tk of s.split(/\s+/).filter(Boolean)){
+      if(/^(1-0|0-1|1\/2-1\/2|½-½|\*|\$\d+)$/.test(tk)) continue;
+      const m = lerLance(p, tk);
+      if(!m) return { lances, erro:`Não entendi o lance ${lances.length + 1} ("${tk}").` };
+      lances.push(uci(m)); p = jogar(p, m);
+    }
+    return { lances, erro:null };
+  }
+  /* exporta em PGN (letras em inglês, como pede o padrão) */
+  function pgn(lances, cab = {}, iniFen = INICIAL){
+    let p = lerFEN(iniFen); const corpo = [];
+    lances.forEach((u, k) => { const m = deUci(p, u); if(!m) return;
+      if(p.vez === "w") corpo.push(p.num + "."); else if(k === 0) corpo.push(p.num + "...");
+      corpo.push(san(p, m, "en")); p = jogar(p, m); });
+    const res = cab.Result || "*";
+    const h = Object.entries(Object.assign({Event:"Partida", Site:"?", Date:"????.??.??", White:"?", Black:"?", Result:res}, cab))
+      .map(([k, v]) => `[${k} "${String(v).replace(/"/g, "'")}"]`).join("\n");
+    return h + "\n\n" + corpo.join(" ") + " " + res + "\n";
+  }
+  return { INICIAL, ARQ, lerFEN, fen, nome, casa, col, lin, idx, branca, atacada, emXeque, legais, jogar, mate, afogado,
+           uci, deUci, impossivel, mataEm, san, lerLance, lerPartida, pgn, rei };
+})();
+/*MOTOR-FIM*/
+/*DADOS-INICIO*/
+const PROBLEMAS = [{"id": "MT-1a", "nome": "O corredor", "fonte": "nossa: corredor", "fen": "6k1/5ppp/8/8/8/8/5PPP/R5K1 w - - 0 1", "linha": ["a1a8"], "em": 1, "solucoes": ["a1a8"], "antes": [], "dica": "O rei preto está preso atrás dos próprios peões. Qual peça chega à última fileira?"}, {"id": "MT-1b", "nome": "A escada de torres", "fonte": "nossa: escada de torres", "fen": "6k1/R7/8/8/8/8/8/1R4K1 w - - 0 1", "linha": ["b1b8"], "em": 1, "solucoes": ["b1b8"], "antes": [], "dica": "Uma torre já fecha a sétima fileira. A outra pode fechar a oitava."}, {"id": "MT-1c", "nome": "A dama com o rei", "fonte": "nossa: dama com o rei", "fen": "1k6/8/1K6/8/8/8/4Q3/8 w - - 0 1", "linha": ["e2e8"], "em": 1, "solucoes": ["e2e8"], "antes": [], "dica": "A dama dá xeque de longe, na fileira do rei; o seu rei tira as casas da frente."}, {"id": "MT-1d", "nome": "O beijo da dama", "fonte": "nossa: o beijo da dama", "fen": "6k1/5p1p/5PpQ/8/8/8/8/6K1 w - - 0 1", "linha": ["h6g7"], "em": 1, "solucoes": ["h6g7"], "antes": [], "dica": "A dama encosta no rei, protegida pelo peão. É o beijo da dama."}, {"id": "MT-1e", "nome": "Torre e rei", "fonte": "nossa: torre com o rei", "fen": "k7/8/K7/8/8/8/8/7R w - - 0 1", "linha": ["h1h8"], "em": 1, "solucoes": ["h1h8"], "antes": [], "dica": "O seu rei já tira duas casas do rei preto. Falta a torre."}, {"id": "MT-2a", "nome": "O mate sufocado", "fonte": "nossa: mate sufocado", "fen": "6rk/6pp/8/6N1/8/8/8/6K1 w - - 0 1", "linha": ["g5f7"], "em": 1, "solucoes": ["g5f7"], "antes": [], "dica": "O rei está cercado pelas próprias peças. Só o cavalo pula por cima."}, {"id": "MT-2b", "nome": "O mate árabe", "fonte": "nossa: mate árabe (torre e cavalo)", "fen": "7k/1R6/5N2/8/8/8/8/6K1 w - - 0 1", "linha": ["b7h7"], "em": 1, "solucoes": ["b7h7"], "antes": [], "dica": "O cavalo protege a torre e tira uma casa do rei. A torre vai até o rei."}, {"id": "MT-2c", "nome": "O peão com o rei", "fonte": "nossa: o peão com o rei", "fen": "7k/5K1p/6P1/8/8/8/8/8 w - - 0 1", "linha": ["g6g7"], "em": 1, "solucoes": ["g6g7"], "antes": [], "dica": "O peão também dá xeque. O seu rei protege a casa onde ele chega."}, {"id": "MT-2d", "nome": "Torre e bispo de longe", "fonte": "nossa: torre com o bispo de longe", "fen": "6k1/5p1p/6p1/8/8/8/1B6/3R2K1 w - - 0 1", "linha": ["d1d8"], "em": 1, "solucoes": ["d1d8"], "antes": [], "dica": "O bispo, lá de longe, tira a casa g7. A torre vai à última fileira."}, {"id": "GR-1", "nome": "Greco: o bispo em g6", "fonte": "Greco/Lewis 1819 (1.e4 b6)", "fen": "rn1qkb1r/p1ppp2P/1p6/7n/3P4/3B4/PPP2PbP/RNB1K1NR w KQkq - 0 1", "linha": ["d3g6"], "em": 1, "solucoes": ["d3g6"], "antes": ["e2e4", "b7b6", "d2d4", "c8b7", "f1d3", "f7f5", "e4f5", "b7g2", "d1h5", "g7g6", "f5g6", "g8f6", "g6h7", "f6h5"], "dica": "O bispo vai a uma casa onde o peão já não protege o rei."}, {"id": "GR-2", "nome": "Greco: o rei que subiu", "fonte": "Greco/Lewis 1819 (1.e4 e6, o sacrifício em h7)", "fen": "r1bq1r2/ppppbpp1/2n1p3/3nPkNP/3P4/8/PPP2PP1/RNBQK2R w KQ - 0 1", "linha": ["g2g4"], "em": 1, "solucoes": ["g2g4"], "antes": ["e2e4", "e7e6", "d2d4", "g8f6", "f1d3", "b8c6", "g1f3", "f8e7", "h2h4", "e8g8", "e4e5", "f6d5", "d3h7", "g8h7", "f3g5", "h7g6", "h4h5", "g6f5"], "dica": "Um peão também dá mate. O rei preto subiu demais."}, {"id": "GR-3", "nome": "Greco: o cavalo em f7", "fonte": "Greco/Lewis 1819 (1.e4 e5 2.Cf3 Df6, terceira variação)", "fen": "rnbk1b1r/pppp2p1/5np1/4N3/5q2/8/PPPP1PPP/RNBQR1K1 w - - 0 1", "linha": ["e5f7"], "em": 1, "solucoes": ["e5f7"], "antes": ["e2e4", "e7e5", "g1f3", "d8f6", "f1c4", "f6g6", "e1g1", "g6e4", "c4f7", "e8d8", "f3e5", "g8f6", "f1e1", "e4f4", "f7g6", "h7g6"], "dica": "O cavalo ataca o rei e também a dama preta."}, {"id": "MT-4a", "nome": "O lance de espera", "fonte": "nossa: o lance de espera", "fen": "6k1/8/5K2/8/8/8/8/1R6 w - - 0 1", "linha": ["b1h1", "g8f8", "h1h8"], "em": 2, "solucoes": ["b1h1"], "antes": [], "dica": "Não precisa dar xeque. Um lance de espera deixa o rei preto sem boa casa."}, {"id": "MT-4b", "nome": "O rei se aproxima", "fonte": "nossa: o rei se aproxima (duas soluções: Rg6 ou Rf7)", "fen": "7k/8/5K2/8/8/8/8/R7 w - - 0 1", "linha": ["f6g6", "h8g8", "a1a8"], "em": 2, "solucoes": ["f6g6", "f6f7"], "antes": [], "dica": "Primeiro aproxime o seu rei. A torre dá o mate depois."}, {"id": "GR-1b", "nome": "Greco: um lance antes", "fonte": "Greco/Lewis 1819 (1.e4 b6), um lance antes", "fen": "rn1qkb1r/p1ppp2p/1p3nP1/7Q/3P4/3B4/PPP2PbP/RNB1K1NR w KQkq - 0 1", "linha": ["g6h7", "f6h5", "d3g6"], "em": 2, "solucoes": ["g6h7"], "antes": ["e2e4", "b7b6", "d2d4", "c8b7", "f1d3", "f7f5", "e4f5", "b7g2", "d1h5", "g7g6", "f5g6", "g8f6"], "dica": "O peão avança com xeque descoberto da dama e ainda ameaça coroar."}, {"id": "ST-1", "nome": "Stamma nº 1", "fonte": "Stamma/Lewis 1818, nº 1, p. 137", "fen": "8/5K1n/r2p4/4k1r1/4p3/6P1/5N2/3R1R2 w - - 0 1", "linha": ["f2g4", "g5g4", "f1f5", "e5f5", "d1d5"], "em": 3, "solucoes": ["f2g4"], "antes": [], "dica": "Comece com um xeque de cavalo que a torre preta precisa capturar."}, {"id": "ST-2", "nome": "Stamma nº 2", "fonte": "Stamma/Lewis 1818, nº 2, p. 138", "fen": "kr6/p1R5/B1P5/1p1N3r/8/5bP1/4pP2/4K3 w - - 0 1", "linha": ["a6b7", "b8b7", "c7c8", "b7b8", "d5c7"], "em": 3, "solucoes": ["a6b7"], "antes": [], "dica": "Um sacrifício de bispo puxa a torre preta para fora da fileira do rei."}, {"id": "ST-3", "nome": "Stamma nº 3", "fonte": "Stamma/Lewis 1818, nº 3, p. 139", "fen": "8/4R3/1bkpP3/1N6/2P2p2/3K4/r3p3/1R3r2 w - - 0 1", "linha": ["e7c7", "b6c7", "b5d4", "c6c5", "b1b5"], "em": 3, "solucoes": ["e7c7"], "antes": [], "dica": "Sacrifique a torre para tirar o bispo da defesa, depois o cavalo dá xeque."}, {"id": "ST-4", "nome": "Stamma nº 4", "fonte": "Stamma/Lewis 1818, nº 4, p. 140", "fen": "3K4/3N1r2/2bkp3/3n1p2/3N1P2/2B5/8/8 w - - 0 1", "linha": ["d4f5", "e6f5", "c3e5", "d6e6", "d7c5"], "em": 3, "solucoes": ["d4f5"], "antes": [], "dica": "Comece capturando o peão de f5 com xeque."}, {"id": "ST-4A", "nome": "Stamma nº 4 (variação)", "fonte": "Stamma/Lewis 1818, nº 4, variação A", "fen": "3K4/3N1r2/2bkp3/3n1p2/3N1P2/2B5/8/8 w - - 0 1", "linha": ["d4f5", "f7f5", "c3e5", "f5e5", "f4e5"], "em": 3, "solucoes": ["d4f5"], "antes": [], "dica": "Comece capturando o peão de f5 com xeque."}, {"id": "ST-5", "nome": "Stamma nº 5", "fonte": "Stamma/Lewis 1818, nº 5, p. 141", "fen": "k7/1pp5/3b4/p7/1nQNB3/3P1P2/2Pr3q/1R3K2 w - - 0 1", "linha": ["c4a6", "b4a6", "e4b7", "a8a7", "d4c6"], "em": 3, "solucoes": ["c4a6"], "antes": [], "dica": "A dama se oferece em a6 para abrir caminho ao bispo."}, {"id": "ST-6", "nome": "Stamma nº 6", "fonte": "Stamma/Lewis 1818, nº 6, p. 142", "fen": "3N4/7p/6p1/4Bn1k/6R1/7K/6P1/2r1q3 w - - 0 1", "linha": ["g4g5", "h5g5", "d8f7", "g5h5", "g2g4"], "em": 3, "solucoes": ["g4g5"], "antes": [], "dica": "A torre dá xeque em g5 e se oferece. Depois, o cavalo e um peão."}, {"id": "ST-7", "nome": "Stamma nº 7", "fonte": "Stamma/Lewis 1818, nº 7, p. 143", "fen": "6nk/1R6/4NnP1/8/8/1p6/r5r1/4KR2 w - - 0 1", "linha": ["f1h1", "g2h2", "b7h7", "h2h7", "g6g7"], "em": 3, "solucoes": ["f1h1"], "antes": [], "dica": "A torre de f1 vai para a coluna h. A outra torre a segue."}];
+const TEXTOS = [{"id": "franklin", "titulo": "Franklin, \"A moral do xadrez\" (antes de 28/06/1779; publicado em 1786)", "corpo": "Fonte: *The Papers of Benjamin Franklin*, vol. 29, Founders Online, que segue a *Columbian Magazine*, i (dez. 1786), 159–61.\nDomínio público. **Tradução nossa.**\n\n**Carta de apresentação (da revista)**\n\nO xadrez é o jogo mais antigo e mais universal que os homens conhecem: sua origem está além da memória da história, e há incontáveis séculos ele diverte todas as nações civilizadas da Ásia, os persas, os indianos e os chineses. A Europa o tem há mais de mil anos; os espanhóis o espalharam pela parte deles da América, e ele começa agora a aparecer nestes estados do norte. É tão interessante em si mesmo que não precisa da esperança de ganho para atrair os jogadores; por isso, nunca se joga a dinheiro. Quem tem tempo livre para esses divertimentos não encontrará outro mais inocente. E o texto a seguir, escrito para corrigir (entre alguns jovens amigos) certas pequenas inconveniências na maneira de jogar, mostra também que, em seus efeitos sobre o espírito, o xadrez pode ser não apenas inocente, mas proveitoso, tanto para o vencido quanto para o vencedor.\n\n**A moral do xadrez**\n\nO jogo de xadrez não é um simples passatempo. Várias qualidades do espírito, muito valiosas e úteis no curso da vida, podem ser adquiridas ou fortalecidas por ele, a ponto de se tornarem hábitos prontos para qualquer ocasião. Porque a vida é uma espécie de xadrez, em que muitas vezes temos pontos a ganhar e rivais ou adversários com quem disputar, e em que há uma enorme variedade de acontecimentos bons e maus, que são, em certa medida, efeito da prudência ou da falta dela. Jogando xadrez, podemos aprender:\n\n1. **A previsão**, que olha um pouco para o futuro e considera as consequências que podem vir de uma ação. Porque a todo momento o jogador se pergunta: \"Se eu mexer esta peça, que vantagens terei na nova posição? Que uso o adversário pode fazer dela para me incomodar? Que outros lances posso fazer para sustentá-la e para me defender dos ataques dele?\"\n\n2. **A circunspecção**, que percorre o tabuleiro inteiro, o cenário da ação: as relações entre as várias peças e posições, os perigos a que cada uma está exposta, as possibilidades de se ajudarem umas às outras, as probabilidades de o adversário fazer este ou aquele lance e atacar esta ou aquela peça, e os diferentes meios de evitar o golpe dele ou de virar as consequências contra ele.\n\n3. **A cautela**, para não fazermos os lances com pressa demais. Esse hábito se adquire melhor observando com rigor as leis do jogo, como: se você tocou uma peça, tem de mexê-la para algum lugar; se a pousou, tem de deixá-la ali. Por isso é melhor que essas regras sejam cumpridas: o jogo se torna mais a imagem da vida humana, e sobretudo da guerra, em que, se você se pôs por descuido numa posição ruim e perigosa, não pode pedir licença ao inimigo para recuar as tropas e colocá-las num lugar mais seguro: tem de aguentar todas as consequências da sua precipitação.\n\nE, por fim, aprendemos com o xadrez **o hábito de não desanimar** diante das más aparências presentes do estado dos nossos negócios, o hábito de esperar uma mudança favorável e o de perseverar na busca de recursos. O jogo é tão cheio de acontecimentos, tem tanta variedade de reviravoltas, sua sorte está tão sujeita a mudanças súbitas, e tantas vezes, depois de longa reflexão, a gente descobre o meio de sair de uma dificuldade que parecia insuperável, que somos encorajados a continuar a disputa até o fim, na esperança de vencer por nossa própria habilidade ou, pelo menos, de chegar a um afogamento graças ao descuido do adversário. E quem considera o que muitas vezes vê no xadrez — que certos sucessos costumam produzir presunção e, em seguida, desatenção, pela qual se perde depois mais do que se ganhou com a vantagem anterior, enquanto os reveses produzem mais cuidado e atenção, pelos quais a perda pode ser recuperada — aprenderá a não desanimar demais com o sucesso presente do adversário, nem a perder a esperança de um bom resultado final a cada pequeno revés que sofre ao persegui-lo.\n\nPara que sejamos, então, levados a escolher mais vezes este divertimento proveitoso, em vez de outros que não trazem as mesmas vantagens, deve-se cuidar de toda circunstância que possa aumentar o prazer dele; e deve-se evitar toda ação ou palavra injusta, desrespeitosa, ou que de algum modo possa causar desconforto, porque isso contraria a intenção imediata dos dois jogadores, que é passar o tempo agradavelmente.\n\nPortanto:\n\n1. Se ficou combinado jogar pelas regras estritas, essas regras devem ser cumpridas exatamente pelos dois lados, e não exigidas de um enquanto o outro se desvia delas: isso não é justo.\n\n2. Se ficou combinado não cumprir as regras à risca, e um dos jogadores pede concessões, deve estar igualmente disposto a concedê-las ao outro.\n\n3. Nunca se deve fazer um lance falso para sair de uma dificuldade ou para ganhar vantagem. Não há prazer em jogar com quem já foi apanhado numa prática desonesta como essa.\n\n4. Se o adversário demora para jogar, você não deve apressá-lo nem mostrar impaciência com a demora. Não deve cantar, nem assobiar, nem olhar o relógio, nem pegar um livro para ler, nem bater com os pés no chão ou com os dedos na mesa, nem fazer nada que possa perturbar a atenção dele. Tudo isso desagrada. E não mostra a sua habilidade no jogo, mas a sua esperteza ou a sua grosseria.\n\n5. Você não deve tentar distrair e enganar o adversário fingindo ter feito lances ruins e dizendo que já perdeu a partida, para que ele fique confiante e descuidado, e desatento aos seus planos: isso é fraude e engano, não habilidade no jogo.\n\n6. Quando ganhar, não use nenhuma expressão de triunfo ou de insulto, nem mostre prazer demais; procure consolar o adversário e deixá-lo menos insatisfeito consigo mesmo, com toda expressão gentil e educada que se possa usar com verdade, como: \"Você entende o jogo melhor do que eu, mas é um pouco desatento\"; ou \"Você joga rápido demais\"; ou \"Você tinha a melhor posição, mas alguma coisa desviou o seu pensamento, e isso virou a partida a meu favor.\"\n\n7. Se você está assistindo enquanto outros jogam, guarde o mais perfeito silêncio. Porque, se der conselho, ofende os dois: aquele contra quem o dá, porque pode fazê-lo perder a partida; e aquele a favor de quem o dá, porque, ainda que o conselho seja bom e ele o siga, perde o prazer que poderia ter tido se você o deixasse pensar até que a ideia lhe ocorresse. Mesmo depois de um ou mais lances, você não deve, recolocando as peças, mostrar como poderia ter sido jogado melhor: isso desagrada e pode causar discussões ou dúvidas sobre a posição verdadeira. Qualquer conversa com os jogadores diminui ou desvia a atenção deles, e por isso é desagradável; nem se deve dar a menor pista a nenhum dos dois por qualquer ruído ou movimento. Quem faz isso não merece ser espectador. Se você quer exercitar ou mostrar o seu juízo, faça-o jogando a sua própria partida quando tiver oportunidade, e não criticando, intrometendo-se ou aconselhando no jogo dos outros.\n\nPor fim: se a partida não vai ser jogada com rigor, segundo as regras acima, então modere o seu desejo de vencer o adversário e contente-se com uma vitória sobre você mesmo. Não agarre com avidez toda vantagem oferecida pela inexperiência ou pela desatenção dele; mostre-lhe gentilmente que, com tal lance, ele põe ou deixa uma peça em perigo e sem apoio; que, com outro, põe o próprio rei numa situação perigosa, etc. Com essa civilidade generosa (tão oposta à deslealdade proibida acima), você pode até acabar perdendo a partida para o adversário, mas ganhará algo melhor: a estima dele, o respeito e o afeto, junto com a aprovação silenciosa e a boa vontade dos espectadores imparciais."}, {"id": "philidor", "titulo": "Philidor, *L'analyze des échecs* (Londres, 1749), prefácio", "corpo": "Fonte: exemplar de 1749 digitalizado (archive.org, `bim_eighteenth-century_lanalyze-des-echecs-co_philidor-f-d-franco_1749`). Lido pelo texto do OCR, que está ruim:\n**conferir a grafia na imagem da página antes de citar em francês.** Paráfrase nossa, próxima do texto:\n\n> Philidor diz que o seu principal objetivo é uma novidade que ninguém tinha percebido: jogar bem os peões.\n> Eles são **a alma do xadrez**: só eles fazem o ataque e a defesa, e do bom ou mau arranjo deles depende inteiramente ganhar ou perder a partida.\n> Um jogador que não sabe por que empurra um peão é comparável a um general com muita prática e pouca teoria.\n\nUso: escada Estratégia (estrutura de peões); ficha da Estante."}, {"id": "alfonso", "titulo": "Alfonso X, *Libro de los juegos* (1283; Escorial, ms. T.I.6), prólogo (fól. 1r–2r)", "corpo": "Fonte: transcrição parcial de Braulio Vázquez Campos, \"Manera de alegría: los juegos del Rey Sabio\", *Mirabilia* 37 (2023/2), cotejada por ele com Crombach (1987) e Golladay (2007).\n🟡 conferido em transcrição acadêmica; **falta ver o fólio na cópia digital**. Paráfrase nossa:\n\n- O jogo é uma \"manera de alegría\", dada aos homens para que \"pudiessen soffrir las cueytas e los trabaios quando les viniesen\": suportar as aflições e os trabalhos quando chegassem.\n- Há jogos ao ar livre (de força e destreza) e jogos feitos \"seyendo\" (sentados), que qualquer pessoa pode jogar, de qualquer idade e condição: os jogos de mesa.\n- A alegoria dos três sábios de um rei da Índia: um dizia que vale mais o **juízo** (\"seso\") que a **sorte** (\"ventura\"), e inventou o **xadrez**; outro, o contrário, e inventou os **dados**; o terceiro, a **sensatez** (\"cordura\"), que usa o juízo e se guarda da sorte, e inventou as **tábulas** (antepassado do gamão), onde a inteligência governa o que os dados dão.\n- Vázquez Campos lembra que a alegoria vem de tratados árabes que opunham o nard (gamão) e o xatranje (xadrez).\n\nUso: ficha de abertura da Estante; a ala futura das tábulas; o tom (o jogo como alegria e consolo, herança de vários povos). O vocabulário religioso do prólogo é tratado como herança, nunca como doutrina."}, {"id": "stamma", "titulo": "Stamma, *Stamma on the Game of Chess* (ed. W. Lewis, Londres, 1818)", "corpo": "Fonte: archive.org, `stammaongameofch00stam`. Domínio público (Stamma morreu c. 1755; Lewis, 1870).\n\n- O editor ordenou as cem situações **da mais fácil para a mais difícil**, pelo número de lances até o mate, e diz que todas foram examinadas repetidas vezes.\n  Errata do próprio editor: na nº 48, o cavalo preto vai na 3ª casa do rei preto (e6), não na casa do bispo do rei (f8).\n- As soluções vêm separadas dos diagramas, e o editor recomenda tentar antes de olhar: é o mesmo princípio do nosso problema do dia.\n- Brancas = \"vermelhas\" (Red) nos diagramas; as vermelhas jogam de baixo para cima.\n- **Amostra transcrita e conferida com a solução impressa — nº 2 (vermelhas ganham em 3):**\n  - FEN: `kr6/p1R5/B1P5/1p1N3r/8/5bP1/4pP2/4K3 w - - 0 1`\n  - Solução do livro (notação descritiva → algébrica): 1.Bb7+ Txb7 2.Tc8+ Tb8 3.Cc7#\n  - Cuidado na leitura dos diagramas: a tinta do verso vaza e aparecem \"peças fantasma\" claras (nesta página, em g5 e g1). Só contam as peças nítidas.\n- Atenção: as situações começam em **mate em 3**. Servem para os degraus de cima da escada Mates e para Cálculo, não para a Porta."}, {"id": "greco", "titulo": "Greco (edição inglesa de W. Lewis, *Gioachino Greco on the Game of Chess*, 1819)", "corpo": "Fonte: archive.org, `p4014coll20_21650`. Texto legível, em notação descritiva.\nAs partidas de Greco são curtas e terminam em mate: a **posição antes do último lance** dá problemas de **mate em 1 e em 2** para a Porta e para os primeiros degraus.\n(O manuscrito italiano de 1625, `p4014coll20_9663`, é escrito à mão: o OCR não serve.)"}];
+/*DADOS-FIM*/
+
+/* ================= CONTEÚDO (do dossie-praticas.md) ================= */
+const DEGRAUS = ["Ver","Repetir","Firmar","Variar","Inventar"];
+const FR = {R:"Resolver", J:"Jogar", E:"Ensinar"};
+const FRENTES = ["R","J","E"];
+const ESCADAS = [
+  {id:"MT", nome:"Mates", abre:true},
+  {id:"TA", nome:"Tática"}, {id:"FI", nome:"Finais"}, {id:"AB", nome:"Aberturas"}, {id:"ES", nome:"Estratégia"}, {id:"CA", nome:"Cálculo"}
+];
+const ALAS_FUTURAS = [
+  {id:"parentes", nome:"Parentes do xadrez", jogos:[
+    ["Chaturanga","Índia, por volta do século VI. O antepassado comum: quatro exércitos de um reino (infantaria, cavalaria, elefantes, carros)."],
+    ["Xatranje","Pérsia e mundo árabe. A forma que chegou à Europa pela Península Ibérica; o vizir virou a dama. Alfonso X traz problemas dele."],
+    ["Xiangqi","China. Jogado nos cruzamentos, com um rio no meio do tabuleiro e um palácio para cada general."],
+    ["Shogi","Japão. As peças capturadas mudam de lado e voltam ao jogo."]]},
+  {id:"familias", nome:"Outras famílias", jogos:[
+    ["Damas","Europa, a partir do século XII; jogo de captura saltando por cima."],
+    ["Go","China, há mais de 2 mil anos. Cercar território com pedras nos cruzamentos."],
+    ["Ouri","Mancala da África Ocidental e de Cabo Verde: semear sementes em cavidades."],
+    ["Moinho","Roma antiga e Europa medieval: fazer linhas de três para tirar peças do outro."],
+    ["Hnefatafl","Nórdicos: o rei tenta escapar do cerco."],
+    ["Jogo Real de Ur","Mesopotâmia, por volta de 2600 a.C. Um jogo de corrida com dados de quatro faces."]]}
+];
+const P = (id, nome, o) => Object.assign({id, nome}, o);
+const CARTAS = [
+  /* ---- Porta: Primeiras partidas ---- */
+  P("PT1","As peças e o tabuleiro",{tipo:"porta", n:1, material:"tabuleiro e peças (ou só o celular)",
+    passos:["Monte o tabuleiro com a casa branca à sua direita, embaixo.","Ponha as peças. A dama começa na casa da cor dela.",
+      "Na tela a seguir, toque em cada peça para ver aonde ela vai.","Mexa no tabuleiro de verdade cada peça como a tela mostrou."],
+    telas:["passos:0","passos:1","pecas","passos:3"], olhar:["Qual peça você ainda confunde?"], texto:"franklin"}),
+  P("PT2","O xeque e o xeque-mate",{tipo:"porta", n:2,
+    passos:["Xeque é quando o rei está atacado. Há três saídas: fugir, tapar o caminho ou capturar quem ataca.","Mate é o xeque sem nenhuma das três saídas. Afogamento é quando quem joga não está em xeque mas não tem lance: é empate.","Resolva dois mates em 1."],
+    problemas:["MT-1e","MT-1a"], olhar:["No mate, o rei não tinha nenhuma das três saídas?"]}),
+  P("PT3","Os três conselhos da abertura",{tipo:"porta", n:3, material:"tabuleiro e peças",
+    passos:["Primeiro conselho: ocupe o centro com um peão.","Segundo: tire os cavalos e os bispos de casa.","Terceiro: ponha o rei a salvo com o roque (o rei anda duas casas para o lado e a torre pula por cima dele).",
+      "No tabuleiro de verdade, jogue os seus 6 primeiros lances seguindo os três conselhos. O outro lado você mexe como quiser.","Confira: os cavalos e os bispos saíram? o rei rocou?"],
+    olhar:["Qual dos três conselhos foi mais difícil de cumprir?"], texto:"philidor"}),
+  P("PT4","A primeira partida",{tipo:"porta", n:4, material:"tabuleiro, peças e alguém para jogar",
+    passos:["Antes: cumprimentem-se e combinem se vale \"peça tocada, peça jogada\".","Joguem uma partida inteira. Ninguém precisa ganhar.","Depois: cumprimente o outro e diga uma frase verdadeira sobre o jogo dele."],
+    partida:true, olhar:["O que você mais gostou de fazer na partida?"], texto:"franklin"}),
+  P("PT5","Anotar",{tipo:"porta", n:5,
+    passos:["Cada casa tem um nome: a letra da coluna (a a h) e o número da fileira (1 a 8). Um lance se escreve com a letra da peça e a casa de chegada: Cf3 é o cavalo indo para f3. Peão não tem letra: e4.","As letras: R rei, D dama, T torre, B bispo, C cavalo. Stamma já usava uma notação assim em 1737.","A seguir, reproduza a partida curta de Greco: a tela dita, você mexe.","Depois, jogue uma partida curta e anote os 10 primeiros lances, no papel ou na tela."],
+    telas:["passos:0","passos:1","passos:2","ditar:GR-1","passos:3"], partida:true}),
+  P("PT6","Rever",{tipo:"porta", n:6,
+    passos:["Escolha uma partida do Caderno, ou lembre da última que jogou.","Responda às três perguntas do rever.","Ache um lance que você trocaria. Só um."],
+    rever:true, olhar:["Você achou o lance procurando o erro do outro ou o seu?"]}),
+  P("PT7","Ensinar alguém a mexer as peças",{tipo:"porta", n:7, material:"tabuleiro, peças e alguém que não sabe jogar",
+    passos:["Ensine o movimento de uma peça por vez, começando pela torre.","Joguem o jogo dos peões: só os peões, ganha quem chegar primeiro do outro lado.","Mostre um mate de torre e rei, no tabuleiro de verdade (é o problema a seguir)."],
+    problemas:["MT-1e"], adiante:true, olhar:["Qual peça a pessoa achou mais difícil?"], texto:"franklin"}),
+  /* ---- Escada Mates ---- */
+  P("MT-1R","Cinco mates na tela",{escada:"MT", degrau:1, frente:"R", passos:["Cinco mates em 1 com dama e torre. Olhe antes de mexer."], problemas:["MT-1a","MT-1b","MT-1c","MT-1d","MT-1e"]}),
+  P("MT-1J","O corredor de verdade",{escada:"MT", degrau:1, frente:"J", material:"tabuleiro e peças",
+    passos:["Monte a posição a seguir (o corredor) no tabuleiro de verdade e dê o mate.","Na próxima partida, a cada 5 lances, olhe a fileira de trás do seu rei: ela está fechada pelos seus próprios peões?"],
+    problemas:["MT-1a"], partida:true}),
+  P("MT-1E","Ensinar o corredor",{escada:"MT", degrau:1, frente:"E", material:"tabuleiro, peças e alguém",
+    passos:["Monte o corredor (a posição a seguir) para alguém e deixe a pessoa achar o mate.","Só dê dica depois de um minuto."], problemas:["MT-1a"], adiante:true}),
+  P("MT-1P","Prova: os cinco mates",{escada:"MT", degrau:1, prova:true, passos:["Resolva os cinco de seguida, cada um em até 3 tentativas."],
+    problemas:["MT-1a","MT-1b","MT-1c","MT-1d","MT-1e"], conferir:["Em cada mate, eu sei dizer qual peça tira cada casa do rei."]}),
+  P("MT-2R","Os mates das peças menores",{escada:"MT", degrau:2, frente:"R", passos:["Cavalo, bispo e peão também dão mate."], problemas:["MT-2a","MT-2b","MT-2c","MT-2d"]}),
+  P("MT-2J","As armadilhas de Greco",{escada:"MT", degrau:2, frente:"J", material:"tabuleiro e peças",
+    passos:["Gioachino Greco, um jogador da Calábria, deixou por volta de 1620 partidas curtas que terminam em mate.","No tabuleiro de verdade, siga a partida que a tela dita; no fim, ache o mate."],
+    telas:["passos:0","ditar:GR-1","ditar:GR-2","ditar:GR-3"], texto:"greco"}),
+  P("MT-2E","Ensinar o sufocado",{escada:"MT", degrau:2, frente:"E", material:"tabuleiro, peças e alguém",
+    passos:["Mostre o mate sufocado (a seguir) a alguém.","Conte de onde vem o nome: o rei morre cercado pelas próprias peças."], problemas:["MT-2a"], adiante:true}),
+  P("MT-2P","Prova: Greco sem a partida",{escada:"MT", degrau:2, prova:true, passos:["As três posições finais de Greco, sem ver a partida antes."],
+    problemas:["GR-1","GR-2","GR-3"], conferir:["Em cada partida de Greco, eu sei onde o preto errou."]}),
+  P("MT-3R","O quadrado do rei",{escada:"MT", degrau:3, frente:"R",
+    passos:["Rei e torre contra o rei sozinho: a torre corta o tabuleiro e o quadrado do rei preto vai diminuindo.","O seu rei se aproxima, de frente para o outro.","Quando o rei preto só tem uma fileira, um lance de espera da torre obriga o rei a sair, e a torre dá o mate."],
+    problemas:["MT-4a"]}),
+  P("MT-3J","Rei e dama contra rei",{escada:"MT", degrau:3, frente:"J", material:"tabuleiro e peças (com alguém, ou mexendo os dois lados)",
+    passos:["Ponha o rei preto no centro, e o seu rei e a sua dama onde quiser.","Dê o mate. Cuidado com o afogamento: o rei preto precisa sempre ter um lance.","Conte os lances. Da próxima vez, tente com menos. A contagem fica só no Caderno."], nota:"Quantos lances?"}),
+  P("MT-3E","Rei e torre, a dois",{escada:"MT", degrau:3, frente:"E", material:"tabuleiro, peças e alguém",
+    passos:["Um defende o rei sozinho, o outro dá mate com rei e torre.","Depois troquem os papéis."], adiante:true}),
+  P("MT-3P","Prova: o mate de torre",{escada:"MT", degrau:3, prova:true, material:"tabuleiro e peças",
+    passos:["No tabuleiro de verdade, partindo do rei preto no centro, dê mate com rei e torre em até 30 lances."],
+    conferir:["Dei o mate em até 30 lances.","Usei o lance de espera."]}),
+  P("MT-4R","Dois lances",{escada:"MT", degrau:4, frente:"R", passos:["Mates em 2. Qualquer primeiro lance que force o mate vale."], problemas:["MT-4a","MT-4b","GR-1b"]}),
+  P("MT-4J","Procurar na partida",{escada:"MT", degrau:4, frente:"J", material:"tabuleiro, peças e alguém",
+    passos:["Numa partida de verdade, toda vez que o rei do outro tiver poucas casas, pare e procure um mate em 2 antes de jogar.","Anote no fim se achou algum."], partida:true, nota:"Achou algum mate em 2?"}),
+  P("MT-4E","Montar para alguém",{escada:"MT", degrau:4, frente:"E", material:"tabuleiro, peças e alguém",
+    passos:["Escolha um dos mates em 2 (o a seguir serve) e monte no tabuleiro para outra pessoa resolver."], problemas:["MT-4a"], adiante:true}),
+  P("MT-4P","Prova: os três mates em 2",{escada:"MT", degrau:4, prova:true, passos:["Os três mates em 2, cada um em até 3 tentativas."],
+    problemas:["MT-4a","MT-4b","GR-1b"], conferir:["Quando o primeiro lance não era xeque, eu sei o que ele tirava do rei."]}),
+  P("MT-5R","As situações de Stamma",{escada:"MT", degrau:5, frente:"R",
+    passos:["Philipp Stamma publicou cem finais em 1737. Na edição de 1818, o editor os ordenou do mais fácil ao mais difícil e pediu: tente antes de olhar a solução.","Mates em 3. O app responde com a defesa do livro."],
+    problemas:["ST-1","ST-2","ST-3","ST-4","ST-5","ST-6","ST-7"], texto:"stamma"}),
+  P("MT-5J","Stamma no tabuleiro",{escada:"MT", degrau:5, frente:"J", material:"tabuleiro e peças",
+    passos:["Monte a situação a seguir no tabuleiro de verdade.","Resolva sem mexer as peças até ter certeza. Só então jogue. (O editor de 1818 pede isso mesmo.)"], problemas:["ST-4"]}),
+  P("MT-5E","Compor um problema",{escada:"MT", degrau:5, frente:"E",
+    passos:["Invente uma posição de mate em 1 ou em 2, com as menos peças que conseguir.","Monte no tabuleiro livre (caixa de ferramentas, no alto): ele confere se o mate existe e se há outra solução.","Mostre a alguém."], compor:true, adiante:true}),
+  P("MT-5P","Prova: Stamma e o seu problema",{escada:"MT", degrau:5, prova:true, passos:["Três situações de Stamma, e um problema seu conferido no tabuleiro livre."],
+    problemas:["ST-1","ST-3","ST-6"], conferir:["Compus um problema e o tabuleiro livre achou uma solução só."]})
+];
+const SOCORRO = [
+  P("PN1","Logo depois da derrota",{passos:["Cumprimente o outro, se ainda não cumprimentou. Uma frase verdadeira sobre o jogo dele.","Levante, beba água, olhe para longe por um minuto.","Escreva numa frase só: em que momento a partida virou."], nota:"Em que momento a partida virou?",
+    frase:"Franklin: o sucesso traz descuido, e o revés traz atenção."}),
+  P("PN2","Rever sem se castigar",{passos:["Abra a partida no Caderno, ou lembre dela.","Procure o primeiro lance em que você ficou pior. Não o último.","Escreva o que você queria com aquele lance. Era uma boa ideia na hora?","Guarde a lição numa frase de ofício (\"olhar as casas do rei antes de atacar\"), não de juízo (\"sou ruim\")."], nota:"A lição, numa frase de ofício"}),
+  P("PN3","Quando parar por hoje",{passos:["Três derrotas seguidas, raiva no corpo, ou vontade de jogar só para descontar: é hora de parar.","Antes de fechar, um mate em 1 fácil. Só para terminar o dia com uma coisa que deu certo."], problemas:["MT-1e"], porHoje:true,
+    frase:"Franklin: o hábito de não desanimar, e de continuar procurando recursos."}),
+  P("PN4","Quando o outro foi grosseiro",{passos:["Você não precisa jogar de novo com quem triunfou, humilhou ou trapaceou.","As regras de Franklin servem para combinar antes da próxima vez: não apressar, não fingir, não triunfar, não dar palpite.","Escreva o que você vai combinar antes de jogar de novo, com essa ou com outra pessoa."], nota:"O que vou combinar antes da próxima partida"})
+];
+CARTAS.forEach(c => { if(!c.tipo) c.tipo = c.prova ? "prova" : "carta"; });
+
+/* ================= BASE ================= */
+const KEY = "caramanchao-v1";
+const $ = s => document.querySelector(s);
+const esc = fEsc;
+const C = Object.fromEntries(CARTAS.concat(SOCORRO).map(c => [c.id, c]));
+const PR = Object.fromEntries(PROBLEMAS.map(p => [p.id, p]));
+const TX = Object.fromEntries(TEXTOS.map(t => [t.id, t]));
+const PORTA = CARTAS.filter(c => c.tipo === "porta").map(c => c.id), PORTA_ABRE = 5;
+const VAZIO = () => ({v:1, inicio:null, boas:false, exportado:null,
+  ajustes:{olharAntes:true, notacao:"pt", virar:false, pontos:true, tema:"auto", letra:"normal", ferr:{min:10, inc:0}},
+  feitas:{}, provas:{}, jaSei:[], problemas:{}, dia:null, fila:[], partidas:[], caderno:[], passados:[], meus:[],
+  contadores:{partidas:0, problemas:0}});
+let S;
+try{ const o = JSON.parse(localStorage.getItem(KEY) || "null") || {}; S = Object.assign(VAZIO(), o);
+  S.ajustes = Object.assign(VAZIO().ajustes, o.ajustes || {}); S.contadores = Object.assign(VAZIO().contadores, o.contadores || {}); }
+catch(e){ S = VAZIO(); }
+function save(){ try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){ toast("Não deu para guardar neste aparelho."); } }
+const pad = n => String(n).padStart(2, "0");
+const hoje = (d = new Date()) => `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const ontem = () => { const d = new Date(); d.setDate(d.getDate() - 1); return hoje(d); };
+const dataBr = iso => (iso.length > 10 ? new Date(iso) : new Date(iso + "T12:00")).toLocaleDateString("pt-BR", {day:"numeric", month:"short", year:"numeric"});
+const novoId = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+function toast(msg){
+  let el = $("#toast");
+  if(!el){ el = document.createElement("div"); el.id = "toast"; el.setAttribute("role", "status");
+    el.style.cssText = "position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:var(--tinta);color:var(--papel);padding:10px 16px;border-radius:10px;z-index:60;font-size:.92em;max-width:90vw;text-align:center";
+    document.body.appendChild(el); }
+  el.textContent = msg; el.style.display = "block"; clearTimeout(el._t); el._t = setTimeout(() => el.style.display = "none", 2600);
+}
+function baixar(nome, txt, tipo = "application/json"){
+  const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([txt], {type:tipo})); a.download = nome;
+  document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+}
+function anotarCaderno(tipo, texto, extra = {}){ S.caderno.unshift(Object.assign({id:novoId(), data:new Date().toISOString(), tipo, texto}, extra)); }
+
+/* ================= SOM E TELA ACESA ================= */
+let AC = null;
+function ac(){ AC = AC || new (window.AudioContext || window.webkitAudioContext)(); if(AC.state === "suspended") AC.resume(); return AC; }
+function tom(freq, ini, dur, vol){
+  const a = ac(), o = a.createOscillator(), g = a.createGain(), t = a.currentTime + ini;
+  o.type = "sine"; o.frequency.value = freq;
+  g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + 0.01); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+  o.connect(g).connect(a.destination); o.start(t); o.stop(t + dur + 0.05);
+}
+function sinal(){ if(!fSomLigado()) return; try{ tom(880, 0, 1.6, 0.3); tom(1320, 0, 1.1, 0.1); tom(880, 0.5, 1.6, 0.25); }catch(e){} }
+let WAKE = null;
+async function acender(){ if(WAKE) return; try{ if(navigator.wakeLock){ WAKE = await navigator.wakeLock.request("screen"); WAKE.addEventListener("release", () => WAKE = null); } }catch(e){} }
+function apagar(){ try{ WAKE && WAKE.release(); }catch(e){} WAKE = null; }
+
+/* ================= PROGRESSO ================= */
+const portaFeitas = () => PORTA.filter(id => S.feitas[id] || S.jaSei.includes(id)).length;
+const portaOk = () => portaFeitas() >= PORTA_ABRE;
+const cartasDe = (e, n) => CARTAS.filter(c => c.escada === e && c.degrau === n);
+function aberto(e, n){
+  if(e !== "MT") return false;
+  if(S.jaSei.includes(e + "/" + n)) return true;
+  if(n === 1) return portaOk();
+  if(!aberto(e, n - 1)) return false;
+  const ant = cartasDe(e, n - 1);
+  return ant.filter(c => !c.prova && S.feitas[c.id]).length >= 2 && !!S.provas[`${e}-${n-1}P`];
+}
+const cartaAberta = c => c.tipo === "porta" || !c.escada ? true : aberto(c.escada, c.degrau);
+function sugestao(){
+  const porta = PORTA.find(id => !S.feitas[id] && !S.jaSei.includes(id));
+  if(!portaOk() && porta) return {c:C[porta], rot:"Porta · Primeiras partidas"};
+  for(let n = 5; n >= 1; n--){ if(!aberto("MT", n)) continue;
+    const cs = cartasDe("MT", n), falta = cs.find(c => !c.prova && !S.feitas[c.id]) || cs.find(c => c.prova && !S.provas[c.id]);
+    if(falta) return {c:falta, rot:`Mates · ${DEGRAUS[n-1]}`}; }
+  return {c:C["MT-5R"], rot:"Mates · Inventar"};
+}
+/* o problema do dia: um por dia, do degrau aberto mais alto, sem repetir até a lista acabar */
+function problemaDoDia(){
+  if(S.dia && S.dia.data === hoje() && PR[S.dia.id]) return PR[S.dia.id];
+  let lista = [];
+  for(let n = 5; n >= 1 && !lista.length; n--) if(aberto("MT", n)) lista = [...new Set(cartasDe("MT", n).flatMap(c => c.problemas || []))];
+  if(!lista.length) lista = ["MT-1a","MT-1b","MT-1c","MT-1d","MT-1e"];
+  let fila = (S.fila || []).filter(id => lista.includes(id));
+  if(!fila.length) fila = lista.slice().sort(() => Math.random() - .5);
+  const id = fila.shift(); S.fila = fila; S.dia = {data:hoje(), id}; save();
+  return PR[id];
+}
+
+/* ================= TABULEIRO (SVG próprio) ================= */
+/* peças em traço simples, numa caixa de 40 × 40 */
+const PECA = {
+  p:'<circle cx="20" cy="13" r="5"/><path d="M15.5 20h9l2.5 11h-14z"/><rect x="11" y="31" width="18" height="4" rx="1.5"/>',
+  r:'<path d="M12 9h3.5v3h2.5v-3h4v3h2.5v-3h3.5v6l-2.5 2.5v11h-11v-11L12 15z"/><rect x="10" y="30" width="20" height="5" rx="1.5"/>',
+  n:'<path d="M14 31c0-6 2-9 6-12l-5 1-3-3 7-6 2-3 2 2c5 2 8 7 8 14v7z"/><circle cx="21.5" cy="12.5" r="1.3" class="olho"/><rect x="11" y="30" width="20" height="5" rx="1.5"/>',
+  b:'<path d="M20 6c4 4 7 8 7 12 0 4-3 6-7 6s-7-2-7-6c0-4 3-8 7-12z"/><path d="M17 15l6-5" class="risco"/><path d="M15 24h10l2 6H13z"/><rect x="11" y="30" width="18" height="5" rx="1.5"/>',
+  q:'<path d="M9 13l4 13h14l4-13-6 6-5-11-5 11z"/><circle cx="9" cy="12" r="2"/><circle cx="31" cy="12" r="2"/><circle cx="20" cy="7" r="2"/><rect x="11" y="27" width="18" height="3" rx="1"/><rect x="10" y="31" width="20" height="4" rx="1.5"/>',
+  k:'<path d="M18.5 4h3v4h4v3h-4v3h-3v-3h-4v-3h4z"/><path d="M11 18c0-3 4-4 9-4s9 1 9 4l-2 10H13z"/><rect x="11" y="28" width="18" height="3" rx="1"/><rect x="10" y="31" width="20" height="4" rx="1.5"/>'
+};
+function pecaSVG(pc, x, y, extra = ""){
+  const b = Xadrez.branca(pc), tp = pc.toLowerCase();
+  /* contorno sempre escuro (as pretas não somem nas casas escuras); os detalhes das pretas em claro */
+  const fill = b ? "#fbf6ec" : "#2b2018", st = "#140d08", det = b ? "#2b2018" : "#efe3cc";
+  return `<g class="pc" transform="translate(${x} ${y})" ${extra} fill="${fill}" stroke="${st}" stroke-width="1.6" stroke-linejoin="round">${PECA[tp]
+    .replace('class="olho"', `fill="${det}" stroke="none"`).replace('class="risco"', `fill="none" stroke="${det}"`)}</g>`;
+}
+const NOMES_PECA = {k:"rei", q:"dama", r:"torre", b:"bispo", n:"cavalo", p:"peão"};
+/* desenha o tabuleiro; o = {virar, sel, alvos, ult:[de,para]} */
+function tabSVG(pos, o = {}){
+  const v = !!o.virar; let s = "";
+  const xy = i => { const f = Xadrez.col(i), r = Xadrez.lin(i); return v ? [(7 - f) * 40, r * 40] : [f * 40, (7 - r) * 40]; };
+  for(let i = 0; i < 64; i++){ const [x, y] = xy(i), clara = (Xadrez.col(i) + Xadrez.lin(i)) % 2 === 1;
+    s += `<rect x="${x}" y="${y}" width="40" height="40" class="${clara ? "c" : "e"}"/>`;
+    if(o.ult && o.ult.includes(i)) s += `<rect x="${x}" y="${y}" width="40" height="40" class="ult"/>`;
+    if(o.sel === i) s += `<rect x="${x}" y="${y}" width="40" height="40" class="sel"/>`; }
+  const xq = pos.vez && Xadrez.emXeque(pos) ? Xadrez.rei(pos, pos.vez === "w") : -1;
+  if(xq >= 0){ const [x, y] = xy(xq); s += `<circle cx="${x+20}" cy="${y+20}" r="18" class="xq"/>`; }
+  for(let k = 0; k < 8; k++){
+    const fi = v ? 7 - k : k, li = v ? k : 7 - k;
+    const claraBaixo = (fi + (v ? 7 : 0)) % 2 === 1, claraEsq = (( v ? 7 : 0) + li) % 2 === 1;
+    s += `<text x="${k*40+37}" y="317" text-anchor="end" class="coord ${claraBaixo ? "c-c" : "c-e"}">${Xadrez.ARQ[fi]}</text>`;
+    s += `<text x="2" y="${k*40+8}" class="coord ${claraEsq ? "c-c" : "c-e"}">${li + 1}</text>`; }
+  for(let i = 0; i < 64; i++){ const pc = pos.t[i]; if(!pc || (o.esconde === i)) continue; const [x, y] = xy(i); s += pecaSVG(pc, x, y); }
+  if(o.alvos) for(const a of o.alvos){ const [x, y] = xy(a);
+    s += pos.t[a] ? `<circle cx="${x+20}" cy="${y+20}" r="17" class="anel"/>` : `<circle cx="${x+20}" cy="${y+20}" r="6" class="ponto"/>`; }
+  if(o.arrasto) s += pecaSVG(o.arrasto.pc, o.arrasto.x - 20, o.arrasto.y - 20, 'opacity=".9"');
+  return `<svg class="tab${o.inerte ? " inerte" : ""}" viewBox="0 0 320 320" role="img" aria-label="${esc(descrever(pos))}">${s}</svg>`;
+}
+function descrever(pos){
+  const ls = []; for(let i = 0; i < 64; i++){ const pc = pos.t[i]; if(pc) ls.push(`${NOMES_PECA[pc.toLowerCase()]} ${Xadrez.branca(pc) ? "branco" : "preto"} em ${Xadrez.nome(i)}`); }
+  return "Tabuleiro: " + ls.join(", ");
+}
+/* um tabuleiro interativo montado num elemento; o.lado: "w", "b" ou "ambos"; o.aoLance(m) devolve true se aceitou */
+function montarTab(el, pos, o = {}){
+  const T = {el, pos, o, sel:null, arr:null, promo:""};
+  const casaDe = ev => { const r = el.querySelector("svg").getBoundingClientRect();
+    const x = (ev.clientX - r.left) / r.width * 320, y = (ev.clientY - r.top) / r.height * 320;
+    if(x < 0 || y < 0 || x >= 320 || y >= 320) return {i:-1, x, y};
+    let f = Math.floor(x / 40), rr = 7 - Math.floor(y / 40); if(o.virar){ f = 7 - f; rr = 7 - rr; }
+    return {i:Xadrez.idx(f, rr), x, y}; };
+  const meu = i => { const pc = T.pos.t[i]; if(!pc || o.inerte) return false; const b = Xadrez.branca(pc);
+    return (T.pos.vez === "w") === b && (o.lado === "ambos" || o.lado == null || (o.lado === "w") === b); };
+  const alvos = () => T.sel == null ? [] : Xadrez.legais(T.pos).filter(m => m.de === T.sel).map(m => m.para);
+  T.desenhar = () => { el.innerHTML = `<div class="tab-caixa">${tabSVG(T.pos, {virar:o.virar, sel:T.sel, alvos:S.ajustes.pontos ? alvos() : null, ult:T.ult,
+    esconde:T.arr && T.arr.mov ? T.sel : null, arrasto:T.arr && T.arr.mov ? T.arr : null, inerte:o.inerte})}${T.promo || ""}</div>`;
+    el.querySelectorAll("[data-pr]").forEach(bt => bt.onclick = ev => { ev.stopPropagation(); const ms = T.promoMs; T.promo = ""; entregar(ms.find(m => m.pr === bt.dataset.pr)); }); };
+  const tentar = (de, para) => {
+    const ms = Xadrez.legais(T.pos).filter(m => m.de === de && m.para === para);
+    if(!ms.length) return false;
+    if(ms.length > 1 && ms[0].pr){ /* promoção: escolher a peça */
+      const b = T.pos.vez === "w"; T.promoMs = ms;
+      T.promo = `<div class="promo">${"qrbn".split("").map(p => `<button aria-label="${NOMES_PECA[p]}" data-pr="${p}"><svg viewBox="0 0 40 40">${pecaSVG(b ? p.toUpperCase() : p, 0, 0)}</svg></button>`).join("")}</div>`;
+      T.sel = null; T.desenhar(); return true; }
+    entregar(ms[0]); return true;
+  };
+  const entregar = m => { T.sel = null; const aceito = o.aoLance ? o.aoLance(m) : true; if(aceito) T.ult = [m.de, m.para]; T.desenhar(); };
+  el.onpointerdown = ev => { if(o.inerte || T.promo) return; const {i} = casaDe(ev); if(i < 0) return;
+    if(T.sel != null && i !== T.sel && !meu(i)){ ev.preventDefault(); if(!tentar(T.sel, i)){ T.sel = null; T.desenhar(); } return; }
+    if(meu(i)){ ev.preventDefault(); T.sel = i; T.arr = {pc:T.pos.t[i], x0:ev.clientX, y0:ev.clientY, mov:false}; try{ el.setPointerCapture(ev.pointerId); }catch(e){} T.desenhar(); }
+    else { T.sel = null; T.desenhar(); } };
+  el.onpointermove = ev => { if(!T.arr) return; const d = Math.hypot(ev.clientX - T.arr.x0, ev.clientY - T.arr.y0);
+    if(d > 6 || T.arr.mov){ const c = casaDe(ev); T.arr.mov = true; T.arr.x = c.x; T.arr.y = c.y; T.desenhar(); } };
+  el.onpointerup = ev => { if(!T.arr) return; const a = T.arr; T.arr = null;
+    if(a.mov){ const {i} = casaDe(ev); if(i >= 0 && i !== T.sel && tentar(T.sel, i)) return; } T.desenhar(); };
+  el.onpointercancel = () => { T.arr = null; T.desenhar(); };
+  T.por = (p, ult) => { T.pos = p; T.sel = null; T.ult = ult; T.promo = ""; T.desenhar(); };
+  T.desenhar();
+  return T;
+}
+
+/* ================= RESOLVER UM PROBLEMA ================= */
+let RS = null, TB = null;
+function iniciarResolver(id){
+  const pr = PR[id]; RS = {pr, pos:Xadrez.lerFEN(pr.fen), ply:0, tent:1, dica:false, sol:false, feito:false, olhou:!S.ajustes.olharAntes, noLivro:true};
+  RS.lado = RS.pos.vez;
+}
+function resolverHTML(){
+  const pr = RS.pr, quem = RS.lado === "w" ? "brancas" : "pretas";
+  if(!RS.olhou) return `<p class="kicker">${esc(pr.nome)} · mate em ${pr.em}</p>
+    <div id="tabR"></div><p class="passo" style="text-align:center">Olhe o tabuleiro inteiro.<br>Onde está o rei? Que casas ele tem?</p>
+    <div style="text-align:center"><button class="bt" onclick="RS.olhou=true;desenharFlow()">Já olhei</button></div>`;
+  let pe = "";
+  if(RS.feito) pe = `<p class="ok-msg">${RS.sol ? "Esta é a solução." : "Mate."}</p><p class="discreto peq" style="text-align:center">${esc(pr.fonte.startsWith("nossa") ? "Posição nossa: " + pr.fonte.slice(7) : pr.fonte)}</p>`;
+  else {
+    pe = `<p class="vez">Jogam as ${quem} · mate em ${pr.em}${RS.tent > 1 ? ` · tentativa ${RS.tent}` : ""}</p>`;
+    if(RS.dica) pe += `<div class="dica">${esc(pr.dica || "Procure os xeques primeiro.")}</div>`;
+    pe += `<div class="tab-bts">${RS.tent > 3 && !RS.dica ? `<button class="bt sec mini" onclick="RS.dica=true;desenharFlow()">Dica</button>` : ""}${RS.dica && !RS.sol ? `<button class="bt sec mini" onclick="verSolucao()">Ver a solução</button>` : ""}${RS.ply > 0 && !RS.sol ? `<button class="bt sec mini" onclick="recomecarProblema()">Recomeçar</button>` : ""}</div>`;
+  }
+  return `<p class="kicker">${esc(pr.nome)}</p><div id="tabR"></div>${pe}`;
+}
+function montarResolver(){
+  const el = $("#tabR"); if(!el) return;
+  TB = montarTab(el, RS.pos, {virar:RS.lado === "b", lado:RS.lado, inerte:!RS.olhou || RS.feito || RS.sol, aoLance:lanceResolver});
+  if(RS.ult) TB.por(RS.pos, RS.ult);
+}
+function lanceResolver(m){
+  const pr = RS.pr, u = Xadrez.uci(m), resta = pr.em - Math.floor(RS.ply / 2);
+  const depois = Xadrez.jogar(RS.pos, m);
+  let bom = false;
+  if(Xadrez.mate(depois)) bom = true;
+  else if(resta >= 2){
+    if(RS.ply === 0 && pr.solucoes.includes(u)) bom = true;
+    else if(RS.noLivro && u === pr.linha[RS.ply]) bom = true;
+    else if(resta === 2){ const rs = Xadrez.legais(depois); bom = rs.length > 0 && rs.every(r => Xadrez.mataEm(Xadrez.jogar(depois, r), 1).length); }
+  }
+  if(!bom){ RS.tent++; setTimeout(desenharFlow, 250); return false; }
+  RS.noLivro = RS.noLivro && u === pr.linha[RS.ply];
+  RS.pos = depois; RS.ply++; RS.ult = [m.de, m.para];
+  if(Xadrez.mate(depois)){ problemaResolvido(); return true; }
+  /* a defesa: a do livro, se ainda estamos nele; senão, a primeira que aparecer */
+  setTimeout(() => {
+    let r = RS.noLivro ? Xadrez.deUci(RS.pos, pr.linha[RS.ply]) : null;
+    if(!r) r = Xadrez.legais(RS.pos)[0];
+    RS.pos = Xadrez.jogar(RS.pos, r); RS.ply++; RS.ult = [r.de, r.para];
+    desenharFlow();
+  }, 550);
+  return true;
+}
+function recomecarProblema(){ RS.pos = Xadrez.lerFEN(RS.pr.fen); RS.ply = 0; RS.noLivro = true; RS.ult = null; desenharFlow(); }
+function verSolucao(){
+  RS.sol = true; RS.pos = Xadrez.lerFEN(RS.pr.fen); RS.ply = 0; RS.ult = null; desenharFlow();
+  const passo = () => { if(!RS || !RS.sol) return;
+    if(RS.ply >= RS.pr.linha.length){ RS.feito = true; registrarProblema(true); desenharFlow(); return; }
+    const m = Xadrez.deUci(RS.pos, RS.pr.linha[RS.ply]); RS.pos = Xadrez.jogar(RS.pos, m); RS.ply++; RS.ult = [m.de, m.para]; if(TB) TB.por(RS.pos, RS.ult); setTimeout(passo, 900); };
+  setTimeout(passo, 700);
+}
+function registrarProblema(comSolucao){
+  const r = S.problemas[RS.pr.id] = S.problemas[RS.pr.id] || {vezes:0};
+  r.vezes++; r.ult = hoje(); r.tentativas = RS.tent;
+  if(comSolucao) r.viuSolucao = true; else { r.resolvido = r.resolvido || hoje(); S.contadores.problemas++; }
+  save();
+}
+function problemaResolvido(){ RS.feito = true; registrarProblema(false); setTimeout(desenharFlow, 150); }
+
+/* ================= CARTAS E FICHAS ================= */
+const ICO = {
+  porta:'<path d="M5 21V10a7 7 0 0 1 14 0v11" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="12" cy="12" r="2" fill="currentColor"/><path d="M10.5 14.5h3l1 4h-5z" fill="currentColor"/>',
+  mt:'<g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M10.5 3h3v3h3v2.5h-3V11h-3V8.5h-3V6h3z"/><path d="M6.5 14c0-2 2.5-3 5.5-3s5.5 1 5.5 3l-1.3 6H7.8z"/></g>',
+  prova:'<g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h10"/><path d="m16 17 2 2 3-4"/></g>',
+  pn:'<g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 16c3-4 5 0 8-4s5 0 8-4"/><path d="M4 20h16"/></g>',
+  ala:'<g fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="4" width="16" height="16" rx="1.5"/><path d="M4 12h16M12 4v16"/></g>'
+};
+const ehSocorro = c => SOCORRO.includes(c);
+const corDe = c => c.tipo === "porta" ? "var(--e-porta)" : (ehSocorro(c) ? "var(--e-pn)" : "var(--e-mt)");
+const icoDe = c => c.tipo === "porta" ? ICO.porta : (c.tipo === "prova" ? ICO.prova : (ehSocorro(c) ? ICO.pn : ICO.mt));
+const feitaC = c => c.tipo === "prova" ? !!S.provas[c.id] : !!(S.feitas[c.id] || S.jaSei.includes(c.id));
+function cartaHTML(c, extra = {}){
+  return fCarta(Object.assign({c:corDe(c), icone:icoDe(c), naipe:c.tipo === "porta" ? "Porta" : "Mates", num:c.tipo === "porta" ? c.n : c.degrau,
+    titulo:c.nome, sub:c.tipo === "porta" ? "Primeiras partidas" : (c.tipo === "prova" ? "prova" : FR[c.frente]),
+    meta:c.degrau ? DEGRAUS[c.degrau-1] : "", feita:feitaC(c), fechada:!cartaAberta(c), acao:`fichaCarta('${c.id}')`}, extra));
+}
+function fichaCarta(id){
+  const c = C[id]; if(!c) return;
+  const ab = cartaAberta(c), k = S.feitas[c.id] || 0;
+  let corpo = "";
+  if(c.material) corpo += `<div class="ff-nota"><b>Material</b>${esc(c.material)}</div>`;
+  corpo += `<ol>${c.passos.map(p => `<li>${esc(p)}</li>`).join("")}</ol>`;
+  if(c.problemas) corpo += `<p class="discreto peq">Problemas: ${c.problemas.map(p => esc(PR[p].nome)).join(" · ")}</p>`;
+  if(c.conferir) corpo += `<div class="ff-nota"><b>Conferir</b>${c.conferir.map(x => "☐ " + esc(x)).join("<br>")}</div>`;
+  if(c.texto && TX[c.texto]) corpo += `<p class="discreto peq">Texto: ${esc(TX[c.texto].titulo.replace(/\*/g, ""))}</p>`;
+  if(k) corpo += `<p class="peq" style="color:var(--ok)">Feita ${k}×</p>`;
+  let botoes = "";
+  if(ab) botoes += `<button class="bt" onclick="fFechar();abrirCarta('${c.id}')">${k ? "Fazer de novo" : "Começar"}</button>`;
+  else { corpo = `<div class="ff-nota"><b>Degrau fechado</b>${c.degrau === 1 ? `Abre quando ${PORTA_ABRE} das 7 cartas da Porta estiverem feitas.` : `Abre com 2 cartas do degrau ${DEGRAUS[c.degrau-2]} e a prova.`}</div>` + corpo;
+    botoes += `<button class="bt sec" onclick="jaSei('${c.escada}',${c.degrau})">Já sei fazer</button>`; }
+  if(c.tipo === "porta" && !feitaC(c)) botoes = `<button class="bt sec" onclick="jaSeiPorta('${c.id}')">Já sei</button>` + botoes;
+  fFicha({c:corDe(c), icone:icoDe(c), kicker:c.tipo === "porta" ? "Porta · Primeiras partidas" : `Mates · ${DEGRAUS[c.degrau-1]}${c.frente ? " · " + FR[c.frente] : ""}`,
+    titulo:c.nome, info:c.tipo === "prova" ? [{t:"prova", on:true}] : [], corpo, botoes, classeFechar:"bt sec"});
+}
+function jaSei(e, n){
+  if(!confirm(`Abrir o degrau ${DEGRAUS[n-1]} de Mates sem fazer os anteriores?`)) return;
+  for(let i = 1; i <= n; i++) if(!S.jaSei.includes(e + "/" + i)) S.jaSei.push(e + "/" + i);
+  save(); fFechar(); render(); toast(`Degrau ${DEGRAUS[n-1]} aberto.`);
+}
+function jaSeiPorta(id){ if(!S.jaSei.includes(id)) S.jaSei.push(id); save(); fFechar(); render(); toast("Marcada como já sabida."); }
+
+/* ================= NAVEGAÇÃO ================= */
+let ABA = "hoje";
+const ABAS = [["hoje","Hoje"],["escadas","Escadas"],["caderno","Caderno"],["estante","Estante"]];
+const ICO_FERR = '<svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M3 9h18v10H3z"/><path d="M9 9V6.3h6V9"/><path d="M3 13.2h18"/><path d="M10.4 12v2.6h3.2V12"/></g></svg>';
+const SUBABA = {mais:"hoje", partida:"caderno"};
+function topoHTML(){
+  return `<div class="f-cab dois"><h1>Caramanchão</h1><p>Jogos de tabuleiro · primeira ala: xadrez</p>
+    <button class="f-cfg f-ferr" aria-label="Ferramentas: relógio e tabuleiro livre" title="Ferramentas"${ABA === "ferramentas" ? ' aria-current="page"' : ""} onclick="irAba('ferramentas')">${ICO_FERR}</button>
+    <button class="f-cfg f-noti-ponto" aria-label="Ajustes" title="Ajustes"${ABA === "ajustes" ? ' aria-current="page"' : ""} onclick="irAba('ajustes')">⚙</button></div>
+    <div class="f-abas" role="tablist">${ABAS.map(([k, n]) => `<button role="tab" aria-selected="${(SUBABA[ABA] || ABA) === k}" onclick="irAba('${k}')">${n}</button>`).join("")}</div>
+    <button class="f-socorro" style="--f-sc:var(--e-pn)" onclick="abrirSocorro()" aria-label="Perdi de novo: para quando a derrota pesa"><span><b>Perdi de novo</b><small>quando a derrota pesa</small></span><span aria-hidden="true">›</span></button>`;
+}
+function aplicarAjustes(){
+  if(S.ajustes.tema === "auto") document.documentElement.removeAttribute("data-theme");
+  else document.documentElement.dataset.theme = S.ajustes.tema;
+  document.body.classList.toggle("grande", S.ajustes.letra === "grande");
+}
+function render(){
+  aplicarAjustes();
+  $("#topo").innerHTML = topoHTML();
+  const f = {hoje:telaHoje, escadas:telaEscadas, caderno:telaCaderno, estante:telaEstante, ajustes:telaAjustes, mais:telaMais, ferramentas:telaFerramentas, partida:telaPartida}[ABA];
+  $("#main").innerHTML = f();
+  if(ABA === "ferramentas") desenharLivre();
+  if(ABA === "partida") montarVerPartida();
+  fNotiMarca();
+}
+function irAba(k){ ABA = k; render(); window.scrollTo(0, 0); }
+
+/* ================= HOJE ================= */
+function telaHoje(){
+  const pr = problemaDoDia(), sg = sugestao(), rr = S.problemas[pr.id], resolvidoHoje = rr && rr.ult === hoje();
+  const vez = pr.fen.split(" ")[1];
+  let h = `<div class="f-dia"><h2>Hoje</h2><span>${new Date().toLocaleDateString("pt-BR", {weekday:"long", day:"numeric", month:"long"})}</span></div>`;
+  h += `<div class="cartao"><div class="etq">Problema do dia${resolvidoHoje ? " · feito" : ""}</div><div class="hoje-grade">
+    <button class="mini-tab" onclick="abrirProblema('${pr.id}')" aria-label="Abrir o problema do dia">${tabSVG(Xadrez.lerFEN(pr.fen), {virar:vez === "b", inerte:true})}</button>
+    <div><p style="margin:0 0 4px"><b>${esc(pr.nome)}</b></p><p class="discreto peq" style="margin:0 0 8px">Jogam as ${vez === "w" ? "brancas" : "pretas"} · mate em ${pr.em}</p>
+    <button class="bt" onclick="abrirProblema('${pr.id}')">${resolvidoHoje ? "De novo" : "Resolver"}</button></div></div></div>`;
+  h += `<div class="cartao"><div class="etq">${esc(sg.rot)}</div><div class="hoje-grade">${cartaHTML(sg.c)}
+    <div><p style="margin:0 0 6px"><b>${esc(sg.c.nome)}</b></p><p class="discreto peq">${esc(sg.c.passos[0])}</p>
+    <button class="bt" onclick="abrirCarta('${sg.c.id}')">Começar</button></div></div></div>`;
+  const semRever = S.partidas.find(p => p.data.slice(0, 10) === ontem() && !p.rever && !p.dispensada);
+  if(semRever) h += `<div class="cartao"><div class="etq">De ontem</div><p style="margin:0 0 8px">A partida ${semRever.com ? "com " + esc(semRever.com) : "de ontem"} ainda não foi revista.</p>
+    <button class="bt" onclick="verPartida('${semRever.id}')">Rever</button><button class="lnk" onclick="dispensar('${semRever.id}')">deixar</button></div>`;
+  if(!portaOk()) h += `<p class="discreto peq">Porta: ${portaFeitas()} de 7. A escada Mates abre com ${PORTA_ABRE}.</p>`;
+  h += `<button class="cartao mais-dia" onclick="irAba('mais')"><b>＋ Acrescentar ao dia</b><span class="discreto peq">outra carta, registrar uma partida, o relógio, a Estante</span></button>`;
+  h += `<p class="contador">${S.contadores.partidas} ${S.contadores.partidas === 1 ? "partida" : "partidas"} · ${S.contadores.problemas} ${S.contadores.problemas === 1 ? "problema resolvido" : "problemas resolvidos"}</p>`;
+  return h;
+}
+function dispensar(id){ const p = S.partidas.find(x => x.id === id); if(p){ p.dispensada = true; save(); render(); } }
+/* Acrescentar ao dia: o que não é do dia sai do Hoje e fica aqui */
+function telaMais(){
+  return `<button class="lnk" onclick="irAba('hoje')">← Hoje</button><div class="f-dia"><h2>Acrescentar ao dia</h2></div>
+    <p class="discreto">O Hoje já basta. Isto é para quando quiser mais.</p>
+    <div class="cartao link-mais" onclick="irAba('escadas')"><b>Outra carta</b><span class="discreto peq">A Porta e a escada Mates</span></div>
+    <div class="cartao link-mais" onclick="novaPartida()"><b>Registrar uma partida</b><span class="discreto peq">Jogada no tabuleiro de verdade: com quem, o resultado e, se quiser, os lances</span></div>
+    <div class="cartao link-mais" onclick="abrirRelogio()"><b>Relógio de xadrez</b><span class="discreto peq">Para uma partida com tempo</span></div>
+    <div class="cartao link-mais" onclick="irAba('estante')"><b>A Estante</b><span class="discreto peq">Franklin, Philidor, Alfonso X, Stamma e Greco</span></div>`;
+}
+
+/* ================= ESCADAS ================= */
+function telaEscadas(){
+  let h = `<div class="f-dia"><h2>Xadrez</h2><span>ala acesa</span></div>`;
+  h += `<h2 class="sub">Porta · Primeiras partidas <span class="discreto peq" style="font-family:inherit;font-weight:400">${portaFeitas()} de 7</span></h2>
+    <div class="f-mao mini">${PORTA.map(id => cartaHTML(C[id])).join("")}</div>`;
+  h += `<h2 class="sub">Escadas</h2>`;
+  for(const es of ESCADAS){
+    if(!es.abre){ h += `<button class="preparo" onclick="emPreparo('${es.nome}')"><b>${esc(es.nome)}</b><span class="peq">em preparação</span></button>`; continue; }
+    const n = CARTAS.filter(c => c.escada === es.id && feitaC(c)).length;
+    h += `<div class="escada"><h3><span>${esc(es.nome)}</span><small>${n} de 20</small></h3><div class="grade"><span></span>${FRENTES.map(f => `<span class="cab">${FR[f]}</span>`).join("")}<span class="cab">Prova</span>`;
+    for(let d = 1; d <= 5; d++){ const ab = aberto(es.id, d);
+      h += `<span class="deg">${d}<small>${DEGRAUS[d-1]}</small></span>`;
+      for(const c of [...FRENTES.map(f => C[`${es.id}-${d}${f}`]), C[`${es.id}-${d}P`]])
+        h += `<button class="cel${c.prova ? " prova" : ""}${feitaC(c) ? " feita" : ""}${ab ? "" : " fechada"}" onclick="fichaCarta('${c.id}')" aria-label="${esc(c.nome)}${feitaC(c) ? " (feita)" : ""}${ab ? "" : " (fechada)"}">${esc(c.nome)}</button>`; }
+    h += `</div></div>`;
+  }
+  h += `<p class="discreto peq">Cada degrau abre com 2 cartas do degrau anterior e a prova, ou com "já sei fazer".</p>`;
+  for(const a of ALAS_FUTURAS) h += `<div class="ala"><div class="etq">${esc(a.nome)} · ainda fechada</div><div class="jogos">${a.jogos.map((j, k) => `<button class="jogo" onclick="fichaJogo('${a.id}',${k})">${esc(j[0])}</button>`).join("")}</div></div>`;
+  return h;
+}
+function emPreparo(n){ fFicha({c:"var(--e-mt)", icone:ICO.mt, kicker:"Escada", titulo:n, corpo:`<p>Em preparação. A próxima a abrir é a Tática.</p>`, classeFechar:"bt sec"}); }
+function fichaJogo(a, k){ const al = ALAS_FUTURAS.find(x => x.id === a), j = al.jogos[k];
+  fFicha({c:"var(--e-ala)", icone:ICO.ala, kicker:al.nome, titulo:j[0], corpo:`<p>${esc(j[1])}</p><p class="discreto peq">Ala ainda fechada. Abre numa próxima versão, com regras, fontes e práticas próprias.</p>`, classeFechar:"bt sec"}); }
+
+/* ================= CARTA EM TELA CHEIA ================= */
+let F = null;
+function mostrarFlow(on){ $("#flow").classList.toggle("on", on); document.body.style.overflow = on ? "hidden" : ""; }
+function telasDe(c){
+  const t = [];
+  if(c.material) t.push({t:"material"});
+  if(c.telas) c.telas.forEach(x => { const [k, v] = x.split(":"); t.push(k === "passos" ? {t:"passo", i:+v} : k === "pecas" ? {t:"pecas"} : {t:"ditar", id:v}); });
+  else c.passos.forEach((p, i) => t.push({t:"passo", i}));
+  (c.problemas || []).forEach(id => t.push({t:"resolver", id}));
+  if(c.partida) t.push({t:"partida"});
+  if(c.rever) t.push({t:"reverEscolher"});
+  if(c.compor) t.push({t:"compor"});
+  if(c.adiante) t.push({t:"adiante"});
+  if(c.conferir) t.push({t:"conferir"});
+  if(c.olhar || c.nota) t.push({t:"olhar"});
+  if(c.frase) t.push({t:"frase"});
+  t.push({t:"fim"});
+  return t;
+}
+function abrirCarta(id){
+  const c = C[id]; if(!c) return;
+  if(!cartaAberta(c)){ fichaCarta(id); return; }
+  F = {c, telas:telasDe(c), i:0, d:{tent:{}, resolvidos:[]}}; RS = null; mostrarFlow(true); desenharFlow();
+}
+function abrirProblema(id){ F = {c:{id:"__problema", nome:"Problema do dia", passos:[]}, telas:[{t:"resolver", id}, {t:"fim"}], i:0, d:{tent:{}, resolvidos:[]}, solto:true}; RS = null; mostrarFlow(true); desenharFlow(); }
+function abrirSocorro(){
+  fFicha({c:"var(--e-pn)", icone:ICO.pn, kicker:"Perdi de novo", titulo:"Quando a derrota pesa", classeFechar:"bt sec",
+    corpo:`<p class="discreto">Perder faz parte de jogar. Escolha uma saída curta.</p>${SOCORRO.map(c => `<button class="bt sec grande" style="text-align:left" onclick="fFechar();abrirCarta('${c.id}')">${esc(c.nome)}</button>`).join("")}`});
+}
+function sairFlow(){
+  if(F && F.i > 0 && F.telas[F.i].t !== "fim" && !confirm("Sair desta carta? O que foi feito nela não será anotado.")) return;
+  fecharFlow();
+}
+function fecharFlow(){ mostrarFlow(false); F = null; RS = null; TB = null; render(); }
+function ir(d){ colher(); F.i = Math.max(0, Math.min(F.telas.length - 1, F.i + d)); RS = null; desenharFlow(); }
+function colher(){ if(!F) return; document.querySelectorAll("#flowIn [data-k]").forEach(el => { F.d[el.dataset.k] = el.type === "checkbox" ? el.checked : el.value; }); }
+function desenharFlow(){
+  if(!F) return;
+  const c = F.c, tela = F.telas[F.i];
+  let corpo = "", pode = true, prox = "Seguinte";
+  if(tela.t === "material") corpo = `<p class="kicker">Material</p><p class="passo">${esc(c.material)}</p>`;
+  if(tela.t === "passo") corpo = `<p class="kicker">Passo ${tela.i + 1} de ${c.passos.length}</p><p class="passo">${esc(c.passos[tela.i])}</p>`;
+  if(tela.t === "pecas") corpo = `<p class="kicker">As peças</p><p class="discreto">Toque numa peça para ver aonde ela vai. Mexa à vontade: aqui as brancas jogam sempre.</p><div id="tabP"></div><p class="vez" id="pecaNome">&nbsp;</p><div class="tab-bts"><button class="bt sec mini" onclick="PZ=null;desenharFlow()">Arrumar de novo</button></div>`;
+  if(tela.t === "ditar") corpo = ditarHTML(tela.id);
+  if(tela.t === "resolver"){
+    if(!RS || RS.pr.id !== tela.id) iniciarResolver(tela.id);
+    corpo = resolverHTML(); prox = RS.feito ? "Seguinte" : "Pular";
+    if(!RS.feito && c.prova) pode = false;
+  }
+  if(tela.t === "partida") corpo = `<p class="kicker">A partida</p><p class="passo">Jogou? Registre a partida no Caderno: com quem, a cor, o resultado e, se quiser, os lances.</p>
+    <button class="bt" onclick="novaPartida(true)">Registrar a partida</button><button class="bt sec" onclick="abrirRelogio()">Relógio</button>
+    ${F.d.partida ? `<p class="peq" style="color:var(--ok)">Partida registrada.</p>` : `<p class="discreto peq">Se ainda não jogou, pode seguir e registrar depois, em Acrescentar ao dia.</p>`}`;
+  if(tela.t === "reverEscolher"){ const ps = S.partidas.slice(0, 6);
+    corpo = `<p class="kicker">Rever</p><p class="passo">Pense na última partida que jogou${ps.length ? " (ou escolha uma do Caderno)" : ""} e responda.</p>
+    ${ps.length ? `<div class="chips">${ps.map(p => `<button class="chip ${F.d.reverId === p.id ? "on" : ""}" onclick="colher();F.d.reverId='${p.id}';desenharFlow()">${dataBr(p.data)}${p.com ? " · " + esc(p.com) : ""}</button>`).join("")}</div>` : ""}
+    ${reverCampos(F.d)}`; }
+  if(tela.t === "compor") corpo = `<p class="kicker">Compor</p><p class="passo">Monte a sua posição no tabuleiro livre, na caixa de ferramentas (ícone no alto). Ele diz se há mate em 1 ou em 2 e quantas soluções há.</p>
+    <label for="meuProb">Descreva o seu problema (opcional)</label><textarea id="meuProb" data-k="meuProb">${esc(F.d.meuProb || "")}</textarea>`;
+  if(tela.t === "adiante") corpo = `<p class="kicker">Passar adiante</p><p class="passo">O que você ensinou, e a quem?</p>
+    <label for="ad1">O que ensinei</label><input type="text" id="ad1" data-k="adOque" value="${esc(F.d.adOque || "")}">
+    <label for="ad2">A quem (só as iniciais)</label><input type="text" id="ad2" data-k="adQuem" maxlength="6" value="${esc(F.d.adQuem || "")}">`;
+  if(tela.t === "conferir"){ corpo = `<p class="kicker">Conferir</p><p class="passo">Marque só o que for verdade.</p>` +
+      c.conferir.map((x, k) => `<label class="marca"><input type="checkbox" data-k="conf${k}" ${F.d["conf" + k] ? "checked" : ""}> ${esc(x)}</label>`).join("");
+    if(c.problemas) corpo += `<p class="discreto peq">Problemas resolvidos nesta prova: ${F.d.resolvidos.length} de ${c.problemas.length}.</p>`; }
+  if(tela.t === "olhar") corpo = `<p class="kicker">Olhar</p>${(c.olhar || [c.nota]).map(q => `<p class="passo">${esc(q)}</p>`).join("")}
+    <label for="nota">Uma linha para o Caderno (opcional)</label><textarea id="nota" data-k="nota">${esc(F.d.nota || "")}</textarea>`;
+  if(tela.t === "frase") corpo = `<p class="kicker">Para levar</p><p class="passo epigrafe">${esc(c.frase)}</p>`;
+  if(tela.t === "fim") return fimCarta();
+  $("#flowIn").innerHTML = `<div class="fl-topo"><button class="lnk" onclick="sairFlow()">✕ sair</button><span class="fl-pos">${esc(c.nome)} · ${F.i + 1}/${F.telas.length}</span></div>
+    <div class="fl-corpo">${corpo}</div>
+    <div class="fl-pe"><button class="bt sec" onclick="ir(-1)" ${F.i ? "" : "disabled"}>Voltar</button><button class="bt" onclick="${tela.t === "resolver" ? "seguirResolver()" : "ir(1)"}" ${pode ? "" : "disabled"}>${prox === "Pular" ? "Pular" : F.i === F.telas.length - 2 ? "Terminar" : prox}</button></div>`;
+  if(tela.t === "resolver") montarResolver();
+  if(tela.t === "pecas") montarPecas();
+  if(tela.t === "ditar") montarDitar(tela.id);
+}
+function seguirResolver(){
+  if(RS && RS.feito && !RS.sol && !F.d.resolvidos.includes(RS.pr.id)){ F.d.resolvidos.push(RS.pr.id); F.d.tent[RS.pr.id] = RS.tent; }
+  ir(1);
+}
+/* a tela das peças (PT1): mexer à vontade, as brancas jogam sempre */
+let PZ = null;
+function montarPecas(){
+  const el = $("#tabP"); if(!el) return;
+  if(!PZ) PZ = Xadrez.lerFEN(Xadrez.INICIAL);
+  const pv = Object.assign({}, PZ, {vez:"w", ep:null});
+  montarTab(el, pv, {lado:"w", aoLance:m => { const pc = pv.t[m.de];
+    PZ = Xadrez.jogar(pv, m); $("#pecaNome").textContent = `${NOMES_PECA[pc.toLowerCase()]}: ${Xadrez.nome(m.de)} → ${Xadrez.nome(m.para)}`;
+    setTimeout(montarPecas, 60); return true; }});
+}
+/* ditar uma partida de Greco: a tela diz o lance, a pessoa faz no tabuleiro; no fim, acha o mate */
+function ditarHTML(id){
+  const pr = PR[id]; if(!F.d.dit || F.d.dit.id !== id) F.d.dit = {id, k:0, pos:Xadrez.lerFEN(Xadrez.INICIAL), mate:false};
+  const D = F.d.dit, fim = D.k >= pr.antes.length;
+  let msg;
+  if(D.mate) msg = `<p class="ok-msg">Mate.</p><p class="discreto peq" style="text-align:center">${esc(pr.fonte)}</p>`;
+  else if(fim) msg = `<p class="vez">Agora é com você: as brancas dão mate em 1.</p>`;
+  else { const m = Xadrez.deUci(D.pos, pr.antes[D.k]); msg = `<p class="vez">Lance ${Math.floor(D.k / 2) + 1}${D.k % 2 ? " das pretas" : " das brancas"}: <b>${esc(Xadrez.san(D.pos, m, S.ajustes.notacao))}</b></p>`; }
+  return `<p class="kicker">${esc(pr.nome)}</p><div id="tabD"></div>${msg}${!fim && !D.mate ? `<div class="tab-bts"><button class="bt sec mini" onclick="ditarPular()">Fazer este lance por mim</button></div>` : ""}`;
+}
+function montarDitar(id){
+  const el = $("#tabD"), pr = PR[id], D = F.d.dit;
+  const T = montarTab(el, D.pos, {lado:"ambos", inerte:D.mate, aoLance:m => {
+    const u = Xadrez.uci(m);
+    if(D.k < pr.antes.length){ if(u !== pr.antes[D.k]){ toast("Não é este. Confira a casa de saída e a de chegada."); return false; }
+      D.pos = Xadrez.jogar(D.pos, m); D.k++; D.ult = [m.de, m.para]; setTimeout(desenharFlow, 200); return true; }
+    const dep = Xadrez.jogar(D.pos, m);
+    if(Xadrez.mate(dep)){ D.pos = dep; D.mate = true; D.ult = [m.de, m.para];
+      const r = S.problemas[id] = S.problemas[id] || {vezes:0}; r.vezes++; r.ult = hoje(); r.resolvido = r.resolvido || hoje(); S.contadores.problemas++; save();
+      setTimeout(desenharFlow, 200); return true; }
+    toast("Ainda não é mate. Tente outra vez."); return false; }});
+  if(D.ult) T.por(D.pos, D.ult);
+}
+function ditarPular(){ const D = F.d.dit, pr = PR[D.id]; const m = Xadrez.deUci(D.pos, pr.antes[D.k]); D.pos = Xadrez.jogar(D.pos, m); D.k++; D.ult = [m.de, m.para]; desenharFlow(); }
+function fimCarta(){
+  colher();
+  const c = F.c;
+  if(!F.solto){
+    if(c.tipo === "prova"){
+      const todos = (c.conferir || []).every((x, k) => F.d["conf" + k]) && (!c.problemas || c.problemas.every(id => F.d.resolvidos.includes(id) && (F.d.tent[id] || 1) <= 3));
+      if(todos) S.provas[c.id] = hoje();
+    }
+    S.feitas[c.id] = (S.feitas[c.id] || 0) + 1;
+    const linha = [F.d.nota, F.d.mudou && "Mudou: " + F.d.mudou, F.d.diferente && "Faria diferente: " + F.d.diferente, F.d.meuProb].filter(Boolean).join(" · ");
+    anotarCaderno("carta", linha, {carta:c.id, nome:c.nome});
+    if(F.d.adOque) S.passados.unshift({data:hoje(), oque:F.d.adOque, quem:F.d.adQuem || ""});
+    if(F.d.meuProb) S.meus.unshift({id:novoId(), data:hoje(), texto:F.d.meuProb});
+    if(F.d.reverId){ const p = S.partidas.find(x => x.id === F.d.reverId); if(p) p.rever = {mudou:F.d.mudou || "", queria:F.d.queria || "", diferente:F.d.diferente || ""}; }
+    save();
+  }
+  const prova = c.tipo === "prova", provaOk = prova && S.provas[c.id];
+  let msg = F.solto ? (RS && RS.feito && !RS.sol ? "Mate. Guardado no Caderno." : "Fica para quando quiser.") : "Feito. Guardado no Caderno.";
+  if(prova) msg = provaOk ? (c.degrau < 5 ? `Prova completa. O degrau ${DEGRAUS[c.degrau]} pode abrir.` : "Prova completa. A escada Mates está inteira.") : "Prova anotada. Ela fica completa quando todos os problemas saírem em até 3 tentativas e a lista estiver marcada.";
+  if(c.porHoje) msg = "Por hoje, chega. O tabuleiro espera.";
+  $("#flowIn").innerHTML = `<div class="fl-topo"><span></span><span class="fl-pos">${esc(c.nome)}</span></div>
+    <div class="fl-corpo"><h1 class="tit" style="margin-top:30px">${esc(msg)}</h1>
+    ${c.texto && TRECHO[c.texto] ? `<div class="fonte">${esc(TRECHO[c.texto])} <button class="lnk peq" onclick="fecharFlow();irAba('estante')">ler na Estante</button></div>` : ""}</div>
+    <div class="fl-pe"><span></span><button class="bt" onclick="fecharFlow()">Fechar</button></div>`;
+}
+const TRECHO = {
+  franklin:"O xadrez ensina a prever, a olhar o tabuleiro inteiro, a não jogar com pressa e a não desanimar. E, numa partida amistosa, a mostrar ao outro a peça que ele deixou em perigo: perde-se a partida, ganha-se a estima. (Franklin, 1786, tradução nossa)",
+  philidor:"Os peões são a alma do xadrez: só eles fazem o ataque e a defesa, e do arranjo deles depende ganhar ou perder. (Philidor, 1749, paráfrase)",
+  stamma:"O editor de Stamma, em 1818: tente descobrir como ganhar antes de mexer uma peça; é assim que se aprende.",
+  greco:"Greco escreveu suas partidas por volta de 1620. Muitas terminam em mate antes do décimo lance."
+};
+
+/* ================= PARTIDAS ================= */
+const RES = {ganhei:"ganhei", perdi:"perdi", empate:"empate", aberta:"não terminou"};
+let NP = null;
+function novaPartida(daCarta){
+  NP = {id:novoId(), data:new Date().toISOString(), com:"", cor:"w", resultado:"", lances:[], daCarta:!!daCarta, modo:null, pos:Xadrez.lerFEN(Xadrez.INICIAL), texto:""};
+  if(!daCarta){ F = {c:{id:"__partida", nome:"Registrar uma partida", passos:[]}, telas:[{t:"np"}], i:0, d:{}, solto:true}; mostrarFlow(true); }
+  else colher();
+  desenharNP();
+}
+function desenharNP(){
+  const n = NP;
+  $("#flowIn").innerHTML = `<div class="fl-topo"><button class="lnk" onclick="fecharNP()">✕ ${n.daCarta ? "voltar" : "sair"}</button><span class="fl-pos">Registrar uma partida</span></div>
+    <div class="fl-corpo">
+    <label for="npCom">Com quem (só as iniciais)</label><input type="text" id="npCom" maxlength="8" value="${esc(n.com)}" oninput="NP.com=this.value">
+    <label>Você jogou de</label><div class="chips">${[["w","brancas"],["b","pretas"]].map(([k, t]) => `<button class="chip ${n.cor === k ? "on" : ""}" onclick="NP.cor='${k}';desenharNP()">${t}</button>`).join("")}</div>
+    <label>Resultado</label><div class="chips">${Object.entries(RES).map(([k, t]) => `<button class="chip ${n.resultado === k ? "on" : ""}" onclick="NP.resultado='${k}';desenharNP()">${t}</button>`).join("")}</div>
+    <label>Os lances (opcional)</label><div class="chips"><button class="chip ${n.modo === "tab" ? "on" : ""}" onclick="NP.modo='tab';desenharNP()">tocar no tabuleiro</button><button class="chip ${n.modo === "txt" ? "on" : ""}" onclick="NP.modo='txt';desenharNP()">colar a notação</button></div>
+    ${n.modo === "tab" ? `<div id="tabNP"></div><div class="vez">${n.lances.length ? lancesTexto(n.lances, null, true) : "Mexa as peças dos dois lados, na ordem da partida."}</div><div class="tab-bts">${n.lances.length ? `<button class="bt sec mini" onclick="npDesfazer()">Desfazer</button>` : ""}</div>` : ""}
+    ${n.modo === "txt" ? `<textarea id="npTxt" placeholder="1. e4 e5 2. Cf3 Cc6 …" oninput="NP.texto=this.value">${esc(n.texto)}</textarea><p class="erro" id="npErro"></p><p class="discreto peq">Aceita letras em português (R D T B C) ou em inglês (K Q R B N), e arquivos PGN.</p>` : ""}
+    </div>
+    <div class="fl-pe"><span></span><button class="bt" onclick="guardarNP()">Guardar no Caderno</button></div>`;
+  if(n.modo === "tab"){ const T = montarTab($("#tabNP"), n.pos, {lado:"ambos", virar:n.cor === "b", aoLance:m => { n.lances.push(Xadrez.uci(m)); n.pos = Xadrez.jogar(n.pos, m); n.ult = [m.de, m.para]; setTimeout(desenharNP, 120); return true; }}); if(n.ult) T.por(n.pos, n.ult); }
+}
+function npDesfazer(){ NP.lances.pop(); NP.pos = Xadrez.lerFEN(Xadrez.INICIAL); NP.ult = null; for(const u of NP.lances){ const m = Xadrez.deUci(NP.pos, u); NP.pos = Xadrez.jogar(NP.pos, m); NP.ult = [m.de, m.para]; } desenharNP(); }
+function fecharNP(){ const daCarta = NP && NP.daCarta; NP = null; if(daCarta) desenharFlow(); else fecharFlow(); }
+function guardarNP(){
+  const n = NP;
+  if(!n.resultado){ toast("Marque o resultado (ou \"não terminou\")."); return; }
+  if(n.modo === "txt" && n.texto.trim()){ const r = Xadrez.lerPartida(n.texto); if(r.erro){ $("#npErro").textContent = r.erro + " Corrija ou apague o texto."; return; } n.lances = r.lances; }
+  const p = {id:n.id, data:n.data, com:n.com.trim(), cor:n.cor, resultado:n.resultado, lances:n.lances};
+  S.partidas.unshift(p); S.contadores.partidas++; save();
+  const daCarta = n.daCarta; NP = null;
+  if(daCarta){ F.d.partida = p.id; desenharFlow(); toast("Partida guardada."); }
+  else { fecharFlow(); toast("Partida guardada no Caderno."); }
+}
+function lancesTexto(lances, atual, curto){
+  let p = Xadrez.lerFEN(Xadrez.INICIAL); const out = [];
+  lances.forEach((u, k) => { const m = Xadrez.deUci(p, u); if(!m) return;
+    if(k % 2 === 0) out.push(`<b>${k / 2 + 1}.</b>`);
+    out.push(`<span class="${atual === k + 1 ? "atual" : ""}" ${curto ? "" : `onclick="irLance(${k + 1})"`}>${esc(Xadrez.san(p, m, S.ajustes.notacao))}</span>`); p = Xadrez.jogar(p, m); });
+  return `<div class="lances">${out.join(" ")}</div>`;
+}
+const reverCampos = d => `<label for="rv1">Onde a partida mudou?</label><textarea id="rv1" data-k="mudou">${esc(d.mudou || "")}</textarea>
+  <label for="rv2">O que o outro queria?</label><textarea id="rv2" data-k="queria">${esc(d.queria || "")}</textarea>
+  <label for="rv3">O que eu faria diferente? (um lance só)</label><textarea id="rv3" data-k="diferente">${esc(d.diferente || "")}</textarea>`;
+
+/* ================= CADERNO ================= */
+let FILTRO = "tudo", VP = null;
+function telaCaderno(){
+  const itens = [];
+  S.partidas.forEach(p => itens.push({data:p.data, tipo:"partidas", html:`<button class="entrada" onclick="verPartida('${p.id}')"><span class="meta">${dataBr(p.data)}</span><p><span class="tipo">Partida</span>${p.com ? "com " + esc(p.com) + " · " : ""}${p.cor === "w" ? "brancas" : "pretas"} · ${esc(RES[p.resultado])}${p.lances.length ? ` · ${Math.ceil(p.lances.length / 2)} lances` : ""}${p.rever ? " · revista" : ""}</p></button>`}));
+  Object.entries(S.problemas).forEach(([id, r]) => { if(PR[id]) itens.push({data:r.ult, tipo:"problemas", html:`<button class="entrada" onclick="abrirProblema('${id}')"><span class="meta">${dataBr(r.ult)}</span><p><span class="tipo">Problema</span>${esc(PR[id].nome)} · ${r.vezes}×${r.resolvido ? "" : " · viu a solução"}</p></button>`}); });
+  S.caderno.forEach(e => itens.push({data:e.data, tipo:"cartas", html:`<div class="entrada" style="cursor:default"><span class="meta">${dataBr(e.data)}</span><p><span class="tipo">Carta</span>${esc(e.nome || "")}</p>${e.texto ? `<p class="discreto">${esc(e.texto)}</p>` : ""}</div>`}));
+  S.passados.forEach(e => itens.push({data:e.data, tipo:"ensinei", html:`<div class="entrada" style="cursor:default"><span class="meta">${dataBr(e.data)}</span><p><span class="tipo">Ensinei</span>${esc(e.oque)}${e.quem ? " · a " + esc(e.quem) : ""}</p></div>`}));
+  S.meus.forEach(e => itens.push({data:e.data, tipo:"meus", html:`<div class="entrada" style="cursor:default"><span class="meta">${dataBr(e.data)}</span><p><span class="tipo">Meu problema</span>${esc(e.texto)}</p></div>`}));
+  itens.sort((a, b) => String(b.data).localeCompare(String(a.data)));
+  const vis = FILTRO === "tudo" ? itens : itens.filter(x => x.tipo === FILTRO);
+  return `<div class="f-dia"><h2>Caderno</h2><span>${S.contadores.partidas} partidas · ${S.contadores.problemas} problemas</span></div>
+    <div class="chips">${[["tudo","Tudo"],["partidas","Partidas"],["problemas","Problemas"],["cartas","Cartas"],["ensinei","Ensinei"],["meus","Meus"]].map(([k, t]) => `<button class="chip ${FILTRO === k ? "on" : ""}" onclick="FILTRO='${k}';render()">${t}</button>`).join("")}</div>
+    <button class="bt sec" onclick="novaPartida()">+ partida</button>
+    ${vis.map(x => x.html).join("") || `<p class="discreto">Nada aqui ainda. Ganhar e perder entram do mesmo jeito.</p>`}`;
+}
+function verPartida(id){ VP = {id, k:0}; ABA = "partida"; render(); window.scrollTo(0, 0); }
+function posEm(p, k){ let pos = Xadrez.lerFEN(Xadrez.INICIAL), ult = null; for(let i = 0; i < k; i++){ const m = Xadrez.deUci(pos, p.lances[i]); ult = [m.de, m.para]; pos = Xadrez.jogar(pos, m); } return {pos, ult}; }
+function telaPartida(){
+  const p = S.partidas.find(x => x.id === VP.id); if(!p) return `<p>Partida não encontrada.</p>`;
+  const rv = p.rever || {};
+  return `<button class="lnk" onclick="irAba('caderno')">← Caderno</button>
+    <div class="f-dia"><h2>${p.com ? "Com " + esc(p.com) : "Partida"}</h2><span>${dataBr(p.data)} · ${p.cor === "w" ? "brancas" : "pretas"} · ${esc(RES[p.resultado])}</span></div>
+    ${p.lances.length ? `<div id="tabV"></div><div class="tab-bts"><button class="bt sec mini" onclick="irLance(0)" aria-label="início">⏮</button><button class="bt sec mini" onclick="irLance(VP.k-1)" aria-label="lance anterior">◀</button><button class="bt sec mini" onclick="irLance(VP.k+1)" aria-label="próximo lance">▶</button><button class="bt sec mini" onclick="irLance(9999)" aria-label="fim">⏭</button></div><div id="lancesV">${lancesTexto(p.lances, VP.k)}</div>`
+      : `<p class="discreto">Sem os lances. Dá para rever pela memória.</p>`}
+    <div class="cartao"><div class="etq">Rever</div>${reverCampos(rv)}
+    <button class="bt" onclick="guardarRever('${p.id}')">Guardar</button></div>
+    <p>${p.lances.length ? `<button class="bt sec" onclick="exportarPGN('${p.id}')">Exportar em PGN</button>` : ""}<button class="lnk" onclick="apagarPartida('${p.id}')">apagar</button></p>`;
+}
+let TBV = null;
+function montarVerPartida(){ const p = S.partidas.find(x => x.id === VP.id); const el = $("#tabV"); if(!p || !el) return; const {pos, ult} = posEm(p, VP.k);
+  TBV = montarTab(el, pos, {inerte:true, virar:p.cor === "b"}); TBV.por(pos, ult); }
+function irLance(k){ const p = S.partidas.find(x => x.id === VP.id); VP.k = Math.max(0, Math.min(p.lances.length, k)); const {pos, ult} = posEm(p, VP.k); TBV.por(pos, ult); $("#lancesV").innerHTML = lancesTexto(p.lances, VP.k); }
+function guardarRever(id){ const p = S.partidas.find(x => x.id === id); const v = k => document.querySelector(`#main [data-k="${k}"]`).value.trim();
+  p.rever = {mudou:v("mudou"), queria:v("queria"), diferente:v("diferente")}; save(); toast("Guardado."); }
+function apagarPartida(id){ if(!confirm("Apagar esta partida do Caderno? Os contadores não descontam.")) return; S.partidas = S.partidas.filter(x => x.id !== id); save(); irAba("caderno"); }
+function exportarPGN(id){ const p = S.partidas.find(x => x.id === id);
+  const res = p.resultado === "empate" ? "1/2-1/2" : p.resultado === "aberta" ? "*" : ((p.resultado === "ganhei") === (p.cor === "w") ? "1-0" : "0-1");
+  const eu = "Eu", outro = p.com || "?";
+  baixar(`partida-${p.data.slice(0, 10)}.pgn`, Xadrez.pgn(p.lances, {Date:p.data.slice(0, 10).replace(/-/g, "."), White:p.cor === "w" ? eu : outro, Black:p.cor === "w" ? outro : eu, Result:res}), "application/x-chess-pgn"); }
+
+/* ================= ESTANTE ================= */
+function mdLeve(t){
+  const linhas = t.split("\n"); let h = "", lista = null;
+  const inline = s => esc(s).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>").replace(/\*(.+?)\*/g, "<i>$1</i>").replace(/`(.+?)`/g, "<code>$1</code>");
+  const fecha = () => { if(lista){ h += `</${lista}>`; lista = null; } };
+  for(const l of linhas){
+    const s = l.trim();
+    if(!s){ fecha(); continue; }
+    let m;
+    if((m = s.match(/^\d+\.\s+(.*)/))){ if(lista !== "ol"){ fecha(); h += "<ol>"; lista = "ol"; } h += `<li>${inline(m[1])}</li>`; continue; }
+    if((m = s.match(/^[-•]\s+(.*)/))){ if(lista !== "ul"){ fecha(); h += "<ul>"; lista = "ul"; } h += `<li>${inline(m[1])}</li>`; continue; }
+    fecha();
+    if(s.startsWith(">")) h += `<blockquote>${inline(s.replace(/^>\s?/, ""))}</blockquote>`;
+    else h += `<p>${inline(s)}</p>`;
+  }
+  fecha(); return h;
+}
+function telaEstante(){
+  return `<div class="f-dia"><h2>Estante</h2><span>textos sobre o jogo</span></div>
+    <p class="epigrafe">"O xadrez é o jogo mais antigo e mais universal que os homens conhecem." <span class="discreto peq">Franklin, 1786</span></p>
+    ${TEXTOS.map(t => `<button class="entrada" onclick="lerTexto('${t.id}')"><p><b>${esc(t.titulo.replace(/\*/g, ""))}</b></p></button>`).join("")}
+    <p class="discreto peq">Textos em domínio público, conferidos no original quando possível; traduções e paráfrases nossas, marcadas. O estado de cada conferência está no próprio texto.</p>`;
+}
+function lerTexto(id){ const t = TX[id];
+  fFicha({c:"var(--e-mt)", icone:ICO.ala, kicker:"Estante", titulo:t.titulo.replace(/\*/g, ""), corpo:`<div class="texto-corpo">${mdLeve(t.corpo)}</div>`, classeFechar:"bt sec"}); }
+
+/* ================= FERRAMENTAS: relógio e tabuleiro livre ================= */
+const PALETA = "KQRBNPkqrbnp".split("");
+function telaFerramentas(){
+  const fr = S.ajustes.ferr;
+  return `<div class="f-dia"><h2>Ferramentas</h2><span>fora das cartas</span></div>
+    <div class="cartao"><div class="etq">Relógio de xadrez</div>
+      <label>Tempo de cada um</label><div class="chips">${[5,10,15,30].map(m => `<button class="chip ${fr.min === m ? "on" : ""}" onclick="S.ajustes.ferr.min=${m};save();render()">${m} min</button>`).join("")}</div>
+      <label>Acréscimo por lance</label><div class="chips">${[0,2,5].map(s => `<button class="chip ${fr.inc === s ? "on" : ""}" onclick="S.ajustes.ferr.inc=${s};save();render()">${s} s</button>`).join("")}</div>
+      <button class="bt" onclick="abrirRelogio()">Abrir o relógio</button></div>
+    <div class="cartao"><div class="etq">Tabuleiro livre</div>
+      <p class="discreto peq" style="margin:0 0 6px">Monte uma posição: escolha a peça e toque na casa. Toque de novo para tirar.</p>
+      <div class="chips" id="paleta">${PALETA.map(p => `<button class="chip" data-p="${p}" onclick="LV.peca='${p}';desenharLivre()" aria-label="${NOMES_PECA[p.toLowerCase()]} ${Xadrez.branca(p) ? "branco" : "preto"}" style="padding:3px 6px"><svg viewBox="0 0 40 40" width="24" height="24">${pecaSVG(p, 0, 0)}</svg></button>`).join("")}<button class="chip" data-p="x" onclick="LV.peca='x';desenharLivre()">apagar</button></div>
+      <div id="tabL"></div>
+      <div class="chips"><button class="chip" data-v="w" onclick="LV.vez='w';desenharLivre()">jogam as brancas</button><button class="chip" data-v="b" onclick="LV.vez='b';desenharLivre()">jogam as pretas</button></div>
+      <div id="livreInfo"></div>
+      <button class="bt sec mini" onclick="LV.t=new Array(64).fill(null);desenharLivre()">Limpar</button><button class="bt sec mini" onclick="LV.t=Xadrez.lerFEN(Xadrez.INICIAL).t.slice();desenharLivre()">Posição inicial</button><button class="bt mini" onclick="conferirLivre()">Conferir</button></div>`;
+}
+const LV = {t:new Array(64).fill(null), vez:"w", peca:"K"};
+function desenharLivre(){
+  const el = $("#tabL"); if(!el) return;
+  document.querySelectorAll("#paleta [data-p]").forEach(b => b.classList.toggle("on", b.dataset.p === LV.peca));
+  document.querySelectorAll("[data-v]").forEach(b => b.classList.toggle("on", b.dataset.v === LV.vez));
+  const pos = {t:LV.t, vez:LV.vez, roque:"", ep:null, meio:0, num:1};
+  el.innerHTML = `<div class="tab-caixa">${tabSVG(pos, {})}</div>`;
+  el.onpointerdown = ev => { const r = el.querySelector("svg").getBoundingClientRect();
+    const f = Math.floor((ev.clientX - r.left) / r.width * 8), rr = 7 - Math.floor((ev.clientY - r.top) / r.height * 8); if(f < 0 || f > 7 || rr < 0 || rr > 7) return;
+    const i = Xadrez.idx(f, rr); LV.t[i] = (LV.peca === "x" || LV.t[i] === LV.peca) ? null : LV.peca; $("#livreInfo").innerHTML = ""; desenharLivre(); };
+}
+function conferirLivre(){
+  const pos = {t:LV.t.slice(), vez:LV.vez, roque:"", ep:null, meio:0, num:1}, info = $("#livreInfo");
+  if(LV.t.filter(x => x === "K").length !== 1 || LV.t.filter(x => x === "k").length !== 1){ info.innerHTML = `<p class="erro">Cada lado precisa de um rei, e só um.</p>`; return; }
+  if(LV.t.some((x, i) => x && x.toLowerCase() === "p" && (Xadrez.lin(i) === 0 || Xadrez.lin(i) === 7))){ info.innerHTML = `<p class="erro">Peão não pode ficar na primeira nem na última fileira.</p>`; return; }
+  if(Xadrez.impossivel(pos)){ info.innerHTML = `<p class="erro">Posição impossível: o lado que não joga está em xeque.</p>`; return; }
+  if(Xadrez.mate(pos)){ info.innerHTML = `<p>Já é mate.</p>`; return; }
+  if(Xadrez.afogado(pos)){ info.innerHTML = `<p>Afogamento: quem joga não tem lance.</p>`; return; }
+  const sanDe = u => Xadrez.san(pos, Xadrez.deUci(pos, u), S.ajustes.notacao);
+  const m1 = Xadrez.mataEm(pos, 1);
+  if(m1.length){ info.innerHTML = `<p>Mate em 1. ${m1.length === 1 ? "Uma solução só: " : m1.length + " soluções: "}${m1.map(sanDe).join(", ")}.</p>`; return; }
+  info.innerHTML = `<p class="discreto">Procurando mate em 2…</p>`;
+  setTimeout(() => { const m2 = Xadrez.mataEm(pos, 2);
+    info.innerHTML = m2.length ? `<p>Mate em 2. ${m2.length === 1 ? "Uma solução só: " : m2.length + " soluções: "}${m2.map(sanDe).join(", ")}.</p>` : `<p>Não há mate em 1 nem em 2.</p>`; }, 30);
+}
+/* relógio: o tempo é calculado pela hora, não por contagem (vale com a tela bloqueada) */
+let RL = null;
+function abrirRelogio(){
+  const fr = S.ajustes.ferr;
+  RL = {ms:[fr.min * 60000, fr.min * 60000], inc:fr.inc * 1000, vez:null, desde:0, fim:null, timer:null};
+  $("#relogio").classList.add("on"); acender(); desenharRelogio();
+}
+function rlResta(k){ return RL.vez === k ? RL.ms[k] - (Date.now() - RL.desde) : RL.ms[k]; }
+const rlFmt = ms => { const s = Math.max(0, Math.ceil(ms / 1000)); return `${Math.floor(s / 60)}:${pad(s % 60)}`; };
+function desenharRelogio(){
+  $("#relogio").innerHTML = [0, 1].map(k => `<button class="rl-lado${k === 0 ? " cima" : ""}${RL.vez === k ? " vez" : ""}${RL.fim === k ? " fim" : ""}" id="rl${k}" onclick="rlToque(${k})" aria-label="${k === 0 ? "relógio de cima" : "relógio de baixo"}">${rlFmt(rlResta(k))}</button>`)
+    .join(`<div class="rl-meio"><button onclick="rlPausa()">${RL.vez == null ? (RL.fim == null ? "▶ Começar" : "Tempo esgotado") : "⏸ Pausa"}</button><button onclick="fecharRelogio()">✕ Fechar</button></div>`);
+}
+/* quem tem a vez toca no próprio lado ao terminar o lance; o relógio passa para o outro */
+function rlToque(k){
+  if(RL.fim != null) return;
+  if(RL.vez == null){ RL.vez = 1 - k; RL.desde = Date.now(); rlTick(); desenharRelogio(); return; }
+  if(RL.vez !== k) return;
+  RL.ms[k] = rlResta(k) + RL.inc; RL.vez = 1 - k; RL.desde = Date.now(); if(window.fSomTransicao) fSomTransicao(); desenharRelogio();
+}
+function rlTick(){ clearInterval(RL.timer); RL.timer = setInterval(() => { if(!RL || RL.vez == null) return;
+  const k = RL.vez, r = rlResta(k); const el = $("#rl" + k); if(el) el.textContent = rlFmt(r);
+  if(r <= 0){ RL.ms[k] = 0; RL.fim = k; RL.vez = null; clearInterval(RL.timer); sinal(); desenharRelogio(); } }, 200); }
+function rlPausa(){ if(RL.fim != null) return; if(RL.vez == null){ if(RL.pausado != null){ RL.vez = RL.pausado; RL.pausado = null; RL.desde = Date.now(); rlTick(); } } else { RL.ms[RL.vez] = rlResta(RL.vez); RL.pausado = RL.vez; RL.vez = null; clearInterval(RL.timer); } desenharRelogio(); }
+function fecharRelogio(){ if(RL) clearInterval(RL.timer); RL = null; $("#relogio").classList.remove("on"); apagar(); }
+
+/* ================= AJUSTES ================= */
+function telaAjustes(){
+  const a = S.ajustes;
+  const ch = (chave, ops) => `<div class="chips">${ops.map(([k, n]) => `<button class="chip ${a[chave] === k ? "on" : ""}" onclick="S.ajustes.${chave}=${typeof k === "boolean" ? k : `'${k}'`};save();render()">${n}</button>`).join("")}</div>`;
+  return `<h1 class="tit">Ajustes</h1>
+   <div class="cartao" style="cursor:pointer" onclick="fSomAlternar()"><div class="etq">Sons</div><b>Abertura e troca de aba: <span class="fsom-estado">${fSomEstado()}</span></b><p class="discreto peq" style="margin:2px 0 0">Toque para ligar ou desligar. Vale para todos os apps.</p></div>
+   <div class="cartao" style="cursor:pointer" onclick="fNoticias()"><div class="etq">Notícias</div><b>O que mudou em cada atualização <span class="fni-ponto"></span></b><p class="discreto peq fni-sub" style="margin:2px 0 0">${fNotiResumo()}</p></div>
+   <div class="cartao" style="cursor:pointer" role="link" onclick="location.href='https://clarejo.com.br/largo/'"><div class="etq">Largo</div><b>← Voltar ao Largo</b><p class="discreto peq" style="margin:2px 0 0">Todos os apps num lugar só</p></div>
+   <div class="cartao" style="cursor:pointer" onclick="comoUsar()"><div class="etq">Como usar</div><b>O Caramanchão em poucas linhas ›</b></div>
+   <div class="cartao" style="cursor:pointer" onclick="percurso()"><div class="etq">Seu percurso</div><b>${S.contadores.partidas} partidas · ${S.contadores.problemas} problemas · Porta ${portaFeitas()} de 7 ›</b></div>
+   <div class="cartao" style="cursor:pointer" onclick="instalar()"><div class="etq">Instalar</div><b>Pôr o Caramanchão na tela inicial ›</b><p class="discreto peq" style="margin:2px 0 0">Funciona sem internet.</p></div>
+   <div class="cartao">
+    <label>Olhar antes de mexer</label>${ch("olharAntes", [[true,"Ligado"],[false,"Desligado"]])}
+    <p class="discreto peq" style="margin:-4px 0 6px">Antes de cada problema, uma tela para olhar o tabuleiro inteiro.</p>
+    <label>Notação</label>${ch("notacao", [["pt","R D T B C (português)"],["en","K Q R B N (inglês)"]])}
+    <label>Casas possíveis</label>${ch("pontos", [[true,"Mostrar"],[false,"Não mostrar"]])}
+    <label>Letra</label>${ch("letra", [["normal","Normal"],["grande","Grande"]])}
+    <label>Aparência</label>${ch("tema", [["auto","Automática"],["light","Clara"],["dark","Escura"]])}
+   </div>
+   <div class="cartao"><div class="etq">Guardar uma cópia</div>
+    <p class="discreto peq" style="margin:0 0 6px">${S.exportado ? "Última cópia: " + dataBr(S.exportado) + "." : "Nenhuma cópia feita ainda."} Tudo fica só neste aparelho.</p>
+    <button class="bt sec" onclick="exportar()">Exportar</button>
+    <button class="bt sec" onclick="document.getElementById('imp').click()">Importar</button>
+    <input type="file" id="imp" accept=".json,application/json" style="display:none" onchange="importar(this)">
+    <div style="margin-top:12px"><button class="lnk" onclick="apagarTudo()">apagar tudo</button></div></div>
+   <p class="discreto peq">Caramanchão · jogos de tabuleiro · versão de teste (Porta, "Perdi de novo" e escada Mates).</p>`;
+}
+function comoUsar(){
+  fFicha({c:"var(--e-mt)", icone:ICO.porta, kicker:"Como usar", titulo:"O Caramanchão", classeFechar:"bt sec", corpo:
+    `<p>Os jogos de tabuleiro como herança de muitos povos. A primeira ala acesa é a do <b>xadrez</b>.</p>
+     <p><b>As partidas são no tabuleiro de verdade.</b> O app ensina, propõe problemas, anota e ajuda a rever. Ele conhece as regras, mas <b>não joga</b> contra você e não diz qual é o melhor lance.</p>
+     <p><b>Hoje:</b> o problema do dia e a próxima carta. <b>Escadas:</b> a Porta e a escada Mates. <b>Caderno:</b> as suas partidas, ganhas ou perdidas, do mesmo jeito. <b>Estante:</b> os textos.</p>
+     <p><b>Escadas</b> têm 5 degraus (Ver, Repetir, Firmar, Variar, Inventar) e 3 frentes (Resolver na tela, Jogar no tabuleiro, Ensinar alguém). Um degrau abre com 2 cartas do anterior e a prova, ou com "já sei fazer".</p>
+     <p><b>Problemas:</b> errou, a peça volta. Depois de 3 tentativas, uma dica; depois da dica, a solução. Os de Greco e de Stamma vêm marcados com a fonte; os outros são posições nossas.</p>
+     <p><b>Ferramentas</b> (no alto): o relógio de xadrez e o tabuleiro livre, que confere se uma posição sua tem mate em 1 ou em 2.</p>
+     <p><b>Perdi de novo:</b> para quando a derrota pesa. Quatro saídas curtas.</p>
+     <p>Sem rating, sem ranking, sem porcentagem de vitórias. Os contadores só somam. Nada sai do aparelho.</p>`});
+}
+function percurso(){
+  const deg = [1,2,3,4,5].filter(n => aberto("MT", n)).length;
+  fFicha({c:"var(--e-mt)", icone:ICO.mt, kicker:"Seu percurso", titulo:`${S.contadores.partidas} partidas`, classeFechar:"bt sec", corpo:
+    `<p>Porta: ${portaFeitas()} de 7.<br>Mates: ${deg} de 5 degraus abertos.<br>Problemas resolvidos: ${S.contadores.problemas}.<br>Partidas no Caderno: ${S.partidas.length}.<br>Passado adiante: ${S.passados.length}.</p>
+     <p class="discreto peq">${S.exportado ? "Última cópia exportada em " + dataBr(S.exportado) + "." : "Você ainda não exportou uma cópia. Vale fazer de vez em quando (Ajustes)."}</p>`});
+}
+let INSTALAR = null;
+window.addEventListener("beforeinstallprompt", e => { e.preventDefault(); INSTALAR = e; });
+function instalar(){
+  if(INSTALAR){ INSTALAR.prompt(); INSTALAR = null; return; }
+  fFicha({c:"var(--e-mt)", icone:ICO.porta, kicker:"Instalar", titulo:"Na tela inicial", classeFechar:"bt sec", corpo:
+    `<p><b>Android (Chrome):</b> menu ⋮ → <i>Instalar app</i> ou <i>Adicionar à tela inicial</i>.</p>
+     <p><b>iPhone (Safari):</b> botão Compartilhar → <i>Adicionar à Tela de Início</i>.</p>
+     <p class="discreto peq">No iPhone, o Safari pode apagar os dados de um site que fica dias sem uso. Instalado, o Caramanchão fica protegido. Exporte uma cópia de vez em quando.</p>`});
+}
+function exportar(){ S.exportado = hoje(); save(); baixar(`caramanchao-${hoje()}.json`, JSON.stringify({app:"caramanchao", v:1, data:new Date().toISOString(), dados:S})); render(); }
+function importar(inp){
+  const f = inp.files[0]; if(!f) return; const r = new FileReader();
+  r.onload = () => {
+    let o; try{ o = JSON.parse(r.result); }catch(e){ toast("Arquivo inválido."); return; }
+    const d = o && o.app === "caramanchao" ? o.dados : null; if(!d){ toast("Este arquivo não é do Caramanchão."); return; }
+    if(!confirm("Juntar o Caderno e o percurso do arquivo com os deste aparelho?")) return;
+    const junta = (a, b, k = "id") => a.concat((b || []).filter(x => !a.some(y => y[k] === x[k])));
+    S.partidas = junta(S.partidas, d.partidas).sort((a, b) => b.data.localeCompare(a.data));
+    S.caderno = junta(S.caderno, d.caderno); S.meus = junta(S.meus, d.meus); S.passados = junta(S.passados, d.passados, "oque");
+    for(const [k, v] of Object.entries(d.feitas || {})) S.feitas[k] = Math.max(S.feitas[k] || 0, v);
+    Object.assign(S.provas, d.provas || {}); S.problemas = Object.assign({}, d.problemas || {}, S.problemas);
+    S.jaSei = [...new Set(S.jaSei.concat(d.jaSei || []))];
+    for(const k of ["partidas", "problemas"]) S.contadores[k] = Math.max(S.contadores[k], (d.contadores || {})[k] || 0);
+    S.boas = true; save(); render(); toast("Importado.");
+  };
+  r.readAsText(f); inp.value = "";
+}
+function apagarTudo(){
+  if(!(confirm("Apagar o Caderno, as partidas e o percurso do Caramanchão neste aparelho?") && confirm("Isso não pode ser desfeito. Apagar?"))) return;
+  S = VAZIO(); save(); render();
+}
+
+/* ================= PRIMEIRA ABERTURA ================= */
+function boasVindas(passo = 0){
+  const telas = [
+    ["O Caramanchão", `<p class="epigrafe">"O xadrez é o jogo mais antigo e mais universal que os homens conhecem."<br><span class="discreto peq">Benjamin Franklin, 1786</span></p>
+      <p>Os jogos de tabuleiro são herança de muitos povos: da Índia à Pérsia, do mundo árabe à Europa, da China ao Japão, da África à Escandinávia. A primeira ala acesa é a do <b>xadrez</b>.</p>`],
+    ["Aqui não há placar", `<p>As partidas acontecem <b>no tabuleiro de verdade</b>, com alguém. O app ensina, propõe um problema por dia, anota e ajuda a rever.</p>
+      <p>Ele conhece as regras, mas <b>não joga</b> contra você. Não há rating, ranking nem porcentagem de vitórias. Tudo fica só neste aparelho.</p>`],
+    ["Você já joga?", `<p>Se não, comece pela Porta: sete primeiras partidas. Se já joga, pode marcar "já sei" em cada carta da Porta, nas Escadas.</p>`]];
+  const [t, corpo] = telas[passo], ult = passo === telas.length - 1;
+  fFicha({c:"var(--e-porta)", icone:ICO.porta, kicker:`Bem-vindo · ${passo + 1} de 3`, titulo:t, corpo, classeFechar:"bt sec",
+    botoes:ult ? `<button class="bt sec" onclick="S.boas=true;save();fFechar();irAba('escadas')">Já jogo</button><button class="bt" onclick="S.boas=true;S.inicio=hoje();save();fFechar();abrirCarta('PT1')">Começar a Porta</button>`
+      : `<button class="bt" onclick="boasVindas(${passo + 1})">Seguinte</button>`});
+}
+
+/* ================= INÍCIO ================= */
+const jaUsava = (() => { try{ return localStorage.getItem(KEY) != null; }catch(e){ return false; } })();
+try{ fNotiIniciar({lista:NOTICIAS, chave:"caramanchao-noticias", app:"Caramanchão", artigo:"no", jaUsava}); }catch(e){}
+if(typeof fSomIniciar === "function") fSomIniciar("caramanchao");
+render();
+if(!S.boas) setTimeout(() => boasVindas(0), 300);
+if("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("sw.js").catch(() => {});
+document.addEventListener("visibilitychange", () => { if(document.hidden) return; if(RL && RL.vez != null) acender(); });
+</script>
+</body>
+</html>

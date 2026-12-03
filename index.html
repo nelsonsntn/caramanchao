@@ -451,7 +451,7 @@ const S={
  jardim:{ping:t=>I.gota(N.A4,t,.28),
    abrir:t=>{I.passaro(N.A6*1.2,t);I.gota(N.A4,t+.5);I.gota(N.A5,t+.78,.18);},transicao:t=>I.gota(N.A5,t,.6)}
 };
-const ORDEM=["coxia","galpao","oficina","clareira","claustro","varanda","jardim","mirante","claraboia"];
+const ORDEM=["coxia","galpao","oficina","clareira","claustro","caramanchao","varanda","jardim","mirante","claraboia"];
 S.largo={
   abrir:t=>{ORDEM.forEach((id,i)=>S[id].ping(t+i*.11));[N.D3,N.A3,N.Fs4,N.D5].forEach(f=>I.pura(f,t+ORDEM.length*.11,1.6,.07));},
   transicao:(t,alvo)=>{(S[alvo]&&S[alvo].ping?S[alvo]:S.mirante).ping(t);}

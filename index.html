@@ -665,6 +665,9 @@ function fNoticias(){
 /*NOTICIAS-JS-FIM*/
 
 const NOTICIAS = [
+  {id:"2026-12-05-largo", titulo:"Direto pelo Largo", itens:[
+    "Os caminhos do “Como está hoje?”, no Largo, agora abrem este app direto na prática certa, sem precisar procurar."
+  ]},
   {id:"2026-12-03b", titulo:"Um relógio de xadrez de verdade", itens:[
     "Combinações prontas, de 1 minuto até 90 + 30 com etapa no lance 40.",
     "Em \"Personalizar\": minutos e segundos à sua escolha, acréscimo, Bronstein ou atraso, tempos diferentes para cada lado e etapas. Dá para guardar as combinações que você mais usa.",
@@ -1837,7 +1840,11 @@ const jaUsava = (() => { try{ return localStorage.getItem(KEY) != null; }catch(e
 try{ fNotiIniciar({lista:NOTICIAS, chave:"caramanchao-noticias", app:"Caramanchão", artigo:"no", jaUsava}); }catch(e){}
 if(typeof fSomIniciar === "function") fSomIniciar("caramanchao");
 render();
+/* ?abrir=problema (vindo do Largo): abre o problema do dia. Id desconhecido: abre normalmente. */
+function pedidoAbrir(){ try{ const u = new URL(location.href), a = u.searchParams.get("abrir"); if(!a) return null; u.searchParams.delete("abrir"); history.replaceState(history.state, "", u.pathname + u.search + u.hash); return a; }catch(e){ return null; } }
+const ABRIR_PEDIDO = pedidoAbrir();
 if(!S.boas) setTimeout(() => boasVindas(0), 300);
+else if(ABRIR_PEDIDO === "problema"){ const pr = problemaDoDia(); if(pr && pr.id) abrirProblema(pr.id); }
 if("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("sw.js").catch(() => {});
 document.addEventListener("visibilitychange", () => { if(document.hidden) return; if(RL && RL.vez != null) acender(); });
 </script>

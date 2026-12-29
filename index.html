@@ -666,6 +666,10 @@ function fNoticias(){
 /*NOTICIAS-JS-FIM*/
 
 const NOTICIAS = [
+  {id:"2026-12-29-ouri", titulo:"Abriu o Ouri", itens:[
+    "Ala nova, como se joga em Cabo Verde: três cartas de entrada e a escada Jogar bem.",
+    "Vinte problemas e um tabuleiro para jogar a dois no mesmo aparelho."
+  ]},
   {id:"2026-12-29-damas", titulo:"Abriram as Damas", itens:[
     "Ala nova, com as regras brasileiras: três cartas de entrada e a escada Jogar bem.",
     "Vinte problemas no tabuleiro."
@@ -1025,6 +1029,73 @@ const Damas = (() => {
 })();
 const DAMAS_PROBLEMAS = [{"id": "DA-1a", "degrau": 1, "em": 1, "brancas": "c1 c3 h6 a1", "pretas": "e7 b6 h8 g5", "solucoes": ["h6xf4"], "alvo": "tomar", "tipo": "da", "nome": "Tomar 1", "fonte": "nossa: composta e conferida pelo app"}, {"id": "DA-1b", "degrau": 1, "em": 1, "brancas": "a1 g3 d6 c1", "pretas": "c7 a5 a7 a3 g5", "solucoes": ["d6xb8"], "alvo": "tomar", "tipo": "da", "nome": "Tomar 2", "fonte": "nossa: composta e conferida pelo app"}, {"id": "DA-1c", "degrau": 1, "em": 1, "brancas": "f2 a3 b6 h4 g5", "pretas": "f6 h6 g7 c3", "solucoes": ["g5xe7"], "alvo": "tomar", "tipo": "da", "nome": "Tomar 3", "fonte": "nossa: composta e conferida pelo app"}, {"id": "DA-1d", "degrau": 1, "em": 1, "brancas": "f4 a1 e1 h6", "pretas": "a3 h8 d8 g7", "solucoes": ["h6xf8"], "alvo": "tomar", "tipo": "da", "nome": "Tomar 4", "fonte": "nossa: composta e conferida pelo app"}, {"id": "DA-1e", "degrau": 1, "em": 1, "brancas": "a3 d6 c1 b2 f4", "pretas": "e5 a5 h8 b4 f6", "solucoes": ["a3xc5"], "alvo": "tomar", "tipo": "da", "nome": "Tomar 5", "fonte": "nossa: composta e conferida pelo app"}, {"id": "DA-2a", "degrau": 2, "em": 1, "brancas": "c5 c3 b4 h6", "pretas": "a5 d6 d4", "solucoes": ["c3xc7"], "alvo": "maioria", "tipo": "da", "nome": "Maioria 1", "fonte": "nossa: composta e conferida pelo app"}, {"id": "DA-2b", "degrau": 2, "em": 1, "brancas": "e3 e5 h4", "pretas": "f8 h6 g7 d6 d4", "solucoes": ["e3xe7"], "alvo": "maioria", "tipo": "da", "nome": "Maioria 2", "fonte": "nossa: composta e conferida pelo app"}, {"id": "DA-2c", "degrau": 2, "em": 1, "brancas": "c1 b6 g5 h6", "pretas": "c5 d8 f4 e5", "solucoes": ["b6xf6"], "alvo": "maioria", "tipo": "da", "nome": "Maioria 3", "fonte": "nossa: composta e conferida pelo app"}, {"id": "DA-2d", "degrau": 2, "em": 1, "brancas": "b2 h6 g1 h4 d4", "pretas": "g5 c5 b4 g7", "solucoes": ["h4xh8"], "alvo": "maioria", "tipo": "da", "nome": "Maioria 4", "fonte": "nossa: composta e conferida pelo app"}, {"id": "DA-2e", "degrau": 2, "em": 1, "brancas": "f6 a1 g5 f4 d2", "pretas": "c7 a5 b6 e5 f8", "solucoes": ["f4xb8"], "alvo": "maioria", "tipo": "da", "nome": "Maioria 5", "fonte": "nossa: composta e conferida pelo app"}, {"id": "DA-3a", "degrau": 3, "em": 2, "brancas": "c5 b6 g5 g3 h4", "pretas": "e5 g7 e7", "solucoes": ["g5-f6"], "alvo": "ganho", "tipo": "da", "nome": "Entregar 1", "fonte": "nossa: composta e conferida pelo app"}, {"id": "DA-3b", "degrau": 3, "em": 2, "brancas": "b6 c5 g3 e5 g5", "pretas": "a3 c3 a5", "solucoes": ["c5-d6"], "alvo": "ganho", "tipo": "da", "nome": "Entregar 2", "fonte": "nossa: composta e conferida pelo app"}, {"id": "DA-3c", "degrau": 3, "em": 2, "brancas": "f4 h6 h2 a3 d2", "pretas": "g3 c7 d8 d4", "solucoes": ["h6-g7"], "alvo": "ganho", "tipo": "da", "nome": "Entregar 3", "fonte": "nossa: composta e conferida pelo app"}, {"id": "DA-3d", "degrau": 3, "em": 2, "brancas": "e5 c1 f6 b6", "pretas": "a7 a5 b8 b4 h8", "solucoes": ["f6-e7"], "alvo": "ganho", "tipo": "da", "nome": "Entregar 4", "fonte": "nossa: composta e conferida pelo app"}, {"id": "DA-3e", "degrau": 3, "em": 2, "brancas": "h6 b6 f6 f4 d6", "pretas": "d4 c3 e5 a7", "solucoes": ["b6-c7"], "alvo": "ganho", "tipo": "da", "nome": "Entregar 5", "fonte": "nossa: composta e conferida pelo app"}, {"id": "DA-4a", "degrau": 4, "em": 2, "brancas": "h6 h2 g5", "pretas": "e5 b8 b4", "solucoes": ["g5-f6"], "alvo": "coroar", "tipo": "da", "nome": "Coroar 1", "fonte": "nossa: composta e conferida pelo app"}, {"id": "DA-4b", "degrau": 4, "em": 2, "brancas": "b2 d4 h6 g1 e3", "pretas": "b4 g3 a5", "solucoes": ["h6-g7"], "alvo": "coroar", "tipo": "da", "nome": "Coroar 2", "fonte": "nossa: composta e conferida pelo app"}, {"id": "DA-4c", "degrau": 4, "em": 2, "brancas": "b6 f6 f4 e5", "pretas": "d8 b4 a7", "solucoes": ["f6-g7"], "alvo": "coroar", "tipo": "da", "nome": "Coroar 3", "fonte": "nossa: composta e conferida pelo app"}, {"id": "DA-4d", "degrau": 4, "em": 2, "brancas": "h6 d4 d6 c1", "pretas": "f8 e7 a3", "solucoes": ["h6-g7"], "alvo": "coroar", "tipo": "da", "nome": "Coroar 4", "fonte": "nossa: composta e conferida pelo app"}, {"id": "DA-4e", "degrau": 4, "em": 2, "brancas": "a5 h6 a1", "pretas": "d8 f4 d6 g5", "solucoes": ["h6-g7"], "alvo": "coroar", "tipo": "da", "nome": "Coroar 5", "fonte": "nossa: composta e conferida pelo app"}];
 /*DAMAS-FIM*/
+/*OURI-INICIO*/
+/* Ouri (Cabo Verde): regras puras, sem tela. Casas 0 a 11 no sentido anti-horário: 0-5 de "B" (A a F), 6-11 de "P" (a a f).
+   Estado: {c:[12 casas], pts:{B,P}, vez}. Lance: o número da casa de onde se colhe.
+   Decisões em dossie-fontes-ouri.md: casa com uma semente só se não houver casa com mais; captura obrigatória;
+   captura que esvaziaria o outro não se faz; alimentar vem antes da regra da casa com uma; sem como alimentar, acaba. */
+const Ouri = (() => {
+  const NOMES = ["A","B","C","D","E","F","a","b","c","d","e","f"];
+  const outro = v => v === "B" ? "P" : "B";
+  const casas = v => v === "B" ? [0,1,2,3,4,5] : [6,7,8,9,10,11];
+  const soma = (c, v) => casas(v).reduce((a, i) => a + c[i], 0);
+  const novo = (c = Array(12).fill(4), pts = {B:0, P:0}, vez = "B") => ({c:c.slice(), pts:{...pts}, vez});
+  function semear(c, m){
+    const d = c.slice(); let n = d[m], i = m; d[m] = 0;
+    while(n){ i = (i + 1) % 12; if(i === m) continue; d[i]++; n--; }
+    return {c:d, ultima:i};
+  }
+  /* casas que o lance captura (da última para trás), já aplicada a regra de não esvaziar o outro */
+  function colhidas(s, m){
+    const {c, ultima} = semear(s.c, m), dele = casas(outro(s.vez)), out = [];
+    for(let i = ultima; dele.includes(i) && (c[i] === 2 || c[i] === 3); i--) out.push(i);
+    return out.reduce((a, i) => a + c[i], 0) === soma(c, outro(s.vez)) ? [] : out;
+  }
+  const ganho = (s, m) => { const {c} = semear(s.c, m); return colhidas(s, m).reduce((a, i) => a + c[i], 0); };
+  function legais(s){
+    if(s.pts.B >= 25 || s.pts.P >= 25) return [];
+    let ms = casas(s.vez).filter(i => s.c[i] > 0);
+    if(!soma(s.c, outro(s.vez))) ms = ms.filter(m => soma(semear(s.c, m).c, outro(s.vez)) > 0);
+    const cheias = ms.filter(i => s.c[i] > 1);
+    return cheias.length ? cheias : ms;
+  }
+  function jogar(s, m){
+    const {c} = semear(s.c, m), pts = {...s.pts};
+    for(const i of colhidas(s, m)){ pts[s.vez] += c[i]; c[i] = 0; }
+    return {c, pts, vez:outro(s.vez)};
+  }
+  /* null se a partida segue; senão {B, P, vencedor:"B"|"P"|"empate"} */
+  function fim(s){
+    let {B, P} = s.pts;
+    if(B < 25 && P < 25 && !(B === 24 && P === 24)){
+      if(legais(s).length) return null;
+      B += soma(s.c, "B"); P += soma(s.c, "P");
+    }
+    return {B, P, vencedor: B > P ? "B" : P > B ? "P" : "empate"};
+  }
+  const maior = s => Math.max(0, ...legais(s).map(m => ganho(s, m)));
+  /* lances depois dos quais o outro não captura nada */
+  const defesas = s => legais(s).filter(m => maior(jogar(s, m)) === 0);
+  /* o mínimo que sobra para mim (o que capturo menos o que ele captura) jogando m e respondendo da melhor forma */
+  function saldo(s, m){
+    const d = jogar(s, m), rs = legais(d);
+    if(!rs.length) return ganho(s, m);
+    return ganho(s, m) + Math.min(...rs.map(r => maior(jogar(d, r)) - ganho(d, r)));
+  }
+  /* solução de um problema conforme o tipo */
+  function solucoes(s, tipo){
+    const ls = legais(s);
+    if(tipo === "colher") return ls.filter(m => ganho(s, m) > 0);
+    if(tipo === "cadeia") return ls.filter(m => colhidas(s, m).length >= 2);
+    if(tipo === "defender") return defesas(s);
+    if(tipo === "emdois") return ls.filter(m => ganho(s, m) === 0 && saldo(s, m) >= 2);
+    return [];
+  }
+  const texto = m => NOMES[m];
+  return {NOMES, outro, casas, soma, novo, semear, colhidas, ganho, legais, jogar, fim, maior, defesas, saldo, solucoes, texto};
+})();
+const OURI_PROBLEMAS = [{"id": "OU-1a", "degrau": 1, "casas": [0, 1, 2, 2, 1, 2, 1, 2, 2, 2, 2, 1], "pts": {"B": 11, "P": 19}, "solucao": "F", "alvo": "colher", "tipo": "ou", "em": 1, "nome": "Colher 1", "fonte": "nossa: composta e conferida pelo app"}, {"id": "OU-1b", "degrau": 1, "casas": [1, 2, 2, 1, 0, 4, 1, 3, 3, 2, 2, 0], "pts": {"B": 18, "P": 9}, "solucao": "F", "alvo": "colher", "tipo": "ou", "em": 1, "nome": "Colher 2", "fonte": "nossa: composta e conferida pelo app"}, {"id": "OU-1c", "degrau": 1, "casas": [0, 2, 6, 1, 0, 2, 1, 0, 1, 2, 2, 3], "pts": {"B": 18, "P": 10}, "solucao": "C", "alvo": "colher", "tipo": "ou", "em": 1, "nome": "Colher 3", "fonte": "nossa: composta e conferida pelo app"}, {"id": "OU-1d", "degrau": 1, "casas": [0, 2, 2, 1, 2, 0, 1, 0, 3, 1, 1, 0], "pts": {"B": 15, "P": 20}, "solucao": "E", "alvo": "colher", "tipo": "ou", "em": 1, "nome": "Colher 4", "fonte": "nossa: composta e conferida pelo app"}, {"id": "OU-1e", "degrau": 1, "casas": [2, 1, 2, 0, 3, 1, 2, 1, 0, 0, 0, 2], "pts": {"B": 14, "P": 20}, "solucao": "E", "alvo": "colher", "tipo": "ou", "em": 1, "nome": "Colher 5", "fonte": "nossa: composta e conferida pelo app"}, {"id": "OU-2a", "degrau": 2, "casas": [0, 2, 0, 2, 1, 5, 1, 0, 0, 4, 3, 2], "pts": {"B": 14, "P": 14}, "solucao": "B", "alvo": "defender", "tipo": "ou", "em": 1, "nome": "Defender 1", "fonte": "nossa: composta e conferida pelo app"}, {"id": "OU-2b", "degrau": 2, "casas": [1, 0, 0, 1, 0, 1, 0, 0, 2, 2, 2, 3], "pts": {"B": 19, "P": 17}, "solucao": "A", "alvo": "defender", "tipo": "ou", "em": 1, "nome": "Defender 2", "fonte": "nossa: composta e conferida pelo app"}, {"id": "OU-2c", "degrau": 2, "casas": [1, 0, 1, 3, 2, 4, 0, 3, 2, 3, 0, 0], "pts": {"B": 15, "P": 14}, "solucao": "F", "alvo": "defender", "tipo": "ou", "em": 1, "nome": "Defender 3", "fonte": "nossa: composta e conferida pelo app"}, {"id": "OU-2d", "degrau": 2, "casas": [1, 2, 2, 0, 3, 1, 1, 4, 1, 4, 1, 2], "pts": {"B": 16, "P": 10}, "solucao": "B", "alvo": "defender", "tipo": "ou", "em": 1, "nome": "Defender 4", "fonte": "nossa: composta e conferida pelo app"}, {"id": "OU-2e", "degrau": 2, "casas": [2, 2, 3, 2, 1, 1, 1, 1, 3, 1, 2, 3], "pts": {"B": 8, "P": 18}, "solucao": "A", "alvo": "defender", "tipo": "ou", "em": 1, "nome": "Defender 5", "fonte": "nossa: composta e conferida pelo app"}, {"id": "OU-3a", "degrau": 3, "casas": [1, 0, 2, 3, 3, 0, 2, 1, 0, 2, 0, 0], "pts": {"B": 19, "P": 15}, "solucao": "E", "alvo": "cadeia", "tipo": "ou", "em": 1, "nome": "Cadeia 1", "fonte": "nossa: composta e conferida pelo app"}, {"id": "OU-3b", "degrau": 3, "casas": [2, 0, 2, 0, 2, 2, 1, 1, 2, 2, 0, 4], "pts": {"B": 16, "P": 14}, "solucao": "F", "alvo": "cadeia", "tipo": "ou", "em": 1, "nome": "Cadeia 2", "fonte": "nossa: composta e conferida pelo app"}, {"id": "OU-3c", "degrau": 3, "casas": [2, 0, 0, 2, 0, 2, 1, 2, 0, 2, 1, 4], "pts": {"B": 12, "P": 20}, "solucao": "F", "alvo": "cadeia", "tipo": "ou", "em": 1, "nome": "Cadeia 3", "fonte": "nossa: composta e conferida pelo app"}, {"id": "OU-3d", "degrau": 3, "casas": [4, 0, 2, 1, 3, 1, 1, 2, 0, 0, 1, 1], "pts": {"B": 18, "P": 14}, "solucao": "E", "alvo": "cadeia", "tipo": "ou", "em": 1, "nome": "Cadeia 4", "fonte": "nossa: composta e conferida pelo app"}, {"id": "OU-3e", "degrau": 3, "casas": [2, 0, 2, 5, 1, 0, 2, 2, 1, 1, 0, 1], "pts": {"B": 21, "P": 10}, "solucao": "D", "alvo": "cadeia", "tipo": "ou", "em": 1, "nome": "Cadeia 5", "fonte": "nossa: composta e conferida pelo app"}, {"id": "OU-4a", "degrau": 4, "casas": [1, 4, 1, 1, 4, 3, 1, 1, 3, 1, 1, 1], "pts": {"B": 22, "P": 4}, "solucao": "B", "alvo": "emdois", "tipo": "ou", "em": 2, "nome": "Em dois 1", "fonte": "nossa: composta e conferida pelo app"}, {"id": "OU-4b", "degrau": 4, "casas": [2, 1, 4, 2, 0, 1, 0, 3, 0, 1, 1, 1], "pts": {"B": 19, "P": 13}, "solucao": "C", "alvo": "emdois", "tipo": "ou", "em": 2, "nome": "Em dois 2", "fonte": "nossa: composta e conferida pelo app"}, {"id": "OU-4c", "degrau": 4, "casas": [2, 1, 1, 2, 3, 3, 2, 0, 3, 0, 1, 1], "pts": {"B": 15, "P": 14}, "solucao": "E", "alvo": "emdois", "tipo": "ou", "em": 2, "nome": "Em dois 3", "fonte": "nossa: composta e conferida pelo app"}, {"id": "OU-4d", "degrau": 4, "casas": [2, 1, 2, 3, 2, 1, 0, 1, 0, 1, 1, 0], "pts": {"B": 22, "P": 12}, "solucao": "E", "alvo": "emdois", "tipo": "ou", "em": 2, "nome": "Em dois 4", "fonte": "nossa: composta e conferida pelo app"}, {"id": "OU-4e", "degrau": 4, "casas": [0, 3, 4, 1, 0, 2, 0, 0, 0, 2, 0, 1], "pts": {"B": 15, "P": 20}, "solucao": "F", "alvo": "emdois", "tipo": "ou", "em": 2, "nome": "Em dois 5", "fonte": "nossa: composta e conferida pelo app"}];
+/*OURI-FIM*/
 
 /* ================= CONTEÚDO (do dossie-praticas.md) ================= */
 const DEGRAUS = ["Ver","Repetir","Firmar","Variar","Inventar"];
@@ -1032,7 +1103,7 @@ const FR = {R:"Resolver", J:"Jogar", E:"Ensinar"};
 const FRENTES = ["R","J","E"];
 const ESCADAS = [
   {id:"MT", nome:"Mates", abre:true},
-  {id:"TA", nome:"Tática", abre:true}, {id:"FI", nome:"Finais"}, {id:"AB", nome:"Aberturas"}, {id:"ES", nome:"Estratégia"}, {id:"CA", nome:"Cálculo"}, {id:"MO", nome:"Jogar bem", abre:true, ala:"Moinho"}, {id:"DA", nome:"Jogar bem", abre:true, ala:"Damas"}
+  {id:"TA", nome:"Tática", abre:true}, {id:"FI", nome:"Finais"}, {id:"AB", nome:"Aberturas"}, {id:"ES", nome:"Estratégia"}, {id:"CA", nome:"Cálculo"}, {id:"MO", nome:"Jogar bem", abre:true, ala:"Moinho"}, {id:"DA", nome:"Jogar bem", abre:true, ala:"Damas"}, {id:"OU", nome:"Jogar bem", abre:true, ala:"Ouri"}
 ];
 const ALAS_FUTURAS = [
   {id:"parentes", nome:"Parentes do xadrez", jogos:[
@@ -1042,7 +1113,6 @@ const ALAS_FUTURAS = [
     ["Shogi","Japão. As peças capturadas mudam de lado e voltam ao jogo."]]},
   {id:"familias", nome:"Outras famílias", jogos:[
     ["Go","China, há mais de 2 mil anos. Cercar território com pedras nos cruzamentos."],
-    ["Ouri","Mancala da África Ocidental e de Cabo Verde: semear sementes em cavidades."],
     ["Hnefatafl","Nórdicos: o rei tenta escapar do cerco."],
     ["Jogo Real de Ur","Mesopotâmia, por volta de 2600 a.C. Um jogo de corrida com dados de quatro faces."]]}
 ];
@@ -1208,6 +1278,30 @@ const CARTAS = [
   P("DA-5J","Uma partida anotada",{escada:"DA", degrau:5, frente:"J", material:"tabuleiro, peças e alguém", passos:["Anote os lances de uma partida, pelas casas.","Escolha um para rever."], nota:"Qual lance você mudaria?"}),
   P("DA-5E","Ensinar as damas",{escada:"DA", degrau:5, frente:"E", material:"tabuleiro, peças e alguém", passos:["Ensine a quem nunca jogou, até o fim da primeira partida."], adiante:true}),
   P("DA-5P","Prova: o seu problema de damas",{escada:"DA", degrau:5, prova:true, passos:["Um problema seu resolvido por outra pessoa, e uma partida ensinada."], conferir:["Alguém resolveu um problema meu.","Ensinei uma partida inteira."]}),
+  /* ---- Ouri: porta e escada ---- */
+  P("PU1","O tabuleiro do Ouri",{escada:"OU", degrau:0, porta:1, material:"caixa de ovos de 12 (ou covinhas na terra) e 48 feijões", passos:["Ponha 4 feijões em cada uma das 12 casas.", "A sua fileira é a de perto. Confira: são 48?"]}),
+  P("PU2","Semear e colher",{escada:"OU", degrau:0, porta:2, material:"o tabuleiro e os feijões", passos:["Pegue todos de uma casa sua e deixe um em cada casa seguinte, no sentido anti-horário.", "Dando a volta, pule a casa de onde saiu.", "Se o último cair do outro lado e a casa ficar com 2 ou 3, colha.", "Siga colhendo para trás enquanto as casas do outro tiverem 2 ou 3."]}),
+  P("PU3","A primeira partida de Ouri",{escada:"OU", degrau:0, porta:3, material:"caixa de ovos ou covinhas, 48 feijões e alguém", passos:["Vence quem chega a 25 sementes.", "Casa com uma só espera enquanto você tiver casa com mais.", "Se o outro ficar sem sementes, você tem de alimentá-lo. E não se colhe tudo do outro.", "Em outras ilhas e casas se joga diferente: combinem antes. Joguem no tabuleiro ou na tela a seguir."], jogo:true}),
+  P("OU-1R","Achar a colheita",{escada:"OU", degrau:1, frente:"R", passos:["Antes de mexer: onde cai a última?"], problemas:["OU-1a", "OU-1b", "OU-1c", "OU-1d", "OU-1e"]}),
+  P("OU-1J","Contar antes de pegar",{escada:"OU", degrau:1, frente:"J", material:"caixa de ovos ou covinhas, 48 feijões e alguém", passos:["Numa partida, diga em que casa vai cair a última antes de pegar as sementes."], jogo:true, nota:"O que você viu na partida?"}),
+  P("OU-1E","Mostrar a semeadura",{escada:"OU", degrau:1, frente:"E", material:"caixa de ovos ou covinhas, 48 feijões e alguém", passos:["Ensine alguém a semear e a pular a casa de origem."], adiante:true}),
+  P("OU-1P","Prova: colher",{escada:"OU", degrau:1, prova:true, passos:["Os cinco de seguida, cada um em até 3 tentativas."], problemas:["OU-1a", "OU-1b", "OU-1c", "OU-1d", "OU-1e"], conferir:["Sei dizer onde cai a última semente."]}),
+  P("OU-2R","Não deixar colher",{escada:"OU", degrau:2, frente:"R", passos:["O outro está pronto para colher. Há uma só casa que o impede."], problemas:["OU-2a", "OU-2b", "OU-2c", "OU-2d", "OU-2e"]}),
+  P("OU-2J","Olhar as casas fracas",{escada:"OU", degrau:2, frente:"J", material:"caixa de ovos ou covinhas, 48 feijões e alguém", passos:["Antes de cada lance, veja quais casas suas têm 1 ou 2."], jogo:true, nota:"O que você viu na partida?"}),
+  P("OU-2E","A pergunta do Ouri",{escada:"OU", degrau:2, frente:"E", material:"caixa de ovos ou covinhas, 48 feijões e alguém", passos:["Antes de cada lance, peça que a pessoa pergunte: onde posso colher?"], adiante:true}),
+  P("OU-2P","Prova: defender",{escada:"OU", degrau:2, prova:true, passos:["Os cinco de seguida, cada um em até 3 tentativas."], problemas:["OU-2a", "OU-2b", "OU-2c", "OU-2d", "OU-2e"], conferir:["Sei dizer onde cai a última semente."]}),
+  P("OU-3R","Duas casas de uma vez",{escada:"OU", degrau:3, frente:"R", passos:["Uma só casa colhe em cadeia, voltando para trás."], problemas:["OU-3a", "OU-3b", "OU-3c", "OU-3d", "OU-3e"]}),
+  P("OU-3J","Preparar a cadeia",{escada:"OU", degrau:3, frente:"J", material:"caixa de ovos ou covinhas, 48 feijões e alguém", passos:["Procure duas casas vizinhas do outro que estejam quase em 2 ou 3."], jogo:true, nota:"O que você viu na partida?"}),
+  P("OU-3E","Mostrar a volta para trás",{escada:"OU", degrau:3, frente:"E", material:"caixa de ovos ou covinhas, 48 feijões e alguém", passos:["Monte o primeiro problema deste degrau e deixe a pessoa achar a colheita."], adiante:true}),
+  P("OU-3P","Prova: a cadeia",{escada:"OU", degrau:3, prova:true, passos:["Os cinco de seguida, cada um em até 3 tentativas."], problemas:["OU-3a", "OU-3b", "OU-3c", "OU-3d", "OU-3e"], conferir:["Sei dizer onde cai a última semente."]}),
+  P("OU-4R","Plantar agora, colher depois",{escada:"OU", degrau:4, frente:"R", passos:["Há um lance que não colhe nada agora e garante a colheita no seguinte."], problemas:["OU-4a", "OU-4b", "OU-4c", "OU-4d", "OU-4e"]}),
+  P("OU-4J","A casa cheia",{escada:"OU", degrau:4, frente:"J", material:"caixa de ovos ou covinhas, 48 feijões e alguém", passos:["Junte sementes numa casa até ela dar a volta, e conte quando disparar."], jogo:true, nota:"O que você viu na partida?"}),
+  P("OU-4E","Pensar alto",{escada:"OU", degrau:4, frente:"E", material:"caixa de ovos ou covinhas, 48 feijões e alguém", passos:["Jogue dizendo à pessoa o seu plano de dois lances."], adiante:true}),
+  P("OU-4P","Prova: em dois lances",{escada:"OU", degrau:4, prova:true, passos:["Os cinco de seguida, cada um em até 3 tentativas."], problemas:["OU-4a", "OU-4b", "OU-4c", "OU-4d", "OU-4e"], conferir:["Sei dizer onde cai a última semente."]}),
+  P("OU-5R","Compor uma colheita",{escada:"OU", degrau:5, frente:"R", passos:["Arme no seu tabuleiro uma posição em que há uma só colheita.", "Confira com quem for resolver."], nota:"Como é a sua posição?"}),
+  P("OU-5J","A regra da casa",{escada:"OU", degrau:5, frente:"J", material:"caixa de ovos ou covinhas, 48 feijões e alguém", passos:["Pergunte a quem conheça o jogo como se joga, escolha uma regra diferente e jogue uma partida com ela."], nota:"O que mudou?"}),
+  P("OU-5E","Ensinar o Ouri",{escada:"OU", degrau:5, frente:"E", material:"caixa de ovos ou covinhas, 48 feijões e alguém", passos:["Ensine a quem nunca jogou, até o fim da primeira partida."], adiante:true}),
+  P("OU-5P","Prova: a sua colheita",{escada:"OU", degrau:5, prova:true, passos:["Um problema seu resolvido por outra pessoa, e uma partida ensinada."], conferir:["Alguém resolveu um problema meu.", "Ensinei uma partida inteira."]}),
   P("MT-5P","Prova: Stamma e o seu problema",{escada:"MT", degrau:5, prova:true, passos:["Três situações de Stamma, e um problema seu conferido no tabuleiro livre."],
     problemas:["ST-1","ST-3","ST-6"], conferir:["Compus um problema e o tabuleiro livre achou uma solução só."]})
 ];
@@ -1226,7 +1320,7 @@ const KEY = "caramanchao-v1";
 const $ = s => document.querySelector(s);
 const esc = fEsc;
 const C = Object.fromEntries(CARTAS.concat(SOCORRO).map(c => [c.id, c]));
-const PR = Object.fromEntries(PROBLEMAS.concat(MOINHO_PROBLEMAS, DAMAS_PROBLEMAS).map(p => [p.id, p]));
+const PR = Object.fromEntries(PROBLEMAS.concat(MOINHO_PROBLEMAS, DAMAS_PROBLEMAS, OURI_PROBLEMAS).map(p => [p.id, p]));
 const TX = Object.fromEntries(TEXTOS.map(t => [t.id, t]));
 const PORTA = CARTAS.filter(c => c.tipo === "porta").map(c => c.id), PORTA_ABRE = 5;
 const VAZIO = () => ({v:1, inicio:null, boas:false, exportado:null,
@@ -1282,8 +1376,8 @@ const portaFeitas = () => PORTA.filter(id => S.feitas[id] || S.jaSei.includes(id
 const portaOk = () => portaFeitas() >= PORTA_ABRE;
 const cartasDe = (e, n) => CARTAS.filter(c => c.escada === e && c.degrau === n);
 function aberto(e, n){
-  if((e === "MO" || e === "DA") && n <= 1) return true;
-  if(!["MT", "TA", "MO", "DA"].includes(e)) return false;
+  if((e === "MO" || e === "DA" || e === "OU") && n <= 1) return true;
+  if(!["MT", "TA", "MO", "DA", "OU"].includes(e)) return false;
   if(S.jaSei.includes(e + "/" + n)) return true;
   if(n === 1) return portaOk();
   if(!aberto(e, n - 1)) return false;
@@ -1538,8 +1632,67 @@ function solucaoMoinho(){
   if(pr.em > 1) toast(`Primeiro lance: ${Moinho.texto(m)}. O fecho vem no lance seguinte.`);
 }
 
+/* ================= OURI: 12 casas; quem resolve joga embaixo (A a F) ================= */
+function iniciarOuri(id){ const pr = PR[id]; RS = {pr, s:Ouri.novo(pr.casas, pr.pts), resta:pr.em, tent:1, devo:0, feito:false, sol:false, espera:false, aviso:""}; }
+const pedidoOuri = pr => ({colher:"colha agora", defender:"não deixe o outro colher", cadeia:"colha duas casas ou mais", emdois:"prepare e colha no lance seguinte"})[pr.alvo];
+function ouriHTML(){
+  const pr = RS.pr;
+  const pe = RS.feito ? `<p class="ok-msg">${RS.sol ? "Esta é a solução." : "Feito."} ${esc(RS.aviso)}</p>`
+    : `<p class="vez">Sua vez (A a F) · ${pedidoOuri(pr)}${RS.tent > 1 ? ` · tentativa ${RS.tent}` : ""}</p>
+    <p class="discreto peq" style="text-align:center">Toque numa casa sua. ${esc(RS.aviso)}</p>
+    <div class="tab-bts">${RS.tent > 3 ? `<button class="bt sec mini" onclick="solucaoOuri()">Ver a solução</button>` : ""}</div>`;
+  return `<p class="kicker">${esc(pr.nome)}</p><div id="tabO"></div>${pe}`;
+}
+function ouriJogoHTML(){
+  if(!F.d.jogo) F.d.jogo = {s:Ouri.novo(), aviso:""};
+  const j = F.d.jogo, f = Ouri.fim(j.s);
+  return `<p class="kicker">A dois, no mesmo aparelho</p><div id="tabO"></div>
+    <p class="vez">${f ? (f.vencedor === "empate" ? "Empate" : `Venceu quem está ${f.vencedor === "B" ? "embaixo" : "em cima"}`) + ` · ${f.B} a ${f.P}` : `Joga quem está ${j.s.vez === "B" ? "embaixo (A a F)" : "em cima (a a f)"}`}</p>
+    <p class="discreto peq" style="text-align:center">${esc(j.aviso)}</p>
+    <div class="tab-bts"><button class="bt sec mini" onclick="F.d.jogo=null;desenharFlow()">Recomeçar</button></div>`;
+}
+function desenhoOuri(s, ativo){
+  const pode = ativo ? Ouri.legais(s) : [];
+  let h = `<svg class="tab" viewBox="0 0 92 46" role="group" aria-label="Tabuleiro de Ouri. Colhidas: embaixo ${s.pts.B}, em cima ${s.pts.P}" style="max-width:440px;margin:0 auto;background:var(--cartao)">`;
+  for(let i = 0; i < 12; i++){
+    const x = 8.5 + (i < 6 ? i : 11 - i) * 15, y = i < 6 ? 30 : 12, n = s.c[i], vale = pode.includes(i);
+    h += `<g${vale ? ` data-o="${i}" role="button" tabindex="0" style="cursor:pointer"` : ""} aria-label="casa ${Ouri.NOMES[i]}: ${n} ${n === 1 ? "semente" : "sementes"}"><circle cx="${x}" cy="${y}" r="6.8" fill="none" stroke="var(--suave)" stroke-width="${vale ? 1.1 : .4}"/>`;
+    for(let k = 0; k < Math.min(n, 12); k++){ const a = k * 2.4, r = 1.1 * Math.sqrt(k + .3); h += `<circle cx="${(x + r * Math.cos(a)).toFixed(2)}" cy="${(y + r * Math.sin(a)).toFixed(2)}" r="1" fill="var(--suave)"/>`; }
+    h += `<text x="${x}" y="${i < 6 ? 43 : 3.6}" font-size="3.6" text-anchor="middle" fill="currentColor">${Ouri.NOMES[i]} · ${n}</text></g>`;
+  }
+  return h + `<text x="46" y="22.3" font-size="3.4" text-anchor="middle" fill="currentColor">colhidas: em cima ${s.pts.P} · embaixo ${s.pts.B}</text></svg>`;
+}
+function montarOuri(s, aoTocar, ativo){
+  const el = $("#tabO"); if(!el) return;
+  el.innerHTML = desenhoOuri(s, ativo);
+  el.querySelectorAll("[data-o]").forEach(g => { g.onclick = () => aoTocar(+g.dataset.o); g.onkeydown = e => { if(e.key === "Enter" || e.key === " "){ e.preventDefault(); aoTocar(+g.dataset.o); } }; });
+}
+const colheu = (s, m) => Ouri.ganho(s, m) ? ` Colheu ${Ouri.ganho(s, m)}.` : "";
+function tocarOuriJogo(m){
+  const j = F.d.jogo; j.aviso = `Saiu da casa ${Ouri.texto(m)}.${colheu(j.s, m)}`; j.s = Ouri.jogar(j.s, m); desenharFlow();
+}
+function tocarOuri(m){
+  if(!RS || RS.feito || RS.espera) return;
+  const pr = RS.pr, primeiro = pr.alvo !== "emdois" || RS.resta === 2;
+  const bom = primeiro ? Ouri.solucoes(RS.s, pr.alvo).includes(m) : Ouri.ganho(RS.s, m) >= RS.devo;
+  if(!bom){ RS.tent++; RS.aviso = `${Ouri.texto(m)} não resolve. Tente outra.`; desenharFlow(); return; }
+  const g = colheu(RS.s, m); RS.s = Ouri.jogar(RS.s, m);
+  if(pr.alvo !== "emdois" || !primeiro || !Ouri.legais(RS.s).length){ RS.feito = true; RS.aviso = g.trim(); registrarProblema(false); desenharFlow(); return; }
+  RS.resta = 1; RS.espera = true; RS.aviso = ""; desenharFlow();
+  const atual = RS;
+  setTimeout(() => { if(RS !== atual) return;
+    const pior = r => Ouri.maior(Ouri.jogar(RS.s, r)) - Ouri.ganho(RS.s, r);
+    const r = Ouri.legais(RS.s).map(x => [x, pior(x)]).sort((a, b) => a[1] - b[1])[0][0];
+    RS.devo = Ouri.ganho(RS.s, r) + 2; RS.aviso = `O outro saiu da casa ${Ouri.texto(r)}.${colheu(RS.s, r)}`;
+    RS.s = Ouri.jogar(RS.s, r); RS.espera = false; desenharFlow(); }, 600);
+}
+function solucaoOuri(){
+  const pr = RS.pr, s = Ouri.novo(pr.casas, pr.pts), m = Ouri.solucoes(s, pr.alvo)[0];
+  RS.sol = true; RS.s = Ouri.jogar(s, m); RS.feito = true; RS.espera = false; RS.aviso = `Casa ${Ouri.texto(m)}.`; registrarProblema(true); desenharFlow();
+}
+
 /* ================= DAMAS: problemas no tabuleiro de 8 por 8 ================= */
-const telaDoProblema = id => id.startsWith("MO-") ? "moinho" : id.startsWith("DA-") ? "damas" : "resolver";
+const telaDoProblema = id => id.startsWith("MO-") ? "moinho" : id.startsWith("DA-") ? "damas" : id.startsWith("OU-") ? "ouri" : "resolver";
 const posDamas = pr => Damas.novo(pr.brancas, pr.pretas);
 const alvoDamas = pr => pr.alvo === "coroar" ? "coroar" : "ganho";
 function iniciarDamas(id){ const pr = PR[id], s = posDamas(pr); RS = {pr, s, s0:s, resta:pr.em, tent:1, sel:null, feito:false, sol:false, aviso:""}; }
@@ -1604,7 +1757,7 @@ const ICO = {
   ala:'<g fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="4" width="16" height="16" rx="1.5"/><path d="M4 12h16M12 4v16"/></g>'
 };
 const ehSocorro = c => SOCORRO.includes(c);
-const corDe = c => c.tipo === "porta" ? "var(--e-porta)" : (ehSocorro(c) ? "var(--e-pn)" : (c.escada === "MO" || c.escada === "DA" ? "var(--e-ala)" : "var(--e-mt)"));
+const corDe = c => c.tipo === "porta" ? "var(--e-porta)" : (ehSocorro(c) ? "var(--e-pn)" : (c.escada === "MO" || c.escada === "DA" || c.escada === "OU" ? "var(--e-ala)" : "var(--e-mt)"));
 const icoDe = c => c.tipo === "porta" ? ICO.porta : (c.tipo === "prova" ? ICO.prova : (ehSocorro(c) ? ICO.pn : ICO.mt));
 const feitaC = c => c.tipo === "prova" ? !!S.provas[c.id] : !!(S.feitas[c.id] || S.jaSei.includes(c.id));
 function cartaHTML(c, extra = {}){
@@ -1734,6 +1887,7 @@ function telasDe(c){
   if(c.telas) c.telas.forEach(x => { const [k, v] = x.split(":"); t.push(k === "passos" ? {t:"passo", i:+v} : k === "pecas" ? {t:"pecas"} : {t:"ditar", id:v}); });
   else c.passos.forEach((p, i) => t.push({t:"passo", i}));
   (c.problemas || []).forEach(id => t.push({t:telaDoProblema(id), id}));
+  if(c.jogo) t.push({t:"ourijogo"});
   if(c.partida) t.push({t:"partida"});
   if(c.rever) t.push({t:"reverEscolher"});
   if(c.compor) t.push({t:"compor"});
@@ -1784,6 +1938,12 @@ function desenharFlow(){
     corpo = damasHTML(); prox = RS.feito ? "Seguinte" : "Pular";
     if(!RS.feito && c.prova) pode = false;
   }
+  if(tela.t === "ouri"){
+    if(!RS || RS.pr.id !== tela.id) iniciarOuri(tela.id);
+    corpo = ouriHTML(); prox = RS.feito ? "Seguinte" : "Pular";
+    if(!RS.feito && c.prova) pode = false;
+  }
+  if(tela.t === "ourijogo") corpo = ouriJogoHTML();
   if(tela.t === "partida") corpo = `<p class="kicker">A partida</p><p class="passo">Jogou? Registre a partida no Caderno: com quem, a cor, o resultado e, se quiser, os lances.</p>
     <button class="bt" onclick="novaPartida(true)">Registrar a partida</button><button class="bt sec" onclick="abrirRelogio()">Relógio</button>
     ${F.d.partida ? `<p class="peq" style="color:var(--ok)">Partida registrada.</p>` : `<p class="discreto peq">Se ainda não jogou, pode seguir e registrar depois, em Acrescentar ao dia.</p>`}`;
@@ -1805,10 +1965,12 @@ function desenharFlow(){
   if(tela.t === "fim") return fimCarta();
   $("#flowIn").innerHTML = `<div class="fl-topo"><button class="lnk" onclick="sairFlow()">✕ sair</button><span class="fl-pos">${esc(c.nome)} · ${F.i + 1}/${F.telas.length}</span></div>
     <div class="fl-corpo">${corpo}</div>
-    <div class="fl-pe"><button class="bt sec" onclick="ir(-1)" ${F.i ? "" : "disabled"}>Voltar</button><button class="bt" onclick="${["resolver", "moinho", "damas"].includes(tela.t) ? "seguirResolver()" : "ir(1)"}" ${pode ? "" : "disabled"}>${prox === "Pular" ? "Pular" : F.i === F.telas.length - 2 ? "Terminar" : prox}</button></div>`;
+    <div class="fl-pe"><button class="bt sec" onclick="ir(-1)" ${F.i ? "" : "disabled"}>Voltar</button><button class="bt" onclick="${["resolver", "moinho", "damas", "ouri"].includes(tela.t) ? "seguirResolver()" : "ir(1)"}" ${pode ? "" : "disabled"}>${prox === "Pular" ? "Pular" : F.i === F.telas.length - 2 ? "Terminar" : prox}</button></div>`;
   if(tela.t === "resolver") montarResolver();
   if(tela.t === "moinho") montarMoinho();
   if(tela.t === "damas") montarDamas();
+  if(tela.t === "ouri") montarOuri(RS.s, tocarOuri, !RS.feito && !RS.espera);
+  if(tela.t === "ourijogo") montarOuri(F.d.jogo.s, tocarOuriJogo, !Ouri.fim(F.d.jogo.s));
   if(tela.t === "pecas") montarPecas();
   if(tela.t === "ditar") montarDitar(tela.id);
 }

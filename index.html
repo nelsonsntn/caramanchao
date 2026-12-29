@@ -666,6 +666,10 @@ function fNoticias(){
 /*NOTICIAS-JS-FIM*/
 
 const NOTICIAS = [
+  {id:"2026-12-29-ur", titulo:"Abriu o Jogo Real de Ur", itens:[
+    "Ala nova: o tabuleiro de vinte casas de Ur, com regras reconstruídas, três cartas de entrada e a escada Jogar bem.",
+    "Vinte problemas e um tabuleiro para jogar a dois, com os dados do app ou quatro moedas."
+  ]},
   {id:"2026-12-29-hnefatafl", titulo:"Abriu o Hnefatafl", itens:[
     "Ala nova: o tablut que Lineu viu na Lapônia, com três cartas de entrada e a escada Jogar bem.",
     "Vinte problemas e um tabuleiro para jogar a dois no mesmo aparelho."
@@ -1174,6 +1178,68 @@ const Tafl = (() => {
 })();
 const TAFL_PROBLEMAS = [{"id": "HN-1a", "degrau": 1, "vez": "A", "rei": "h6", "defensores": "b4 f3 f8", "atacantes": "a7 c3 c5 c7 d9 e4 f2 g2 i2", "solucao": "e4-f4", "alvo": "capturar", "tipo": "hn", "em": 1, "nome": "Capturar 1", "fonte": "nossa: composta e conferida pelo app"}, {"id": "HN-1b", "degrau": 1, "vez": "D", "rei": "e5", "defensores": "a9 c5 g3 i9", "atacantes": "a7 e3 e7 g2 g5 h3 h7 h8 i2", "solucao": "i9-i3", "alvo": "capturar", "tipo": "hn", "em": 1, "nome": "Capturar 2", "fonte": "nossa: composta e conferida pelo app"}, {"id": "HN-1c", "degrau": 1, "vez": "A", "rei": "e5", "defensores": "c1 f6 h3", "atacantes": "c2 e8 f3 g1 g4 g6 i5 i7", "solucao": "e8-e6", "alvo": "capturar", "tipo": "hn", "em": 1, "nome": "Capturar 3", "fonte": "nossa: composta e conferida pelo app"}, {"id": "HN-1d", "degrau": 1, "vez": "D", "rei": "e5", "defensores": "a5 a9 e1 g2 g5", "atacantes": "a1 d2 d3 e9 f1 f3 i3 i4", "solucao": "g2-g1", "alvo": "capturar", "tipo": "hn", "em": 1, "nome": "Capturar 4", "fonte": "nossa: composta e conferida pelo app"}, {"id": "HN-1e", "degrau": 1, "vez": "A", "rei": "e8", "defensores": "c2 d2 e4", "atacantes": "a1 a8 a9 e2 g9 h8 i2 i5 i7", "solucao": "e2-e3", "alvo": "capturar", "tipo": "hn", "em": 1, "nome": "Capturar 5", "fonte": "nossa: composta e conferida pelo app"}, {"id": "HN-2a", "degrau": 2, "vez": "A", "rei": "d3", "defensores": "a5 c9 d2 d8 h2", "atacantes": "a8 b2 b3 b4 b5 d9 f4 f6 f8", "solucao": "f4-f3", "alvo": "fechar", "tipo": "hn", "em": 1, "nome": "Fechar o caminho 1", "fonte": "nossa: composta e conferida pelo app"}, {"id": "HN-2b", "degrau": 2, "vez": "A", "rei": "e5", "defensores": "b2 c8 f7 f8 i1", "atacantes": "a6 a7 e1 e9 f6 g5 i8 i9", "solucao": "a6-a5", "alvo": "fechar", "tipo": "hn", "em": 1, "nome": "Fechar o caminho 2", "fonte": "nossa: composta e conferida pelo app"}, {"id": "HN-2c", "degrau": 2, "vez": "A", "rei": "e2", "defensores": "a2 c2 f1", "atacantes": "a9 c1 d7 e6 h8 i2", "solucao": "c1-e1", "alvo": "fechar", "tipo": "hn", "em": 1, "nome": "Fechar o caminho 3", "fonte": "nossa: composta e conferida pelo app"}, {"id": "HN-2d", "degrau": 2, "vez": "A", "rei": "e5", "defensores": "a2 e4 f7 g6 i4", "atacantes": "c5 d9 e3 e7 h6", "solucao": "h6-h5", "alvo": "fechar", "tipo": "hn", "em": 1, "nome": "Fechar o caminho 4", "fonte": "nossa: composta e conferida pelo app"}, {"id": "HN-2e", "degrau": 2, "vez": "A", "rei": "d4", "defensores": "a2 d2 i8", "atacantes": "a4 e3 h4 h6 i2 i4", "solucao": "h6-d6", "alvo": "fechar", "tipo": "hn", "em": 1, "nome": "Fechar o caminho 5", "fonte": "nossa: composta e conferida pelo app"}, {"id": "HN-3a", "degrau": 3, "vez": "D", "rei": "e5", "defensores": "b5 e6 f7 i5", "atacantes": "a9 c8 d1 d6 e4 f3 h9", "solucao": "e5-g5", "alvo": "dois", "tipo": "hn", "em": 2, "nome": "Dois caminhos 1", "fonte": "nossa: composta e conferida pelo app"}, {"id": "HN-3b", "degrau": 3, "vez": "D", "rei": "c5", "defensores": "c4 e9 i5 i6", "atacantes": "b2 b5 c7 d2 g4 g8 h6", "solucao": "c5-f5", "alvo": "dois", "tipo": "hn", "em": 2, "nome": "Dois caminhos 2", "fonte": "nossa: composta e conferida pelo app"}, {"id": "HN-3c", "degrau": 3, "vez": "D", "rei": "e5", "defensores": "a9 d8", "atacantes": "a1 b5 b6 d2 d9 e2 e8 f1 g5", "solucao": "e5-e4", "alvo": "dois", "tipo": "hn", "em": 2, "nome": "Dois caminhos 3", "fonte": "nossa: composta e conferida pelo app"}, {"id": "HN-3d", "degrau": 3, "vez": "D", "rei": "c5", "defensores": "b2 c7 e6 h2", "atacantes": "a5 a7 c1 d9 e1 e3 f7 g5 i5", "solucao": "c5-c4", "alvo": "dois", "tipo": "hn", "em": 2, "nome": "Dois caminhos 4", "fonte": "nossa: composta e conferida pelo app"}, {"id": "HN-3e", "degrau": 3, "vez": "D", "rei": "e8", "defensores": "c7 d4 d8 g8", "atacantes": "b3 d2 e3 e9 f6 h7", "solucao": "e8-e5", "alvo": "dois", "tipo": "hn", "em": 2, "nome": "Dois caminhos 5", "fonte": "nossa: composta e conferida pelo app"}, {"id": "HN-4a", "degrau": 4, "vez": "A", "rei": "c8", "defensores": "c9 f6", "atacantes": "a5 a7 b8 c6 e4 g2 g7 h2 i3", "solucao": "e4-e8", "alvo": "prender", "tipo": "hn", "em": 2, "nome": "Prender o rei 1", "fonte": "nossa: composta e conferida pelo app"}, {"id": "HN-4b", "degrau": 4, "vez": "A", "rei": "b7", "defensores": "b8 f2 g9", "atacantes": "a9 b4 b6 c6 c9 d4 e4 e7 h6", "solucao": "a9-a7", "alvo": "prender", "tipo": "hn", "em": 2, "nome": "Prender o rei 2", "fonte": "nossa: composta e conferida pelo app"}, {"id": "HN-4c", "degrau": 4, "vez": "A", "rei": "g7", "defensores": "d8 e4 f7", "atacantes": "a9 f3 f6 f8 g9 h7 h8", "solucao": "f6-g6", "alvo": "prender", "tipo": "hn", "em": 2, "nome": "Prender o rei 3", "fonte": "nossa: composta e conferida pelo app"}, {"id": "HN-4d", "degrau": 4, "vez": "A", "rei": "g7", "defensores": "a3 a9 f5 g3", "atacantes": "a4 b1 d3 e8 f8 g6 g8 i7 i8", "solucao": "f8-f7", "alvo": "prender", "tipo": "hn", "em": 2, "nome": "Prender o rei 4", "fonte": "nossa: composta e conferida pelo app"}, {"id": "HN-4e", "degrau": 4, "vez": "A", "rei": "f3", "defensores": "a6 d3 e2", "atacantes": "b7 d5 e3 e8 f2 g3 h1 h6 h8", "solucao": "d5-f5", "alvo": "prender", "tipo": "hn", "em": 2, "nome": "Prender o rei 5", "fonte": "nossa: composta e conferida pelo app"}];
 /*TAFL-FIM*/
+/*UR-INICIO*/
+/* Jogo Real de Ur (tabuleiro do 3º milênio, regras modernas): regras puras, sem tela.
+   Cada peça tem um lugar no percurso: 0 = por entrar, 1..4 = sua fileira, 5..12 = fileira do meio (comum),
+   13..14 = fim da sua fileira, 15 = saiu. Rosetas em 4, 8 e 14. Estado: {B:[7 lugares], P:[7], vez}.
+   Lance: o lugar de onde a peça sai (peças no mesmo lugar são iguais). Dado: 0..4.
+   Decisões em dossie-fontes-ur.md: zero ou sem lance passa; uma peça por casa; captura só no meio;
+   na roseta do meio ninguém é capturado; toda roseta joga de novo; sai só com o número exato. */
+const Ur = (() => {
+  const PECAS = 7, FIM = 15, ROSETAS = [4, 8, 14], CHANCES = [1, 4, 6, 4, 1]; /* em 16 */
+  const outro = v => v === "B" ? "P" : "B";
+  const meio = q => q >= 5 && q <= 12;
+  /* lugares ocupados; quem não é citado está por entrar; "saiu" completa com 15 */
+  function novo(b = [], p = [], vez = "B", saiu = {}){
+    const lado = (l, n) => [...l, ...Array(n).fill(FIM), ...Array(PECAS - l.length - n).fill(0)].sort((x, y) => x - y);
+    return {B:lado(b, saiu.B || 0), P:lado(p, saiu.P || 0), vez};
+  }
+  function destino(s, de, d){
+    const meu = s[s.vez], dele = s[outro(s.vez)], q = de + d;
+    if(!d || de >= FIM || !meu.includes(de) || q > FIM) return -1;
+    if(q < FIM && meu.includes(q)) return -1;
+    if(q === 8 && dele.includes(8)) return -1;
+    return q;
+  }
+  const legais = (s, d) => vencedor(s) ? [] : [...new Set(s[s.vez])].filter(de => destino(s, de, d) >= 0);
+  const captura = (s, de, d) => { const q = destino(s, de, d); return q >= 0 && meio(q) && s[outro(s.vez)].includes(q); };
+  const roseta = (s, de, d) => ROSETAS.includes(destino(s, de, d));
+  const sai = (s, de, d) => destino(s, de, d) === FIM;
+  const passar = s => ({B:s.B.slice(), P:s.P.slice(), vez:outro(s.vez)});
+  function jogar(s, de, d){
+    const q = destino(s, de, d); if(q < 0) return null;
+    const n = {B:s.B.slice(), P:s.P.slice(), vez:ROSETAS.includes(q) ? s.vez : outro(s.vez)};
+    const meu = n[s.vez]; meu[meu.indexOf(de)] = q; meu.sort((x, y) => x - y);
+    if(captura(s, de, d)){ const dele = n[outro(s.vez)]; dele[dele.indexOf(q)] = 0; dele.sort((x, y) => x - y); }
+    return n;
+  }
+  const vencedor = s => ["B", "P"].find(v => s[v].every(q => q === FIM)) || null;
+  /* chance, em 16, de quem tem a vez capturar alguma peça num lançamento */
+  const risco = s => [1, 2, 3, 4].reduce((a, d) => a + (legais(s, d).some(de => captura(s, de, d)) ? CHANCES[d] : 0), 0);
+  /* depois do meu lance, a chance de o outro me capturar antes de eu jogar de novo (0 se a vez continua minha) */
+  const perigo = (s, de, d) => { const n = jogar(s, de, d); return !n || n.vez === s.vez ? 0 : risco(n); };
+  /* sorteio: quatro dados de duas pontas marcadas em quatro */
+  const sortear = (rnd = Math.random) => [0, 0, 0, 0].reduce(a => a + (rnd() < .5 ? 1 : 0), 0);
+  /* problemas. dois: [d1, d2]; o primeiro lance cai em roseta e o segundo captura */
+  function solucoes(s, tipo, dado){
+    if(tipo === "dois"){
+      const out = [];
+      for(const a of legais(s, dado[0])) if(roseta(s, a, dado[0])){
+        const n = jogar(s, a, dado[0]);
+        for(const b of legais(n, dado[1])) if(captura(n, b, dado[1])) out.push([a, b]);
+      }
+      return out;
+    }
+    const ls = legais(s, dado);
+    if(tipo === "capturar") return ls.filter(de => captura(s, de, dado));
+    if(tipo === "roseta") return ls.filter(de => roseta(s, de, dado));
+    if(tipo === "salvo") return ls.filter(de => !roseta(s, de, dado) && perigo(s, de, dado) === 0);
+    return [];
+  }
+  return {PECAS, FIM, ROSETAS, CHANCES, outro, meio, novo, destino, legais, captura, roseta, sai, passar, jogar, vencedor, risco, perigo, sortear, solucoes};
+})();
+const UR_PROBLEMAS = [{"id": "UR-1a", "degrau": 1, "B": [7, 8, 11], "P": [4, 10, 12, 14], "saiu": {"B": 1, "P": 1}, "dado": 1, "solucao": 11, "alvo": "capturar", "tipo": "ur", "em": 1, "nome": "Tomar 1", "fonte": "nossa: composta e conferida pelo app"}, {"id": "UR-1b", "degrau": 1, "B": [8, 11], "P": [4, 12, 13, 14], "saiu": {"B": 0, "P": 1}, "dado": 4, "solucao": 8, "alvo": "capturar", "tipo": "ur", "em": 1, "nome": "Tomar 2", "fonte": "nossa: composta e conferida pelo app"}, {"id": "UR-1c", "degrau": 1, "B": [3, 10], "P": [2, 5, 6, 11], "saiu": {"B": 0, "P": 1}, "dado": 1, "solucao": 10, "alvo": "capturar", "tipo": "ur", "em": 1, "nome": "Tomar 3", "fonte": "nossa: composta e conferida pelo app"}, {"id": "UR-1d", "degrau": 1, "B": [5, 8], "P": [2, 9], "saiu": {"B": 1, "P": 2}, "dado": 4, "solucao": 5, "alvo": "capturar", "tipo": "ur", "em": 1, "nome": "Tomar 4", "fonte": "nossa: composta e conferida pelo app"}, {"id": "UR-1e", "degrau": 1, "B": [1, 4, 6, 10], "P": [3, 9, 11], "saiu": {"B": 2, "P": 0}, "dado": 3, "solucao": 6, "alvo": "capturar", "tipo": "ur", "em": 1, "nome": "Tomar 5", "fonte": "nossa: composta e conferida pelo app"}, {"id": "UR-2a", "degrau": 2, "B": [2, 9, 11, 12], "P": [2, 5, 10], "saiu": {"B": 1, "P": 1}, "dado": 4, "solucao": 0, "alvo": "roseta", "tipo": "ur", "em": 1, "nome": "Roseta 1", "fonte": "nossa: composta e conferida pelo app"}, {"id": "UR-2b", "degrau": 2, "B": [8, 12], "P": [5, 10, 13], "saiu": {"B": 1, "P": 0}, "dado": 2, "solucao": 12, "alvo": "roseta", "tipo": "ur", "em": 1, "nome": "Roseta 2", "fonte": "nossa: composta e conferida pelo app"}, {"id": "UR-2c", "degrau": 2, "B": [2, 3, 6, 12], "P": [2, 9], "saiu": {"B": 1, "P": 2}, "dado": 1, "solucao": 3, "alvo": "roseta", "tipo": "ur", "em": 1, "nome": "Roseta 3", "fonte": "nossa: composta e conferida pelo app"}, {"id": "UR-2d", "degrau": 2, "B": [4, 5, 11], "P": [4, 6, 13], "saiu": {"B": 2, "P": 0}, "dado": 4, "solucao": 4, "alvo": "roseta", "tipo": "ur", "em": 1, "nome": "Roseta 4", "fonte": "nossa: composta e conferida pelo app"}, {"id": "UR-2e", "degrau": 2, "B": [5, 13], "P": [7, 8, 13], "saiu": {"B": 1, "P": 1}, "dado": 1, "solucao": 13, "alvo": "roseta", "tipo": "ur", "em": 1, "nome": "Roseta 5", "fonte": "nossa: composta e conferida pelo app"}, {"id": "UR-3a", "degrau": 3, "B": [2, 4], "P": [3, 4, 8], "saiu": {"B": 2, "P": 2}, "dado": 3, "solucao": 0, "alvo": "salvo", "tipo": "ur", "em": 1, "nome": "A salvo 1", "fonte": "nossa: composta e conferida pelo app"}, {"id": "UR-3b", "degrau": 3, "B": [6, 12], "P": [10, 11, 13], "saiu": {"B": 2, "P": 1}, "dado": 1, "solucao": 12, "alvo": "salvo", "tipo": "ur", "em": 1, "nome": "A salvo 2", "fonte": "nossa: composta e conferida pelo app"}, {"id": "UR-3c", "degrau": 3, "B": [8, 10, 12], "P": [6, 14], "saiu": {"B": 0, "P": 2}, "dado": 3, "solucao": 10, "alvo": "salvo", "tipo": "ur", "em": 1, "nome": "A salvo 3", "fonte": "nossa: composta e conferida pelo app"}, {"id": "UR-3d", "degrau": 3, "B": [3, 5, 10], "P": [1, 13], "saiu": {"B": 1, "P": 2}, "dado": 2, "solucao": 5, "alvo": "salvo", "tipo": "ur", "em": 1, "nome": "A salvo 4", "fonte": "nossa: composta e conferida pelo app"}, {"id": "UR-3e", "degrau": 3, "B": [12, 14], "P": [1, 5, 8, 14], "saiu": {"B": 0, "P": 2}, "dado": 1, "solucao": 12, "alvo": "salvo", "tipo": "ur", "em": 1, "nome": "A salvo 5", "fonte": "nossa: composta e conferida pelo app"}, {"id": "UR-4a", "degrau": 4, "B": [3, 11], "P": [6, 8, 13], "saiu": {"B": 2, "P": 2}, "dado": [4, 3], "solucao": [0, 3], "alvo": "dois", "tipo": "ur", "em": 2, "nome": "Duas jogadas 1", "fonte": "nossa: composta e conferida pelo app"}, {"id": "UR-4b", "degrau": 4, "B": [2, 5, 7], "P": [1, 3, 8, 10], "saiu": {"B": 0, "P": 0}, "dado": [2, 3], "solucao": [2, 7], "alvo": "dois", "tipo": "ur", "em": 2, "nome": "Duas jogadas 2", "fonte": "nossa: composta e conferida pelo app"}, {"id": "UR-4c", "degrau": 4, "B": [2, 8, 9, 11], "P": [1, 3, 5, 6], "saiu": {"B": 2, "P": 2}, "dado": [2, 1], "solucao": [2, 4], "alvo": "dois", "tipo": "ur", "em": 2, "nome": "Duas jogadas 3", "fonte": "nossa: composta e conferida pelo app"}, {"id": "UR-4d", "degrau": 4, "B": [1, 5, 7], "P": [1, 2, 6], "saiu": {"B": 2, "P": 2}, "dado": [3, 1], "solucao": [1, 5], "alvo": "dois", "tipo": "ur", "em": 2, "nome": "Duas jogadas 4", "fonte": "nossa: composta e conferida pelo app"}, {"id": "UR-4e", "degrau": 4, "B": [3, 7, 8, 14], "P": [6, 10, 12, 13], "saiu": {"B": 2, "P": 2}, "dado": [1, 4], "solucao": [3, 8], "alvo": "dois", "tipo": "ur", "em": 2, "nome": "Duas jogadas 5", "fonte": "nossa: composta e conferida pelo app"}];
+/*UR-FIM*/
 
 /* ================= CONTEÚDO (do dossie-praticas.md) ================= */
 const DEGRAUS = ["Ver","Repetir","Firmar","Variar","Inventar"];
@@ -1181,7 +1247,7 @@ const FR = {R:"Resolver", J:"Jogar", E:"Ensinar"};
 const FRENTES = ["R","J","E"];
 const ESCADAS = [
   {id:"MT", nome:"Mates", abre:true},
-  {id:"TA", nome:"Tática", abre:true}, {id:"FI", nome:"Finais"}, {id:"AB", nome:"Aberturas"}, {id:"ES", nome:"Estratégia"}, {id:"CA", nome:"Cálculo"}, {id:"MO", nome:"Jogar bem", abre:true, ala:"Moinho"}, {id:"DA", nome:"Jogar bem", abre:true, ala:"Damas"}, {id:"OU", nome:"Jogar bem", abre:true, ala:"Ouri"}, {id:"HN", nome:"Jogar bem", abre:true, ala:"Hnefatafl"}
+  {id:"TA", nome:"Tática", abre:true}, {id:"FI", nome:"Finais"}, {id:"AB", nome:"Aberturas"}, {id:"ES", nome:"Estratégia"}, {id:"CA", nome:"Cálculo"}, {id:"MO", nome:"Jogar bem", abre:true, ala:"Moinho"}, {id:"DA", nome:"Jogar bem", abre:true, ala:"Damas"}, {id:"OU", nome:"Jogar bem", abre:true, ala:"Ouri"}, {id:"HN", nome:"Jogar bem", abre:true, ala:"Hnefatafl"}, {id:"UR", nome:"Jogar bem", abre:true, ala:"Jogo de Ur"}
 ];
 const ALAS_FUTURAS = [
   {id:"parentes", nome:"Parentes do xadrez", jogos:[
@@ -1190,8 +1256,7 @@ const ALAS_FUTURAS = [
     ["Xiangqi","China. Jogado nos cruzamentos, com um rio no meio do tabuleiro e um palácio para cada general."],
     ["Shogi","Japão. As peças capturadas mudam de lado e voltam ao jogo."]]},
   {id:"familias", nome:"Outras famílias", jogos:[
-    ["Go","China, há mais de 2 mil anos. Cercar território com pedras nos cruzamentos."],
-    ["Jogo Real de Ur","Mesopotâmia, por volta de 2600 a.C. Um jogo de corrida com dados de quatro faces."]]}
+    ["Go","China, há mais de 2 mil anos. Cercar território com pedras nos cruzamentos."]]}
 ];
 const P = (id, nome, o) => Object.assign({id, nome}, o);
 const faixa = (temas, de, ate) => temas.flatMap(t => Array.from({length:ate - de + 1}, (_, i) => `TA-${t}-${String(de + i).padStart(2, "0")}`));
@@ -1403,6 +1468,30 @@ const CARTAS = [
   P("HN-5J","A regra de outro lugar",{escada:"HN", degrau:5, frente:"J", material:"tabuleiro de 9 por 9, peças e alguém", passos:["Jogue com o rei vencendo só nos cantos."], nota:"O que mudou?"}),
   P("HN-5E","Ensinar o tablut",{escada:"HN", degrau:5, frente:"E", material:"tabuleiro de 9 por 9, peças e alguém", passos:["Ensine a quem nunca jogou, até o fim da primeira partida."], adiante:true}),
   P("HN-5P","Prova: a sua captura",{escada:"HN", degrau:5, prova:true, passos:["Um problema seu resolvido por outra pessoa, e uma partida ensinada."], conferir:["Alguém resolveu um problema meu.", "Ensinei uma partida inteira."]}),
+  /* ---- Jogo Real de Ur: porta e escada ---- */
+  P("PQ1","Riscar o tabuleiro",{escada:"UR", degrau:0, porta:1, material:"papel; 7 peças de cada cor e 4 moedas", passos:["Risque três fileiras de 8 casas. Nas duas de fora, apague a 5ª e a 6ª: sobram 20.", "Marque uma roseta nas casas 1 e 7 das fileiras de fora e na casa 4 do meio. São 5.", "Tabuleiros assim têm uns 4.500 anos. Uma tábua da Babilônia, de 177 a.C., conta outra versão do jogo, com cinco peças com nomes de aves, ossos como dados e apostas. O que se joga aqui é uma reconstrução moderna."]}),
+  P("PQ2","Andar e tomar",{escada:"UR", degrau:0, porta:2, material:"o tabuleiro, as peças e 4 moedas", passos:["Jogue as quatro moedas e ande uma peça o número de caras.", "A peça entra pela sua fileira rumo à casa 1, sobe para o meio, segue até a 8ª casa e volta à sua fileira pela 8ª e pela 7ª.", "No meio, cair sobre a peça do outro a manda de volta ao começo. Uma peça por casa.", "Zero, ou nenhum lance possível: passa a vez."]}),
+  P("PQ3","A primeira partida de Ur",{escada:"UR", degrau:0, porta:3, material:"tabuleiro de Ur, 7 peças de cada cor, 4 moedas e alguém", passos:["Cair em roseta dá nova jogada. Na roseta do meio ninguém é tomado.", "Para sair do tabuleiro é preciso o número exato. Vence quem tirar as sete.", "Havendo lance, é obrigatório mover. Combinem as regras antes e joguem, no tabuleiro ou na tela a seguir."], jogo:true}),
+  P("UR-1R","Achar a tomada",{escada:"UR", degrau:1, frente:"R", passos:["Há uma só tomada. Ache-a."], problemas:["UR-1a", "UR-1b", "UR-1c", "UR-1d", "UR-1e"]}),
+  P("UR-1J","Olhar para trás",{escada:"UR", degrau:1, frente:"J", material:"tabuleiro de Ur, 7 peças de cada cor, 4 moedas e alguém", passos:["Antes de mexer, procure peça do outro até quatro casas à frente de uma sua."], jogo:true, nota:"O que você viu na partida?"}),
+  P("UR-1E","Mostrar a tomada",{escada:"UR", degrau:1, frente:"E", material:"tabuleiro de Ur, 7 peças de cada cor, 4 moedas e alguém", passos:["Ensine onde se pode tomar e onde não."], adiante:true}),
+  P("UR-1P","Prova: tomar",{escada:"UR", degrau:1, prova:true, passos:["Os cinco de seguida, cada um em até 3 tentativas."], problemas:["UR-1a", "UR-1b", "UR-1c", "UR-1d", "UR-1e"], conferir:["Sei dizer o que o outro faria depois."]}),
+  P("UR-2R","Jogar de novo",{escada:"UR", degrau:2, frente:"R", passos:["Um só lance cai em roseta. Qual?"], problemas:["UR-2a", "UR-2b", "UR-2c", "UR-2d", "UR-2e"]}),
+  P("UR-2J","Contar as rosetas",{escada:"UR", degrau:2, frente:"J", material:"tabuleiro de Ur, 7 peças de cada cor, 4 moedas e alguém", passos:["A cada jogada, diga que número levaria cada peça sua a uma roseta."], jogo:true, nota:"O que você viu na partida?"}),
+  P("UR-2E","Mostrar as cinco",{escada:"UR", degrau:2, frente:"E", material:"tabuleiro de Ur, 7 peças de cada cor, 4 moedas e alguém", passos:["Aponte as rosetas a alguém e diga o que cada uma dá."], adiante:true}),
+  P("UR-2P","Prova: a roseta",{escada:"UR", degrau:2, prova:true, passos:["Os cinco de seguida, cada um em até 3 tentativas."], problemas:["UR-2a", "UR-2b", "UR-2c", "UR-2d", "UR-2e"], conferir:["Sei dizer o que o outro faria depois."]}),
+  P("UR-3R","Sem deixar brecha",{escada:"UR", degrau:3, frente:"R", passos:["Há um só lance depois do qual o outro não toma nada. Ache-o."], problemas:["UR-3a", "UR-3b", "UR-3c", "UR-3d", "UR-3e"]}),
+  P("UR-3J","Dois é o mais comum",{escada:"UR", degrau:3, frente:"J", material:"tabuleiro de Ur, 7 peças de cada cor, 4 moedas e alguém", passos:["Jogue as quatro moedas 32 vezes e anote cada número. O esperado, a cada 16: zero 1, um 4, dois 6, três 4, quatro 1."], jogo:true, nota:"O que você viu na partida?"}),
+  P("UR-3E","Explicar o risco",{escada:"UR", degrau:3, frente:"E", material:"tabuleiro de Ur, 7 peças de cada cor, 4 moedas e alguém", passos:["Diga a alguém por que estar duas casas à frente do outro é pior que quatro."], adiante:true}),
+  P("UR-3P","Prova: a salvo",{escada:"UR", degrau:3, prova:true, passos:["Os cinco de seguida, cada um em até 3 tentativas."], problemas:["UR-3a", "UR-3b", "UR-3c", "UR-3d", "UR-3e"], conferir:["Sei dizer o que o outro faria depois."]}),
+  P("UR-4R","Roseta e tomada",{escada:"UR", degrau:4, frente:"R", passos:["Você já sabe os dois lançamentos: caia na roseta com o primeiro e tome com o segundo."], problemas:["UR-4a", "UR-4b", "UR-4c", "UR-4d", "UR-4e"]}),
+  P("UR-4J","Guardar a roseta do meio",{escada:"UR", degrau:4, frente:"J", material:"tabuleiro de Ur, 7 peças de cada cor, 4 moedas e alguém", passos:["Tente parar na roseta do meio e anote o que aconteceu."], jogo:true, nota:"O que você viu na partida?"}),
+  P("UR-4E","Pensar alto",{escada:"UR", degrau:4, frente:"E", material:"tabuleiro de Ur, 7 peças de cada cor, 4 moedas e alguém", passos:["Jogue dizendo à pessoa o que você espera dos próximos dados."], adiante:true}),
+  P("UR-4P","Prova: duas jogadas",{escada:"UR", degrau:4, prova:true, passos:["Os cinco de seguida, cada um em até 3 tentativas."], problemas:["UR-4a", "UR-4b", "UR-4c", "UR-4d", "UR-4e"], conferir:["Sei dizer o que o outro faria depois."]}),
+  P("UR-5R","Compor uma tomada",{escada:"UR", degrau:5, frente:"R", passos:["Arme no seu tabuleiro uma posição com um só lance que toma, e escolha o número dos dados.", "Confira com quem for resolver."], nota:"Como é a sua posição?"}),
+  P("UR-5J","A regra da casa",{escada:"UR", degrau:5, frente:"J", material:"tabuleiro de Ur, 7 peças de cada cor, 4 moedas e alguém", passos:["Mudem uma regra: zero anda 4 casas, a roseta não protege, ou peças podem empilhar. Joguem uma partida com ela."], nota:"O que mudou?"}),
+  P("UR-5E","Ensinar o Jogo de Ur",{escada:"UR", degrau:5, frente:"E", material:"tabuleiro de Ur, 7 peças de cada cor, 4 moedas e alguém", passos:["Ensine a quem nunca jogou, até o fim da primeira partida."], adiante:true}),
+  P("UR-5P","Prova: a sua tomada",{escada:"UR", degrau:5, prova:true, passos:["Um problema seu resolvido por outra pessoa, e uma partida ensinada."], conferir:["Alguém resolveu um problema meu.", "Ensinei uma partida inteira."]}),
   P("MT-5P","Prova: Stamma e o seu problema",{escada:"MT", degrau:5, prova:true, passos:["Três situações de Stamma, e um problema seu conferido no tabuleiro livre."],
     problemas:["ST-1","ST-3","ST-6"], conferir:["Compus um problema e o tabuleiro livre achou uma solução só."]})
 ];
@@ -1421,7 +1510,7 @@ const KEY = "caramanchao-v1";
 const $ = s => document.querySelector(s);
 const esc = fEsc;
 const C = Object.fromEntries(CARTAS.concat(SOCORRO).map(c => [c.id, c]));
-const PR = Object.fromEntries(PROBLEMAS.concat(MOINHO_PROBLEMAS, DAMAS_PROBLEMAS, OURI_PROBLEMAS, TAFL_PROBLEMAS).map(p => [p.id, p]));
+const PR = Object.fromEntries(PROBLEMAS.concat(MOINHO_PROBLEMAS, DAMAS_PROBLEMAS, OURI_PROBLEMAS, TAFL_PROBLEMAS, UR_PROBLEMAS).map(p => [p.id, p]));
 const TX = Object.fromEntries(TEXTOS.map(t => [t.id, t]));
 const PORTA = CARTAS.filter(c => c.tipo === "porta").map(c => c.id), PORTA_ABRE = 5;
 const VAZIO = () => ({v:1, inicio:null, boas:false, exportado:null,
@@ -1477,8 +1566,8 @@ const portaFeitas = () => PORTA.filter(id => S.feitas[id] || S.jaSei.includes(id
 const portaOk = () => portaFeitas() >= PORTA_ABRE;
 const cartasDe = (e, n) => CARTAS.filter(c => c.escada === e && c.degrau === n);
 function aberto(e, n){
-  if(["MO", "DA", "OU", "HN"].includes(e) && n <= 1) return true;
-  if(!["MT", "TA", "MO", "DA", "OU", "HN"].includes(e)) return false;
+  if(["MO", "DA", "OU", "HN", "UR"].includes(e) && n <= 1) return true;
+  if(!["MT", "TA", "MO", "DA", "OU", "HN", "UR"].includes(e)) return false;
   if(S.jaSei.includes(e + "/" + n)) return true;
   if(n === 1) return portaOk();
   if(!aberto(e, n - 1)) return false;
@@ -1870,8 +1959,96 @@ function solucaoTafl(){
   RS.sol = true; RS.s = Tafl.jogar(s, m); RS.sel = null; RS.feito = true; RS.espera = false; RS.aviso = `${pr.solucao}.${pr.em === 2 ? " A vitória vem no lance seguinte." : ""}`; registrarProblema(true); desenharFlow();
 }
 
+/* ================= JOGO REAL DE UR: 20 casas; toca-se a peça (ou a pilha por entrar) ================= */
+const quemUr = v => v === "B" ? "embaixo (claras)" : "em cima (escuras)";
+const lugarUr = q => q === 0 ? "uma peça por entrar" : q <= 4 ? `sua fileira, casa ${5 - q}` : q <= 12 ? `meio, casa ${q - 4}` : q === 13 ? "sua fileira, casa 8" : "sua fileira, casa 7";
+function casaUr(v, q){ const fora = v === "P" ? 0 : 2; return q <= 4 ? [4 - q, fora] : q <= 12 ? [q - 5, 1] : [20 - q, fora]; }
+function desenhoUr(s, dado, ativo){
+  const pode = ativo && dado ? Ur.legais(s, dado) : [];
+  let h = `<svg class="tab" viewBox="0 0 82 56" role="group" aria-label="Tabuleiro do Jogo de Ur" style="max-width:480px;margin:0 auto;background:var(--cartao)">`;
+  for(let lin = 0; lin < 3; lin++) for(let col = 0; col < 8; col++){
+    if(lin !== 1 && (col === 4 || col === 5)) continue;
+    const x = 1 + col * 10, y = 8 + lin * 10;
+    h += `<rect x="${x}" y="${y}" width="10" height="10" fill="transparent" stroke="var(--suave)" stroke-width=".3"/>`;
+    if(lin === 1 ? col === 3 : col === 0 || col === 6) h += `<path d="M${x + 5} ${y + 1}l1.2 2.8 2.8 1.2-2.8 1.2-1.2 2.8-1.2-2.8-2.8-1.2 2.8-1.2z" fill="var(--suave)" opacity=".4"/>`;
+  }
+  const peca = (v, x, y, r) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${v === "P" ? "#2e2118" : "#f8f1e2"}" stroke="${v === "P" ? "#f0e2c6" : "#5a3f2a"}" stroke-width=".5"/>`;
+  const alvo = (de, rot, x, y, l, a, miolo) => { const vale = pode.includes(de);
+    return `<g${vale ? ` data-u="${de}" role="button" tabindex="0" style="cursor:pointer"` : ""} aria-label="${rot}"><rect x="${x}" y="${y}" width="${l}" height="${a}" fill="transparent" stroke="${vale ? "var(--acento)" : "none"}" stroke-width=".8"/>${miolo}</g>`; };
+  for(const v of ["P", "B"]){
+    for(const q of s[v]){ if(q === 0 || q === Ur.FIM) continue;
+      const [col, lin] = casaUr(v, q), x = 1 + col * 10, y = 8 + lin * 10, meu = v === s.vez;
+      h += meu ? alvo(q, `peça ${quemUr(v)}, ${lugarUr(q)}`, x + .5, y + .5, 9, 9, peca(v, x + 5, y + 5, 3.3)) : peca(v, x + 5, y + 5, 3.3); }
+    const esp = s[v].filter(q => q === 0).length, fim = s[v].filter(q => q === Ur.FIM).length, y = v === "P" ? 0.6 : 39.6;
+    const pilha = Array.from({length:esp}, (_, i) => peca(v, 4 + i * 4.6, y + 3.4, 2)).join("");
+    h += (v === s.vez ? alvo(0, `entrar uma peça, ${esp} esperando`, 1, y, 34, 6.8, pilha) : pilha)
+      + `<text x="81" y="${y + 4.6}" font-size="3.2" text-anchor="end" fill="currentColor">saíram ${fim}</text>`;
+  }
+  for(let col = 0; col < 8; col++) h += `<text x="${6 + col * 10}" y="52" font-size="3.2" text-anchor="middle" fill="currentColor">${col + 1}</text>`;
+  return h + `</svg>`;
+}
+function montarUr(s, dado, aoTocar, ativo){
+  const el = $("#tabU"); if(!el) return;
+  el.innerHTML = desenhoUr(s, dado, ativo);
+  el.querySelectorAll("[data-u]").forEach(g => { g.onclick = () => aoTocar(+g.dataset.u); g.onkeydown = e => { if(e.key === "Enter" || e.key === " "){ e.preventDefault(); aoTocar(+g.dataset.u); } }; });
+}
+const posUr = pr => Ur.novo(pr.B, pr.P, "B", pr.saiu);
+const dadoUr = () => Array.isArray(RS.pr.dado) ? RS.pr.dado[2 - RS.resta] : RS.pr.dado;
+function iniciarUr(id){ const pr = PR[id]; RS = {pr, s:posUr(pr), resta:pr.em, tent:1, feito:false, sol:false, aviso:""}; }
+const pedidoUr = pr => ({capturar:"tome uma peça", roseta:"caia numa roseta", salvo:"não deixe brecha", dois:"roseta e depois tomada"})[pr.alvo];
+function urHTML(){
+  const pr = RS.pr;
+  const pe = RS.feito ? `<p class="ok-msg">${RS.sol ? "Esta é a solução." : "Feito."} ${esc(RS.aviso)}</p>`
+    : `<p class="vez">Você tirou ${dadoUr()}${pr.em === 2 && RS.resta === 2 ? `, e depois ${pr.dado[1]}` : ""} · ${pedidoUr(pr)}${RS.tent > 1 ? ` · tentativa ${RS.tent}` : ""}</p>
+    <p class="discreto peq" style="text-align:center">Você joga embaixo. Toque na peça que anda. ${esc(RS.aviso)}</p>
+    <div class="tab-bts">${RS.tent > 3 ? `<button class="bt sec mini" onclick="solucaoUr()">Ver a solução</button>` : ""}</div>`;
+  return `<p class="kicker">${esc(pr.nome)}</p><div id="tabU"></div>${pe}`;
+}
+function fecharUr(){ RS.feito = true; registrarProblema(false); desenharFlow(); }
+function tocarUr(de){
+  if(!RS || RS.feito) return;
+  const pr = RS.pr, d = dadoUr(), certo = Array.isArray(pr.solucao) ? pr.solucao[2 - RS.resta] : pr.solucao;
+  if(de !== certo){ RS.tent++; RS.aviso = `Com ${lugarUr(de)} não resolve. Tente outra.`; desenharFlow(); return; }
+  RS.s = Ur.jogar(RS.s, de, d); RS.aviso = "";
+  if(RS.resta === 2){ RS.resta = 1; desenharFlow(); return; }
+  fecharUr();
+}
+function solucaoUr(){
+  const pr = RS.pr, ds = [].concat(pr.dado), ms = [].concat(pr.solucao);
+  RS.s = ms.reduce((s, de, i) => Ur.jogar(s, de, ds[i]), posUr(pr));
+  RS.sol = true; RS.feito = true; RS.aviso = ms.map((de, i) => `Com ${ds[i]}: ${lugarUr(de)}.`).join(" "); registrarProblema(true); desenharFlow();
+}
+/* a dois: o app sorteia ou a dupla digita o que as moedas deram */
+function urJogoHTML(){
+  if(!F.d.jogo) F.d.jogo = {s:Ur.novo(), modo:null, dado:null, aviso:""};
+  const j = F.d.jogo;
+  if(!j.modo) return `<p class="kicker">A dois, no mesmo aparelho</p><p class="passo">Quem joga os dados?</p>
+    <button class="bt" onclick="F.d.jogo.modo='app';desenharFlow()">O app sorteia</button><button class="bt sec" onclick="F.d.jogo.modo='moedas';desenharFlow()">Jogamos 4 moedas</button>`;
+  const v = Ur.vencedor(j.s);
+  let pe;
+  if(v) pe = `<p class="vez">Venceu quem está ${quemUr(v)}</p>`;
+  else if(j.dado === null) pe = `<p class="vez">Joga quem está ${quemUr(j.s.vez)}</p><div class="tab-bts">${j.modo === "app"
+      ? `<button class="bt" onclick="dadoUrJogo(Ur.sortear())">Lançar os dados</button>`
+      : `<span class="peq">Quantas caras?</span>${[0, 1, 2, 3, 4].map(n => `<button class="bt sec mini" onclick="dadoUrJogo(${n})">${n}</button>`).join("")}`}</div>`;
+  else pe = `<p class="vez">Quem está ${quemUr(j.s.vez)} tirou ${j.dado}</p>${Ur.legais(j.s, j.dado).length
+      ? `<p class="discreto peq" style="text-align:center">Toque na peça que anda.</p>`
+      : `<div class="tab-bts"><button class="bt" onclick="passarUr()">Não há lance: passar a vez</button></div>`}`;
+  return `<p class="kicker">A dois, no mesmo aparelho</p><div id="tabU"></div>${pe}
+    <p class="discreto peq" style="text-align:center">${esc(j.aviso)}</p>
+    <div class="tab-bts"><button class="bt sec mini" onclick="F.d.jogo=null;desenharFlow()">Recomeçar</button></div>`;
+}
+function dadoUrJogo(n){ F.d.jogo.dado = n; F.d.jogo.aviso = ""; desenharFlow(); }
+function passarUr(){ const j = F.d.jogo; j.s = Ur.passar(j.s); j.dado = null; desenharFlow(); }
+function tocarUrJogo(de){
+  const j = F.d.jogo, d = j.dado; if(d === null) return;
+  const tomou = Ur.captura(j.s, de, d), saiu = Ur.sai(j.s, de, d), denovo = Ur.roseta(j.s, de, d);
+  j.s = Ur.jogar(j.s, de, d); j.dado = null;
+  j.aviso = tomou ? "Tomou uma peça." : saiu ? "Uma peça saiu." : denovo ? "Roseta: joga de novo." : "";
+  desenharFlow();
+}
+
 /* ================= DAMAS: problemas no tabuleiro de 8 por 8 ================= */
-const telaDoProblema = id => id.startsWith("MO-") ? "moinho" : id.startsWith("DA-") ? "damas" : id.startsWith("OU-") ? "ouri" : id.startsWith("HN-") ? "tafl" : "resolver";
+const telaDoProblema = id => id.startsWith("MO-") ? "moinho" : id.startsWith("DA-") ? "damas" : id.startsWith("OU-") ? "ouri" : id.startsWith("HN-") ? "tafl" : id.startsWith("UR-") ? "ur" : "resolver";
 const posDamas = pr => Damas.novo(pr.brancas, pr.pretas);
 const alvoDamas = pr => pr.alvo === "coroar" ? "coroar" : "ganho";
 function iniciarDamas(id){ const pr = PR[id], s = posDamas(pr); RS = {pr, s, s0:s, resta:pr.em, tent:1, sel:null, feito:false, sol:false, aviso:""}; }
@@ -1936,7 +2113,7 @@ const ICO = {
   ala:'<g fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="4" width="16" height="16" rx="1.5"/><path d="M4 12h16M12 4v16"/></g>'
 };
 const ehSocorro = c => SOCORRO.includes(c);
-const corDe = c => c.tipo === "porta" ? "var(--e-porta)" : (ehSocorro(c) ? "var(--e-pn)" : (["MO", "DA", "OU", "HN"].includes(c.escada) ? "var(--e-ala)" : "var(--e-mt)"));
+const corDe = c => c.tipo === "porta" ? "var(--e-porta)" : (ehSocorro(c) ? "var(--e-pn)" : (["MO", "DA", "OU", "HN", "UR"].includes(c.escada) ? "var(--e-ala)" : "var(--e-mt)"));
 const icoDe = c => c.tipo === "porta" ? ICO.porta : (c.tipo === "prova" ? ICO.prova : (ehSocorro(c) ? ICO.pn : ICO.mt));
 const feitaC = c => c.tipo === "prova" ? !!S.provas[c.id] : !!(S.feitas[c.id] || S.jaSei.includes(c.id));
 function cartaHTML(c, extra = {}){
@@ -2066,7 +2243,7 @@ function telasDe(c){
   if(c.telas) c.telas.forEach(x => { const [k, v] = x.split(":"); t.push(k === "passos" ? {t:"passo", i:+v} : k === "pecas" ? {t:"pecas"} : {t:"ditar", id:v}); });
   else c.passos.forEach((p, i) => t.push({t:"passo", i}));
   (c.problemas || []).forEach(id => t.push({t:telaDoProblema(id), id}));
-  if(c.jogo) t.push({t:c.escada === "HN" ? "tafljogo" : "ourijogo"});
+  if(c.jogo) t.push({t:c.escada === "HN" ? "tafljogo" : c.escada === "UR" ? "urjogo" : "ourijogo"});
   if(c.partida) t.push({t:"partida"});
   if(c.rever) t.push({t:"reverEscolher"});
   if(c.compor) t.push({t:"compor"});
@@ -2129,6 +2306,12 @@ function desenharFlow(){
     if(!RS.feito && c.prova) pode = false;
   }
   if(tela.t === "tafljogo") corpo = taflJogoHTML();
+  if(tela.t === "ur"){
+    if(!RS || RS.pr.id !== tela.id) iniciarUr(tela.id);
+    corpo = urHTML(); prox = RS.feito ? "Seguinte" : "Pular";
+    if(!RS.feito && c.prova) pode = false;
+  }
+  if(tela.t === "urjogo") corpo = urJogoHTML();
   if(tela.t === "partida") corpo = `<p class="kicker">A partida</p><p class="passo">Jogou? Registre a partida no Caderno: com quem, a cor, o resultado e, se quiser, os lances.</p>
     <button class="bt" onclick="novaPartida(true)">Registrar a partida</button><button class="bt sec" onclick="abrirRelogio()">Relógio</button>
     ${F.d.partida ? `<p class="peq" style="color:var(--ok)">Partida registrada.</p>` : `<p class="discreto peq">Se ainda não jogou, pode seguir e registrar depois, em Acrescentar ao dia.</p>`}`;
@@ -2150,12 +2333,14 @@ function desenharFlow(){
   if(tela.t === "fim") return fimCarta();
   $("#flowIn").innerHTML = `<div class="fl-topo"><button class="lnk" onclick="sairFlow()">✕ sair</button><span class="fl-pos">${esc(c.nome)} · ${F.i + 1}/${F.telas.length}</span></div>
     <div class="fl-corpo">${corpo}</div>
-    <div class="fl-pe"><button class="bt sec" onclick="ir(-1)" ${F.i ? "" : "disabled"}>Voltar</button><button class="bt" onclick="${["resolver", "moinho", "damas", "ouri", "tafl"].includes(tela.t) ? "seguirResolver()" : "ir(1)"}" ${pode ? "" : "disabled"}>${prox === "Pular" ? "Pular" : F.i === F.telas.length - 2 ? "Terminar" : prox}</button></div>`;
+    <div class="fl-pe"><button class="bt sec" onclick="ir(-1)" ${F.i ? "" : "disabled"}>Voltar</button><button class="bt" onclick="${["resolver", "moinho", "damas", "ouri", "tafl", "ur"].includes(tela.t) ? "seguirResolver()" : "ir(1)"}" ${pode ? "" : "disabled"}>${prox === "Pular" ? "Pular" : F.i === F.telas.length - 2 ? "Terminar" : prox}</button></div>`;
   if(tela.t === "resolver") montarResolver();
   if(tela.t === "moinho") montarMoinho();
   if(tela.t === "damas") montarDamas();
   if(tela.t === "tafl") montarTafl(RS.s, RS.sel, tocarTafl, !RS.feito && !RS.espera);
   if(tela.t === "tafljogo") montarTafl(F.d.jogo.s, F.d.jogo.sel, tocarTaflJogo, !F.d.jogo.fim);
+  if(tela.t === "ur") montarUr(RS.s, RS.feito ? 0 : dadoUr(), tocarUr, !RS.feito);
+  if(tela.t === "urjogo" && F.d.jogo.modo) montarUr(F.d.jogo.s, F.d.jogo.dado, tocarUrJogo, F.d.jogo.dado !== null);
   if(tela.t === "ouri") montarOuri(RS.s, tocarOuri, !RS.feito && !RS.espera);
   if(tela.t === "ourijogo") montarOuri(F.d.jogo.s, tocarOuriJogo, !Ouri.fim(F.d.jogo.s));
   if(tela.t === "pecas") montarPecas();

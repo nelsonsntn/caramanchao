@@ -666,6 +666,10 @@ function fNoticias(){
 /*NOTICIAS-JS-FIM*/
 
 const NOTICIAS = [
+  {id:"2026-12-29-damas", titulo:"Abriram as Damas", itens:[
+    "Ala nova, com as regras brasileiras: três cartas de entrada e a escada Jogar bem.",
+    "Vinte problemas no tabuleiro."
+  ]},
   {id:"2026-12-29-moinho", titulo:"Abriu o Moinho", itens:[
     "Primeira ala depois do xadrez: três cartas de entrada e a escada Jogar bem.",
     "Vinte problemas no tabuleiro de 24 pontos."
@@ -924,6 +928,103 @@ const Moinho = (() => {
 })();
 const MOINHO_PROBLEMAS = [{"id": "MO-1a", "degrau": 1, "em": 1, "vez": "B", "brancas": ["a7", "b6", "c4", "d5", "d7"], "pretas": ["a1", "b2", "c3", "c5"], "mao": {"B": 0, "P": 0}, "solucoes": ["b6-d6xa1", "b6-d6xb2", "b6-d6xc3", "b6-d6xc5"], "alvo": "moinho", "tipo": "mo", "nome": "Fechar 1", "fonte": "nossa: composta e conferida pelo app"}, {"id": "MO-1b", "degrau": 1, "em": 1, "vez": "B", "brancas": ["a1", "c3", "d1", "d2"], "pretas": ["e3", "e5", "f2", "f6"], "mao": {"B": 0, "P": 0}, "solucoes": ["c3-d3xe3", "c3-d3xe5", "c3-d3xf2", "c3-d3xf6"], "alvo": "moinho", "tipo": "mo", "nome": "Fechar 2", "fonte": "nossa: composta e conferida pelo app"}, {"id": "MO-1c", "degrau": 1, "em": 1, "vez": "B", "brancas": ["b6", "e4", "f4", "g7"], "pretas": ["a1", "c4", "d2", "f6"], "mao": {"B": 0, "P": 0}, "solucoes": ["g7-g4xa1", "g7-g4xc4", "g7-g4xd2", "g7-g4xf6"], "alvo": "moinho", "tipo": "mo", "nome": "Fechar 3", "fonte": "nossa: composta e conferida pelo app"}, {"id": "MO-1d", "degrau": 1, "em": 1, "vez": "B", "brancas": ["b6", "d5", "d7", "e4"], "pretas": ["c3", "e3", "f2", "f6", "g1"], "mao": {"B": 0, "P": 0}, "solucoes": ["b6-d6xc3", "b6-d6xe3", "b6-d6xf2", "b6-d6xf6", "b6-d6xg1"], "alvo": "moinho", "tipo": "mo", "nome": "Fechar 4", "fonte": "nossa: composta e conferida pelo app"}, {"id": "MO-1e", "degrau": 1, "em": 1, "vez": "B", "brancas": ["b2", "c4", "d3", "f2"], "pretas": ["d5", "d6", "e5", "g1"], "mao": {"B": 0, "P": 0}, "solucoes": ["d3-d2xd5", "d3-d2xd6", "d3-d2xe5", "d3-d2xg1"], "alvo": "moinho", "tipo": "mo", "nome": "Fechar 5", "fonte": "nossa: composta e conferida pelo app"}, {"id": "MO-2a", "degrau": 2, "em": 1, "vez": "B", "brancas": ["b2", "d3", "d5", "f4"], "pretas": ["a4", "a7", "c5", "f2"], "mao": {"B": 5, "P": 5}, "solucoes": ["a1"], "alvo": "defender", "tipo": "mo", "nome": "Defender 1", "fonte": "nossa: composta e conferida pelo app"}, {"id": "MO-2b", "degrau": 2, "em": 1, "vez": "B", "brancas": ["a4", "d5", "f6"], "pretas": ["a7", "b4", "b6"], "mao": {"B": 6, "P": 6}, "solucoes": ["b2"], "alvo": "defender", "tipo": "mo", "nome": "Defender 2", "fonte": "nossa: composta e conferida pelo app"}, {"id": "MO-2c", "degrau": 2, "em": 1, "vez": "B", "brancas": ["b2", "b4", "f4"], "pretas": ["b6", "d6", "e3"], "mao": {"B": 6, "P": 6}, "solucoes": ["f6"], "alvo": "defender", "tipo": "mo", "nome": "Defender 3", "fonte": "nossa: composta e conferida pelo app"}, {"id": "MO-2d", "degrau": 2, "em": 1, "vez": "B", "brancas": ["b4", "c5", "e4"], "pretas": ["a7", "c3", "d3"], "mao": {"B": 6, "P": 6}, "solucoes": ["e3"], "alvo": "defender", "tipo": "mo", "nome": "Defender 4", "fonte": "nossa: composta e conferida pelo app"}, {"id": "MO-2e", "degrau": 2, "em": 1, "vez": "B", "brancas": ["b4", "f6", "g4"], "pretas": ["b2", "d6", "d7"], "mao": {"B": 6, "P": 6}, "solucoes": ["d5"], "alvo": "defender", "tipo": "mo", "nome": "Defender 5", "fonte": "nossa: composta e conferida pelo app"}, {"id": "MO-3a", "degrau": 3, "em": 2, "vez": "B", "brancas": ["d6", "e4", "f2", "g1"], "pretas": ["b2", "c4", "e3", "g4"], "mao": {"B": 5, "P": 5}, "solucoes": ["f6"], "alvo": "moinho", "tipo": "mo", "nome": "Ameaça dupla 1", "fonte": "nossa: composta e conferida pelo app"}, {"id": "MO-3b", "degrau": 3, "em": 2, "vez": "B", "brancas": ["c3", "d3", "d6", "g1"], "pretas": ["a4", "d5", "e3", "f4"], "mao": {"B": 5, "P": 5}, "solucoes": ["d1"], "alvo": "moinho", "tipo": "mo", "nome": "Ameaça dupla 2", "fonte": "nossa: composta e conferida pelo app"}, {"id": "MO-3c", "degrau": 3, "em": 2, "vez": "B", "brancas": ["c3", "e5", "f6"], "pretas": ["c5", "d6", "g7"], "mao": {"B": 6, "P": 6}, "solucoes": ["e3"], "alvo": "moinho", "tipo": "mo", "nome": "Ameaça dupla 3", "fonte": "nossa: composta e conferida pelo app"}, {"id": "MO-3d", "degrau": 3, "em": 2, "vez": "B", "brancas": ["a7", "e5", "g4"], "pretas": ["c3", "d7", "f2"], "mao": {"B": 6, "P": 6}, "solucoes": ["e4"], "alvo": "moinho", "tipo": "mo", "nome": "Ameaça dupla 4", "fonte": "nossa: composta e conferida pelo app"}, {"id": "MO-3e", "degrau": 3, "em": 2, "vez": "B", "brancas": ["a7", "d3", "e4"], "pretas": ["b6", "d1", "d7"], "mao": {"B": 6, "P": 6}, "solucoes": ["e3"], "alvo": "moinho", "tipo": "mo", "nome": "Ameaça dupla 5", "fonte": "nossa: composta e conferida pelo app"}, {"id": "MO-4a", "degrau": 4, "em": 2, "vez": "B", "brancas": ["b2", "d2", "d6", "d7", "g7"], "pretas": ["d1", "e3", "f2"], "mao": {"B": 0, "P": 0}, "solucoes": ["d7-a7"], "alvo": "vitoria", "tipo": "mo", "nome": "Vencer 1", "fonte": "nossa: composta e conferida pelo app"}, {"id": "MO-4b", "degrau": 4, "em": 2, "vez": "B", "brancas": ["a1", "d7", "e3", "f4", "g1"], "pretas": ["c4", "d1", "g7"], "mao": {"B": 0, "P": 0}, "solucoes": ["g1-g4"], "alvo": "vitoria", "tipo": "mo", "nome": "Vencer 2", "fonte": "nossa: composta e conferida pelo app"}, {"id": "MO-4c", "degrau": 4, "em": 2, "vez": "B", "brancas": ["b4", "d3", "f4", "f6"], "pretas": ["d6", "e3", "g1"], "mao": {"B": 0, "P": 0}, "solucoes": ["d3-d2"], "alvo": "vitoria", "tipo": "mo", "nome": "Vencer 3", "fonte": "nossa: composta e conferida pelo app"}, {"id": "MO-4d", "degrau": 4, "em": 2, "vez": "B", "brancas": ["b2", "c4", "c5", "d7", "e3"], "pretas": ["f6", "g4", "g7"], "mao": {"B": 0, "P": 0}, "solucoes": ["e3-d3"], "alvo": "vitoria", "tipo": "mo", "nome": "Vencer 4", "fonte": "nossa: composta e conferida pelo app"}, {"id": "MO-4e", "degrau": 4, "em": 2, "vez": "B", "brancas": ["f2", "f6", "g7"], "pretas": ["a7", "d5", "d7"], "mao": {"B": 0, "P": 0}, "solucoes": ["g7-g4"], "alvo": "vitoria", "tipo": "mo", "nome": "Vencer 5", "fonte": "nossa: composta e conferida pelo app"}];
 /*MOINHO-FIM*/
+/*DAMAS-INICIO*/
+/* Damas brasileiras: regras, sem tela e sem armazenamento. Casas 0..63 (linha 0 = fileira 8).
+   Peças: "b"/"p" pedra branca/preta, "B"/"P" dama. As brancas sobem. */
+const Damas = (() => {
+  const DIR = [[-1, -1], [-1, 1], [1, -1], [1, 1]];
+  const nome = i => "abcdefgh"[i % 8] + (8 - (i >> 3));
+  const casa = n => (8 - +n[1]) * 8 + "abcdefgh".indexOf(n[0]);
+  const dentro = (r, c) => r >= 0 && r < 8 && c >= 0 && c < 8;
+  const cor = p => p ? p.toLowerCase() : "";
+  const outro = v => v === "b" ? "p" : "b";
+  function novo(brancas = "", pretas = "", vez = "b"){
+    const b = Array(64).fill("");
+    const por = (txt, c) => txt.split(/\s+/).filter(Boolean).forEach(t => { const dama = t[0] === "D"; b[casa(dama ? t.slice(1) : t)] = dama ? c.toUpperCase() : c; });
+    por(brancas, "b"); por(pretas, "p");
+    return {b, vez};
+  }
+  const inicial = () => {
+    const b = Array(64).fill("");
+    for(let i = 0; i < 64; i++) if(((i >> 3) + i) % 2 === 1){ if(i < 24) b[i] = "p"; else if(i >= 40) b[i] = "b"; }
+    return {b, vez:"b"};
+  };
+  /* todas as sequências de tomada a partir de "i"; as tomadas só saem no fim, então barram e não se pulam duas vezes */
+  function tomadas(b, i, peca, tiradas, origem){
+    const out = [], r = i >> 3, c = i % 8, dama = peca !== peca.toLowerCase();
+    const livre = j => !b[j] || j === origem;
+    for(const [dr, dc] of DIR){
+      let y = r + dr, x = c + dc;
+      if(dama) while(dentro(y, x) && livre(y * 8 + x)){ y += dr; x += dc; }
+      if(!dentro(y, x)) continue;
+      const alvo = y * 8 + x;
+      if(livre(alvo) || cor(b[alvo]) === cor(peca) || tiradas.includes(alvo)) continue;
+      y += dr; x += dc;
+      while(dentro(y, x) && livre(y * 8 + x)){
+        const j = y * 8 + x, t = [...tiradas, alvo], mais = tomadas(b, j, peca, t, origem);
+        if(mais.length) out.push(...mais); else out.push({de:origem, para:j, tira:t, caminho:[]});
+        if(!dama) break;
+        y += dr; x += dc;
+      }
+    }
+    return out;
+  }
+  /* todas as tomadas, antes da lei da maioria */
+  const todasTomadas = s => s.b.flatMap((p, i) => cor(p) === s.vez ? tomadas(s.b, i, p, [], i) : []);
+  function legais(s){
+    let caps = todasTomadas(s);
+    if(caps.length){
+      const max = Math.max(...caps.map(m => m.tira.length)), vistos = new Set();
+      return caps.filter(m => { const k = m.de + ":" + m.para + ":" + [...m.tira].sort((a, z) => a - z); if(m.tira.length < max || vistos.has(k)) return false; vistos.add(k); return true; });
+    }
+    const out = [];
+    for(let i = 0; i < 64; i++){
+      const p = s.b[i]; if(cor(p) !== s.vez) continue;
+      const dama = p !== p.toLowerCase(), frente = p === "b" ? -1 : 1;
+      for(const [dr, dc] of DIR){
+        if(!dama && dr !== frente) continue;
+        let y = (i >> 3) + dr, x = i % 8 + dc;
+        while(dentro(y, x) && !s.b[y * 8 + x]){ out.push({de:i, para:y * 8 + x, tira:[]}); if(!dama) break; y += dr; x += dc; }
+      }
+    }
+    return out;
+  }
+  function jogar(s, m){
+    const b = s.b.slice(); let p = b[m.de]; b[m.de] = "";
+    for(const j of m.tira) b[j] = "";
+    if(p === "b" && m.para < 8) p = "B";
+    if(p === "p" && m.para >= 56) p = "P";
+    b[m.para] = p;
+    return {b, vez:outro(s.vez)};
+  }
+  const perdeu = s => legais(s).length === 0;
+  const material = (s, c) => s.b.reduce((a, p) => a + (cor(p) !== c ? 0 : p === c ? 1 : 3), 0);
+  const saldo = (s, c) => material(s, c) - material(s, outro(c));
+  const damas = (s, c) => s.b.filter(p => p === c.toUpperCase()).length;
+  /* alvo "ganho": ficar com material a mais do que no começo; "coroar": ter uma dama a mais */
+  function cumpriu(s0, s, alvo){ const c = s0.vez;
+    return alvo === "coroar" ? damas(s, c) > damas(s0, c) : saldo(s, c) > saldo(s0, c); }
+  /* lance m do lado da vez garante o alvo em n lances próprios? */
+  function serve(s, m, n, alvo, s0 = s){
+    const t = jogar(s, m);
+    if(n === 1){
+      if(alvo === "coroar") return cumpriu(s0, t, alvo);
+      const resp = legais(t);
+      return resp.length === 0 || (cumpriu(s0, t, alvo) && resp.every(r => cumpriu(s0, jogar(t, r), alvo)));
+    }
+    const resp = legais(t);
+    return resp.length === 0 || resp.every(r => { const u = jogar(t, r); return legais(u).some(q => serve(u, q, n - 1, alvo, s0)); });
+  }
+  const solucoes = (s, n, alvo, s0 = s) => legais(s).filter(m => serve(s, m, n, alvo, s0));
+  /* a resposta que deixa menos saídas; empate: a primeira */
+  function responder(s, n, alvo, s0){
+    return legais(s).map(r => ({r, k:solucoes(jogar(s, r), n, alvo, s0).length})).sort((a, z) => a.k - z.k)[0].r;
+  }
+  const texto = m => nome(m.de) + (m.tira.length ? "x" : "-") + nome(m.para);
+  return {novo, inicial, nome, casa, cor, todasTomadas, legais, jogar, perdeu, material, saldo, serve, solucoes, responder, texto, outro};
+})();
+const DAMAS_PROBLEMAS = [{"id": "DA-1a", "degrau": 1, "em": 1, "brancas": "c1 c3 h6 a1", "pretas": "e7 b6 h8 g5", "solucoes": ["h6xf4"], "alvo": "tomar", "tipo": "da", "nome": "Tomar 1", "fonte": "nossa: composta e conferida pelo app"}, {"id": "DA-1b", "degrau": 1, "em": 1, "brancas": "a1 g3 d6 c1", "pretas": "c7 a5 a7 a3 g5", "solucoes": ["d6xb8"], "alvo": "tomar", "tipo": "da", "nome": "Tomar 2", "fonte": "nossa: composta e conferida pelo app"}, {"id": "DA-1c", "degrau": 1, "em": 1, "brancas": "f2 a3 b6 h4 g5", "pretas": "f6 h6 g7 c3", "solucoes": ["g5xe7"], "alvo": "tomar", "tipo": "da", "nome": "Tomar 3", "fonte": "nossa: composta e conferida pelo app"}, {"id": "DA-1d", "degrau": 1, "em": 1, "brancas": "f4 a1 e1 h6", "pretas": "a3 h8 d8 g7", "solucoes": ["h6xf8"], "alvo": "tomar", "tipo": "da", "nome": "Tomar 4", "fonte": "nossa: composta e conferida pelo app"}, {"id": "DA-1e", "degrau": 1, "em": 1, "brancas": "a3 d6 c1 b2 f4", "pretas": "e5 a5 h8 b4 f6", "solucoes": ["a3xc5"], "alvo": "tomar", "tipo": "da", "nome": "Tomar 5", "fonte": "nossa: composta e conferida pelo app"}, {"id": "DA-2a", "degrau": 2, "em": 1, "brancas": "c5 c3 b4 h6", "pretas": "a5 d6 d4", "solucoes": ["c3xc7"], "alvo": "maioria", "tipo": "da", "nome": "Maioria 1", "fonte": "nossa: composta e conferida pelo app"}, {"id": "DA-2b", "degrau": 2, "em": 1, "brancas": "e3 e5 h4", "pretas": "f8 h6 g7 d6 d4", "solucoes": ["e3xe7"], "alvo": "maioria", "tipo": "da", "nome": "Maioria 2", "fonte": "nossa: composta e conferida pelo app"}, {"id": "DA-2c", "degrau": 2, "em": 1, "brancas": "c1 b6 g5 h6", "pretas": "c5 d8 f4 e5", "solucoes": ["b6xf6"], "alvo": "maioria", "tipo": "da", "nome": "Maioria 3", "fonte": "nossa: composta e conferida pelo app"}, {"id": "DA-2d", "degrau": 2, "em": 1, "brancas": "b2 h6 g1 h4 d4", "pretas": "g5 c5 b4 g7", "solucoes": ["h4xh8"], "alvo": "maioria", "tipo": "da", "nome": "Maioria 4", "fonte": "nossa: composta e conferida pelo app"}, {"id": "DA-2e", "degrau": 2, "em": 1, "brancas": "f6 a1 g5 f4 d2", "pretas": "c7 a5 b6 e5 f8", "solucoes": ["f4xb8"], "alvo": "maioria", "tipo": "da", "nome": "Maioria 5", "fonte": "nossa: composta e conferida pelo app"}, {"id": "DA-3a", "degrau": 3, "em": 2, "brancas": "c5 b6 g5 g3 h4", "pretas": "e5 g7 e7", "solucoes": ["g5-f6"], "alvo": "ganho", "tipo": "da", "nome": "Entregar 1", "fonte": "nossa: composta e conferida pelo app"}, {"id": "DA-3b", "degrau": 3, "em": 2, "brancas": "b6 c5 g3 e5 g5", "pretas": "a3 c3 a5", "solucoes": ["c5-d6"], "alvo": "ganho", "tipo": "da", "nome": "Entregar 2", "fonte": "nossa: composta e conferida pelo app"}, {"id": "DA-3c", "degrau": 3, "em": 2, "brancas": "f4 h6 h2 a3 d2", "pretas": "g3 c7 d8 d4", "solucoes": ["h6-g7"], "alvo": "ganho", "tipo": "da", "nome": "Entregar 3", "fonte": "nossa: composta e conferida pelo app"}, {"id": "DA-3d", "degrau": 3, "em": 2, "brancas": "e5 c1 f6 b6", "pretas": "a7 a5 b8 b4 h8", "solucoes": ["f6-e7"], "alvo": "ganho", "tipo": "da", "nome": "Entregar 4", "fonte": "nossa: composta e conferida pelo app"}, {"id": "DA-3e", "degrau": 3, "em": 2, "brancas": "h6 b6 f6 f4 d6", "pretas": "d4 c3 e5 a7", "solucoes": ["b6-c7"], "alvo": "ganho", "tipo": "da", "nome": "Entregar 5", "fonte": "nossa: composta e conferida pelo app"}, {"id": "DA-4a", "degrau": 4, "em": 2, "brancas": "h6 h2 g5", "pretas": "e5 b8 b4", "solucoes": ["g5-f6"], "alvo": "coroar", "tipo": "da", "nome": "Coroar 1", "fonte": "nossa: composta e conferida pelo app"}, {"id": "DA-4b", "degrau": 4, "em": 2, "brancas": "b2 d4 h6 g1 e3", "pretas": "b4 g3 a5", "solucoes": ["h6-g7"], "alvo": "coroar", "tipo": "da", "nome": "Coroar 2", "fonte": "nossa: composta e conferida pelo app"}, {"id": "DA-4c", "degrau": 4, "em": 2, "brancas": "b6 f6 f4 e5", "pretas": "d8 b4 a7", "solucoes": ["f6-g7"], "alvo": "coroar", "tipo": "da", "nome": "Coroar 3", "fonte": "nossa: composta e conferida pelo app"}, {"id": "DA-4d", "degrau": 4, "em": 2, "brancas": "h6 d4 d6 c1", "pretas": "f8 e7 a3", "solucoes": ["h6-g7"], "alvo": "coroar", "tipo": "da", "nome": "Coroar 4", "fonte": "nossa: composta e conferida pelo app"}, {"id": "DA-4e", "degrau": 4, "em": 2, "brancas": "a5 h6 a1", "pretas": "d8 f4 d6 g5", "solucoes": ["h6-g7"], "alvo": "coroar", "tipo": "da", "nome": "Coroar 5", "fonte": "nossa: composta e conferida pelo app"}];
+/*DAMAS-FIM*/
 
 /* ================= CONTEÚDO (do dossie-praticas.md) ================= */
 const DEGRAUS = ["Ver","Repetir","Firmar","Variar","Inventar"];
@@ -931,7 +1032,7 @@ const FR = {R:"Resolver", J:"Jogar", E:"Ensinar"};
 const FRENTES = ["R","J","E"];
 const ESCADAS = [
   {id:"MT", nome:"Mates", abre:true},
-  {id:"TA", nome:"Tática", abre:true}, {id:"FI", nome:"Finais"}, {id:"AB", nome:"Aberturas"}, {id:"ES", nome:"Estratégia"}, {id:"CA", nome:"Cálculo"}, {id:"MO", nome:"Jogar bem", abre:true, ala:"Moinho"}
+  {id:"TA", nome:"Tática", abre:true}, {id:"FI", nome:"Finais"}, {id:"AB", nome:"Aberturas"}, {id:"ES", nome:"Estratégia"}, {id:"CA", nome:"Cálculo"}, {id:"MO", nome:"Jogar bem", abre:true, ala:"Moinho"}, {id:"DA", nome:"Jogar bem", abre:true, ala:"Damas"}
 ];
 const ALAS_FUTURAS = [
   {id:"parentes", nome:"Parentes do xadrez", jogos:[
@@ -940,7 +1041,6 @@ const ALAS_FUTURAS = [
     ["Xiangqi","China. Jogado nos cruzamentos, com um rio no meio do tabuleiro e um palácio para cada general."],
     ["Shogi","Japão. As peças capturadas mudam de lado e voltam ao jogo."]]},
   {id:"familias", nome:"Outras famílias", jogos:[
-    ["Damas","Europa, a partir do século XII; jogo de captura saltando por cima."],
     ["Go","China, há mais de 2 mil anos. Cercar território com pedras nos cruzamentos."],
     ["Ouri","Mancala da África Ocidental e de Cabo Verde: semear sementes em cavidades."],
     ["Hnefatafl","Nórdicos: o rei tenta escapar do cerco."],
@@ -1081,6 +1181,33 @@ const CARTAS = [
   P("MO-5J","Uma variante da casa",{escada:"MO", degrau:5, frente:"J", material:"tabuleiro, peças e alguém", passos:["Jogue com o voo, ou com seis peças nos dois quadrados de fora."], nota:"O que mudou?"}),
   P("MO-5E","Ensinar o jogo inteiro",{escada:"MO", degrau:5, frente:"E", material:"tabuleiro, peças e alguém", passos:["Ensine a quem nunca jogou, até o fim da primeira partida."], adiante:true}),
   P("MO-5P","Prova: o seu problema",{escada:"MO", degrau:5, prova:true, passos:["Um problema seu resolvido por outra pessoa, e uma partida ensinada."], conferir:["Alguém resolveu um problema meu.","Ensinei uma partida inteira."]}),
+  /* ---- Damas: porta e escada ---- */
+  P("PD1","O tabuleiro das damas",{escada:"DA", degrau:0, porta:1, material:"tabuleiro de 8 por 8 e 12 peças de cada cor",
+    passos:["Ponha a casa escura no canto à esquerda de cada um.","Arrume 12 peças de cada lado, nas casas escuras das três primeiras fileiras.","Confira: ficaram duas fileiras vazias no meio."]}),
+  P("PD2","Andar e tomar",{escada:"DA", degrau:0, porta:2, material:"o tabuleiro e as peças",
+    passos:["A pedra anda uma casa na diagonal, para a frente.","Toma saltando, para a frente e para trás. Tomar é obrigatório.","Havendo mais de um caminho, vale o que toma mais peças.","A pedra que termina na última fileira vira dama. A dama anda quantas casas vazias quiser na diagonal.","Vence quem toma todas ou deixa o outro sem lance."]}),
+  P("PD3","A primeira partida de damas",{escada:"DA", degrau:0, porta:3, material:"tabuleiro, peças e alguém",
+    passos:["Cumprimentem-se.","Joguem uma partida inteira.","Apertem a mão. Sem placar."], olhar:["Que tomada você não viu?"]}),
+  P("DA-1R","Tomar",{escada:"DA", degrau:1, frente:"R", passos:["Há uma tomada obrigatória. Ache-a."], problemas:["DA-1a", "DA-1b", "DA-1c", "DA-1d", "DA-1e"]}),
+  P("DA-1J","Ver antes de mexer",{escada:"DA", degrau:1, frente:"J", material:"tabuleiro, peças e alguém", passos:["Antes de cada lance, diga em voz baixa se há tomada."], partida:false, nota:"O que você viu na partida?"}),
+  P("DA-1E","A tomada para trás",{escada:"DA", degrau:1, frente:"E", material:"tabuleiro, peças e alguém", passos:["Mostre a alguém que a pedra também toma para trás."], adiante:true}),
+  P("DA-1P","Prova: tomar",{escada:"DA", degrau:1, prova:true, passos:["Os cinco de seguida, cada um em até 3 tentativas."], problemas:["DA-1a", "DA-1b", "DA-1c", "DA-1d", "DA-1e"], conferir:["Sei dizer por que o lance é esse."]}),
+  P("DA-2R","A lei da maioria",{escada:"DA", degrau:2, frente:"R", passos:["Há mais de um jeito de tomar. Vale o que toma mais."], problemas:["DA-2a", "DA-2b", "DA-2c", "DA-2d", "DA-2e"]}),
+  P("DA-2J","Contar os caminhos",{escada:"DA", degrau:2, frente:"J", material:"tabuleiro, peças e alguém", passos:["Antes de tomar, conte as peças de cada caminho."], partida:false, nota:"O que você viu na partida?"}),
+  P("DA-2E","Armar um caso",{escada:"DA", degrau:2, frente:"E", material:"tabuleiro, peças e alguém", passos:["Monte uma posição com dois caminhos e peça a alguém que escolha."], adiante:true}),
+  P("DA-2P","Prova: a lei da maioria",{escada:"DA", degrau:2, prova:true, passos:["Os cinco de seguida, cada um em até 3 tentativas."], problemas:["DA-2a", "DA-2b", "DA-2c", "DA-2d", "DA-2e"], conferir:["Sei dizer por que o lance é esse."]}),
+  P("DA-3R","Entregar para ganhar",{escada:"DA", degrau:3, frente:"R", passos:["Dê uma peça e tome mais do que deu."], problemas:["DA-3a", "DA-3b", "DA-3c", "DA-3d", "DA-3e"]}),
+  P("DA-3J","O que o outro entrega",{escada:"DA", degrau:3, frente:"J", material:"tabuleiro, peças e alguém", passos:["Numa partida, a cada lance do outro, procure o que ficou solto."], partida:false, nota:"O que você viu na partida?"}),
+  P("DA-3E","A armadilha",{escada:"DA", degrau:3, frente:"E", material:"tabuleiro, peças e alguém", passos:["Explique por que a tomada obrigatória permite a armadilha."], adiante:true}),
+  P("DA-3P","Prova: entregar para ganhar",{escada:"DA", degrau:3, prova:true, passos:["Os cinco de seguida, cada um em até 3 tentativas."], problemas:["DA-3a", "DA-3b", "DA-3c", "DA-3d", "DA-3e"], conferir:["Sei dizer por que o lance é esse."]}),
+  P("DA-4R","Fazer dama",{escada:"DA", degrau:4, frente:"R", passos:["Vire dama em dois lances, faça o outro o que fizer."], problemas:["DA-4a", "DA-4b", "DA-4c", "DA-4d", "DA-4e"]}),
+  P("DA-4J","A fileira de trás",{escada:"DA", degrau:4, frente:"J", material:"tabuleiro, peças e alguém", passos:["Guarde a fileira de trás numa partida e solte na outra. Compare."], partida:false, nota:"O que você viu na partida?"}),
+  P("DA-4E","Passar não coroa",{escada:"DA", degrau:4, frente:"E", material:"tabuleiro, peças e alguém", passos:["Mostre que a pedra que só passa pela última fileira, tomando, não vira dama."], adiante:true}),
+  P("DA-4P","Prova: fazer dama",{escada:"DA", degrau:4, prova:true, passos:["Os cinco de seguida, cada um em até 3 tentativas."], problemas:["DA-4a", "DA-4b", "DA-4c", "DA-4d", "DA-4e"], conferir:["Sei dizer por que o lance é esse."]}),
+  P("DA-5R","Compor um problema de damas",{escada:"DA", degrau:5, frente:"R", passos:["Arme no tabuleiro uma posição em que as brancas ganham uma peça em dois lances.","Confira que só há um primeiro lance que resolve."], nota:"Como é a sua posição?"}),
+  P("DA-5J","Uma partida anotada",{escada:"DA", degrau:5, frente:"J", material:"tabuleiro, peças e alguém", passos:["Anote os lances de uma partida, pelas casas.","Escolha um para rever."], nota:"Qual lance você mudaria?"}),
+  P("DA-5E","Ensinar as damas",{escada:"DA", degrau:5, frente:"E", material:"tabuleiro, peças e alguém", passos:["Ensine a quem nunca jogou, até o fim da primeira partida."], adiante:true}),
+  P("DA-5P","Prova: o seu problema de damas",{escada:"DA", degrau:5, prova:true, passos:["Um problema seu resolvido por outra pessoa, e uma partida ensinada."], conferir:["Alguém resolveu um problema meu.","Ensinei uma partida inteira."]}),
   P("MT-5P","Prova: Stamma e o seu problema",{escada:"MT", degrau:5, prova:true, passos:["Três situações de Stamma, e um problema seu conferido no tabuleiro livre."],
     problemas:["ST-1","ST-3","ST-6"], conferir:["Compus um problema e o tabuleiro livre achou uma solução só."]})
 ];
@@ -1099,7 +1226,7 @@ const KEY = "caramanchao-v1";
 const $ = s => document.querySelector(s);
 const esc = fEsc;
 const C = Object.fromEntries(CARTAS.concat(SOCORRO).map(c => [c.id, c]));
-const PR = Object.fromEntries(PROBLEMAS.concat(MOINHO_PROBLEMAS).map(p => [p.id, p]));
+const PR = Object.fromEntries(PROBLEMAS.concat(MOINHO_PROBLEMAS, DAMAS_PROBLEMAS).map(p => [p.id, p]));
 const TX = Object.fromEntries(TEXTOS.map(t => [t.id, t]));
 const PORTA = CARTAS.filter(c => c.tipo === "porta").map(c => c.id), PORTA_ABRE = 5;
 const VAZIO = () => ({v:1, inicio:null, boas:false, exportado:null,
@@ -1155,8 +1282,8 @@ const portaFeitas = () => PORTA.filter(id => S.feitas[id] || S.jaSei.includes(id
 const portaOk = () => portaFeitas() >= PORTA_ABRE;
 const cartasDe = (e, n) => CARTAS.filter(c => c.escada === e && c.degrau === n);
 function aberto(e, n){
-  if(e === "MO" && n <= 1) return true;
-  if(e !== "MT" && e !== "TA" && e !== "MO") return false;
+  if((e === "MO" || e === "DA") && n <= 1) return true;
+  if(!["MT", "TA", "MO", "DA"].includes(e)) return false;
   if(S.jaSei.includes(e + "/" + n)) return true;
   if(n === 1) return portaOk();
   if(!aberto(e, n - 1)) return false;
@@ -1411,6 +1538,63 @@ function solucaoMoinho(){
   if(pr.em > 1) toast(`Primeiro lance: ${Moinho.texto(m)}. O fecho vem no lance seguinte.`);
 }
 
+/* ================= DAMAS: problemas no tabuleiro de 8 por 8 ================= */
+const telaDoProblema = id => id.startsWith("MO-") ? "moinho" : id.startsWith("DA-") ? "damas" : "resolver";
+const posDamas = pr => Damas.novo(pr.brancas, pr.pretas);
+const alvoDamas = pr => pr.alvo === "coroar" ? "coroar" : "ganho";
+function iniciarDamas(id){ const pr = PR[id], s = posDamas(pr); RS = {pr, s, s0:s, resta:pr.em, tent:1, sel:null, feito:false, sol:false, aviso:""}; }
+const pedidoDamas = pr => ({tomar:"há uma tomada", maioria:"tome o máximo", ganho:"ganhe uma peça em 2 lances", coroar:"faça dama em 2 lances"})[pr.alvo];
+function damasHTML(){
+  const pr = RS.pr;
+  const pe = RS.feito ? `<p class="ok-msg">${RS.sol ? "Esta é a solução." : "Feito."}</p>`
+    : `<p class="vez">Jogam as brancas · ${pedidoDamas(pr)}${RS.tent > 1 ? ` · tentativa ${RS.tent}` : ""}</p>
+    <p class="discreto peq" style="text-align:center">Toque na sua peça e depois na casa de chegada. ${esc(RS.aviso)}</p>
+    <div class="tab-bts">${RS.tent > 3 ? `<button class="bt sec mini" onclick="solucaoDamas()">Ver a solução</button>` : ""}</div>`;
+  return `<p class="kicker">${esc(pr.nome)}</p><div id="tabD"></div>${pe}`;
+}
+function desenhoDamas(s, sel){
+  let h = `<svg class="tab" viewBox="0 0 84 84" role="group" aria-label="Tabuleiro de damas" style="max-width:420px;margin:0 auto;background:var(--cartao)">`;
+  for(let i = 0; i < 64; i++){
+    const x = 4 + (i % 8) * 10, y = (i >> 3) * 10, pc = s.b[i], escura = ((i >> 3) + i) % 2 === 1, n = Damas.nome(i);
+    h += `<g data-c="${n}"${escura ? ` role="button" tabindex="0" aria-label="${n}${pc ? (Damas.cor(pc) === "b" ? ", branca" : ", preta") + (pc !== pc.toLowerCase() ? " dama" : "") : ", vazia"}" style="cursor:pointer"` : ""}><rect x="${x}" y="${y}" width="10" height="10" fill="${escura ? "#a57a55" : "#efe2c8"}"/>`;
+    if(sel === i) h += `<rect x="${x + .5}" y="${y + .5}" width="9" height="9" fill="none" stroke="var(--ok)" stroke-width="1"/>`;
+    if(pc) h += `<circle cx="${x + 5}" cy="${y + 5}" r="3.8" fill="${Damas.cor(pc) === "b" ? "#f8f1e2" : "#2e2118"}" stroke="${Damas.cor(pc) === "b" ? "#5a3f2a" : "#f0e2c6"}" stroke-width=".5"/>` + (pc !== pc.toLowerCase() ? `<circle cx="${x + 5}" cy="${y + 5}" r="1.8" fill="none" stroke="#b8862f" stroke-width=".9"/>` : "");
+    h += `</g>`;
+  }
+  for(let k = 0; k < 8; k++) h += `<text x="1" y="${k * 10 + 6}" font-size="2.8" fill="var(--suave)">${8 - k}</text><text x="${8 + k * 10}" y="83.5" font-size="2.8" fill="var(--suave)">${"abcdefgh"[k]}</text>`;
+  return h + "</svg>";
+}
+function montarDamas(){
+  const el = $("#tabD"); if(!el) return;
+  el.innerHTML = desenhoDamas(RS.s, RS.sel);
+  el.querySelectorAll('[role="button"]').forEach(g => { g.onclick = () => tocarDamas(g.dataset.c); g.onkeydown = e => { if(e.key === "Enter" || e.key === " "){ e.preventDefault(); tocarDamas(g.dataset.c); } }; });
+}
+function tocarDamas(n){
+  if(RS.feito || RS.sol || RS.espera) return;
+  RS.aviso = "";
+  const i = Damas.casa(n);
+  if(Damas.cor(RS.s.b[i]) === "b"){ RS.sel = i; desenharFlow(); return; }
+  if(RS.sel == null) return;
+  const ls = Damas.legais(RS.s), cands = ls.filter(m => m.de === RS.sel && m.para === i);
+  if(!cands.length){ RS.aviso = ls.some(m => m.tira.length) ? "Há tomada obrigatória, pelo caminho que toma mais." : "Esse lance não vale."; desenharFlow(); return; }
+  const pr = RS.pr, m = pr.em === 1 ? cands[0] : cands.find(x => Damas.serve(RS.s, x, RS.resta, alvoDamas(pr), RS.s0));
+  RS.sel = null;
+  if(!m){ RS.tent++; RS.aviso = "Esse não resolve."; desenharFlow(); return; }
+  RS.s = Damas.jogar(RS.s, m);
+  if(RS.resta === 1){ RS.feito = true; registrarProblema(false); desenharFlow(); return; }
+  RS.resta--; RS.espera = true; desenharFlow();
+  const atual = RS;
+  setTimeout(() => { if(RS !== atual) return;
+    const r = Damas.responder(RS.s, RS.resta, alvoDamas(pr), RS.s0);
+    RS.s = Damas.jogar(RS.s, r); RS.espera = false; RS.aviso = "Pretas: " + Damas.texto(r) + "."; desenharFlow(); }, 600);
+}
+function solucaoDamas(){
+  const pr = RS.pr; RS.sol = true; RS.s = RS.s0; RS.sel = null;
+  const m = pr.em === 1 ? Damas.legais(RS.s)[0] : Damas.solucoes(RS.s, pr.em, alvoDamas(pr))[0];
+  RS.s = Damas.jogar(RS.s, m); RS.feito = true; registrarProblema(true); RS.aviso = ""; desenharFlow();
+  if(pr.em > 1) toast(`Primeiro lance: ${Damas.texto(m)}. O fecho vem no lance seguinte.`);
+}
+
 /* ================= CARTAS E FICHAS ================= */
 const ICO = {
   porta:'<path d="M5 21V10a7 7 0 0 1 14 0v11" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="12" cy="12" r="2" fill="currentColor"/><path d="M10.5 14.5h3l1 4h-5z" fill="currentColor"/>',
@@ -1420,7 +1604,7 @@ const ICO = {
   ala:'<g fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="4" width="16" height="16" rx="1.5"/><path d="M4 12h16M12 4v16"/></g>'
 };
 const ehSocorro = c => SOCORRO.includes(c);
-const corDe = c => c.tipo === "porta" ? "var(--e-porta)" : (ehSocorro(c) ? "var(--e-pn)" : (c.escada === "MO" ? "var(--e-ala)" : "var(--e-mt)"));
+const corDe = c => c.tipo === "porta" ? "var(--e-porta)" : (ehSocorro(c) ? "var(--e-pn)" : (c.escada === "MO" || c.escada === "DA" ? "var(--e-ala)" : "var(--e-mt)"));
 const icoDe = c => c.tipo === "porta" ? ICO.porta : (c.tipo === "prova" ? ICO.prova : (ehSocorro(c) ? ICO.pn : ICO.mt));
 const feitaC = c => c.tipo === "prova" ? !!S.provas[c.id] : !!(S.feitas[c.id] || S.jaSei.includes(c.id));
 function cartaHTML(c, extra = {}){
@@ -1549,7 +1733,7 @@ function telasDe(c){
   if(c.material) t.push({t:"material"});
   if(c.telas) c.telas.forEach(x => { const [k, v] = x.split(":"); t.push(k === "passos" ? {t:"passo", i:+v} : k === "pecas" ? {t:"pecas"} : {t:"ditar", id:v}); });
   else c.passos.forEach((p, i) => t.push({t:"passo", i}));
-  (c.problemas || []).forEach(id => t.push({t:id.startsWith("MO-") ? "moinho" : "resolver", id}));
+  (c.problemas || []).forEach(id => t.push({t:telaDoProblema(id), id}));
   if(c.partida) t.push({t:"partida"});
   if(c.rever) t.push({t:"reverEscolher"});
   if(c.compor) t.push({t:"compor"});
@@ -1565,7 +1749,7 @@ function abrirCarta(id){
   if(!cartaAberta(c)){ fichaCarta(id); return; }
   F = {c, telas:telasDe(c), i:0, d:{tent:{}, resolvidos:[]}}; RS = null; mostrarFlow(true); desenharFlow();
 }
-function abrirProblema(id){ F = {c:{id:"__problema", nome:"Problema do dia", passos:[]}, telas:[{t:id.startsWith("MO-") ? "moinho" : "resolver", id}, {t:"fim"}], i:0, d:{tent:{}, resolvidos:[]}, solto:true}; RS = null; mostrarFlow(true); desenharFlow(); }
+function abrirProblema(id){ F = {c:{id:"__problema", nome:"Problema do dia", passos:[]}, telas:[{t:telaDoProblema(id), id}, {t:"fim"}], i:0, d:{tent:{}, resolvidos:[]}, solto:true}; RS = null; mostrarFlow(true); desenharFlow(); }
 function abrirSocorro(){
   fFicha({c:"var(--e-pn)", icone:ICO.pn, kicker:"Perdi de novo", titulo:"Quando a derrota pesa", classeFechar:"bt sec",
     corpo:`<p class="discreto">Perder faz parte de jogar. Escolha uma saída curta.</p>${SOCORRO.map(c => `<button class="bt sec grande" style="text-align:left" onclick="fFechar();abrirCarta('${c.id}')">${esc(c.nome)}</button>`).join("")}`});
@@ -1595,6 +1779,11 @@ function desenharFlow(){
     corpo = moinhoHTML(); prox = RS.feito ? "Seguinte" : "Pular";
     if(!RS.feito && c.prova) pode = false;
   }
+  if(tela.t === "damas"){
+    if(!RS || RS.pr.id !== tela.id) iniciarDamas(tela.id);
+    corpo = damasHTML(); prox = RS.feito ? "Seguinte" : "Pular";
+    if(!RS.feito && c.prova) pode = false;
+  }
   if(tela.t === "partida") corpo = `<p class="kicker">A partida</p><p class="passo">Jogou? Registre a partida no Caderno: com quem, a cor, o resultado e, se quiser, os lances.</p>
     <button class="bt" onclick="novaPartida(true)">Registrar a partida</button><button class="bt sec" onclick="abrirRelogio()">Relógio</button>
     ${F.d.partida ? `<p class="peq" style="color:var(--ok)">Partida registrada.</p>` : `<p class="discreto peq">Se ainda não jogou, pode seguir e registrar depois, em Acrescentar ao dia.</p>`}`;
@@ -1616,9 +1805,10 @@ function desenharFlow(){
   if(tela.t === "fim") return fimCarta();
   $("#flowIn").innerHTML = `<div class="fl-topo"><button class="lnk" onclick="sairFlow()">✕ sair</button><span class="fl-pos">${esc(c.nome)} · ${F.i + 1}/${F.telas.length}</span></div>
     <div class="fl-corpo">${corpo}</div>
-    <div class="fl-pe"><button class="bt sec" onclick="ir(-1)" ${F.i ? "" : "disabled"}>Voltar</button><button class="bt" onclick="${tela.t === "resolver" || tela.t === "moinho" ? "seguirResolver()" : "ir(1)"}" ${pode ? "" : "disabled"}>${prox === "Pular" ? "Pular" : F.i === F.telas.length - 2 ? "Terminar" : prox}</button></div>`;
+    <div class="fl-pe"><button class="bt sec" onclick="ir(-1)" ${F.i ? "" : "disabled"}>Voltar</button><button class="bt" onclick="${["resolver", "moinho", "damas"].includes(tela.t) ? "seguirResolver()" : "ir(1)"}" ${pode ? "" : "disabled"}>${prox === "Pular" ? "Pular" : F.i === F.telas.length - 2 ? "Terminar" : prox}</button></div>`;
   if(tela.t === "resolver") montarResolver();
   if(tela.t === "moinho") montarMoinho();
+  if(tela.t === "damas") montarDamas();
   if(tela.t === "pecas") montarPecas();
   if(tela.t === "ditar") montarDitar(tela.id);
 }

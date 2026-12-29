@@ -223,6 +223,7 @@ input[type=number]{font:inherit;color:var(--tinta);background:var(--cartao);bord
 .f-mao.mini .fc-passo{display:none}
 .f-carta.feita{filter:saturate(.4)}
 .f-carta.feita>*{opacity:.75}
+.f-carta.feita,.f-mao.mini .f-carta.feita{padding-bottom:24px}
 .f-carta.feita::after{content:"✓";position:absolute;right:10px;bottom:4px;font-size:20px;color:var(--c);font-weight:700}
 .f-carta.fechada{cursor:default;box-shadow:none;background:transparent;border-style:dashed}
 .f-carta.fechada>*{opacity:.5}
@@ -685,7 +686,7 @@ const NOTICIAS = [
    Motor de regras do xadrez do Caramanchão.
    Tradução de verificar-problemas.py para JavaScript: confere lances, xeque,
    mate, afogamento e mate forçado em 1 ou 2. NÃO JOGA: não escolhe lances,
-   não avalia posições. Testes: node app-caramanchao/testar-motor.js
+   não avalia posições. Testes: node clarejo-caramanchao/testar-motor.js
    Entra no index.html por gerar-dados.py (entre as marcas MOTOR-INICIO/FIM).
    Casas: índice 0..63 = linha*8 + coluna (a1 = 0, h8 = 63).
    ===================================================================== */
